@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissebyen</title>
+<meta name="description" content="En koselig 3D-nisseby i nettleseren der kollegene møtes i førjulstiden: lag din egen alv, kast snøball, gå på skøyter og spill julesanger sammen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and playful, an invitation passed round the office in December.
+   IDEA: the page behaves like the game's own UI: cream paper panels with a dashed candy-stitch edge, laid over the village.
+   PICTURE: real screenshots; the hero is the plaza at dusk with the welcome as an in-game panel on top of it.
+   COLOUR and TYPE: December night #1d2756, paper #fffaf0, red #c8323a, fir green #1f6b45, gold #f2c14e; Mountains of Christmas, Nunito, Lobster numbers.
+   LAYOUT: coloured bands (fir green with glitter, sweater red, gingerbread, night) between paper bands, full width, each edge
+   something from the season (garland, knitting, snowdrift, icing, icicles, fairy lights, fir trees); content to 1240px; stacks under 700px. */
+:root{color-scheme:light;--night:#1d2756;--night2:#141b3d;--paper:#fffaf0;--cream:#f6ead6;--ink:#4a2c17;--muted:#7d604a;--red:#c8323a;--red2:#9e2229;--green:#1f6b45;--green2:#164d32;--gold:#f2c14e;--snow:#eef3fb;
+  --display:'Mountains of Christmas',Georgia,cursive;--body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:27px}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(72px,9vw,136px) max(5vw,18px)}
+.night{background:var(--night);color:var(--snow)}
+.night .muted{color:#c4cde6}
+.muted{color:var(--muted)}
+.lead{font-size:19px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:10px 24px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:800 17px/1 var(--body);text-decoration:none;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn--red{background:var(--red);border-color:var(--red2);color:#fff;box-shadow:0 4px 0 var(--red2)}
+.btn--red:hover{box-shadow:0 6px 0 var(--red2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* The game's panel: paper, a fat rounded edge and the dashed red stitch inside it */
+.panel{background:var(--paper);color:var(--ink);border-radius:24px;border:10px solid var(--paper);outline:5px dashed rgba(200,50,58,.55);outline-offset:-12px;box-shadow:0 18px 50px rgba(10,14,40,.35);padding:clamp(22px,3vw,34px)}
+.shot{border-radius:16px;box-shadow:0 14px 36px rgba(10,14,40,.28);cursor:zoom-in;background:#cfd8ea}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(20,27,61,.92);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,18px)}
+.logo{font:700 30px/1 var(--display);text-decoration:none;color:#fff;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:4px 18px;flex-wrap:nowrap;margin-left:auto;font-weight:700;font-size:15px}
+.nav a{flex:none}
+@media(max-width:880px){.top .btn{margin-left:auto}.nav{order:3;margin-left:0;width:100%;overflow-x:auto}}
+.nav a{text-decoration:none;opacity:.88;padding:10px 0}
+.nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.top .btn{min-height:42px;padding:8px 18px;font-size:15px;box-shadow:0 3px 0 var(--red2)}
+
+/* Hero: the village itself, with the welcome as a panel over it */
+.hero{position:relative;min-height:min(88vh,860px);display:grid;align-items:end;padding:clamp(24px,5vw,64px) max(5vw,18px) calc(clamp(24px,5vw,64px) + 72px);background:var(--night2);overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,27,61,.05) 40%,rgba(20,27,61,.55))}
+.hero .wrap{width:100%;position:relative}
+.hero .panel{max-width:600px;position:relative;z-index:1}
+.hero-peek{position:absolute;z-index:0;width:150px;left:calc(min(600px,100%) - 100px);top:-160px;transform:rotate(16deg);transform-origin:50% 92%;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(10,14,40,.35))}
+.hero h1{font-size:clamp(46px,6.4vw,78px);color:var(--red)}
+.hero .tag{font:800 20px/1.35 var(--body);color:var(--green);margin:10px 0 14px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 16px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0;list-style:none;font-size:15px;font-weight:700;color:var(--muted)}
+.facts li::before{content:"❄";color:#7fa6d9;margin-right:6px}
+.snow{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 60%,transparent),radial-gradient(2px 2px at 120px 80px,#fff 60%,transparent),radial-gradient(3px 3px at 200px 160px,#fff 60%,transparent),radial-gradient(2px 2px at 60px 200px,#fff 60%,transparent);background-size:240px 240px;opacity:.75;animation:fall 16s linear infinite}
+@keyframes fall{to{background-position:60px 960px,-40px 960px,30px 960px,-20px 960px}}
+
+/* How to join: advent doors */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.head p{max-width:56ch;margin:0}
+.join{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.doors{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;padding:0;margin:0;list-style:none}
+.builder{margin:0}.builder figcaption{font-size:15px;font-weight:700;color:var(--muted);padding-top:12px;text-align:center}
+.door{background:#fff;border-radius:18px;padding:22px;box-shadow:0 2px 0 #e9dcc6,0 10px 26px rgba(74,44,23,.08)}
+.door .n{display:grid;place-items:center;width:64px;height:76px;border-radius:12px 12px 6px 6px;font:400 38px/1 'Lobster',cursive;color:#fff3d6;background:linear-gradient(var(--red),var(--red2));box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);margin-bottom:16px;position:relative}
+.door .n::after{content:"";position:absolute;right:9px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.door:nth-child(2) .n{background:linear-gradient(#2a7a4f,#1a5536);color:#f5d27a}
+.door:nth-child(3) .n{background:linear-gradient(#fbf1dc,#ecd9b4);color:var(--red)}
+.door:nth-child(4) .n{background:linear-gradient(#f5d27a,#d9a63c);color:var(--red2)}
+.door h3{font-size:25px;margin-bottom:8px}
+.door p{margin:0;font-size:16px}
+
+/* Secret Santa: three panels scattered like letters */
+.santa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.santa ul{padding:0;margin:22px 0 0;list-style:none;display:grid;gap:16px}
+.santa li{padding-left:40px;position:relative;font-size:16px}
+.santa li::before{content:attr(data-i);position:absolute;left:0;top:2px;font-size:24px}
+.pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start;max-width:600px;margin-left:auto}
+.pair>img{position:relative;filter:drop-shadow(0 12px 22px rgba(74,44,23,.24));cursor:zoom-in}
+.pair>img:nth-child(1){transform:rotate(-2.5deg)}.pair>img:nth-child(2){z-index:1;transform:rotate(2.5deg);margin:56px 0 0 -5%;width:105%;max-width:none}
+
+/* Make your elf: a dressing room with tabs, like the game's own picker */
+.studio-band{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff3d6}
+.studio-band h2{color:#fff3d6}
+.studio-band .head p{color:#ffe3d6}
+.studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;background:var(--paper);color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 22px 60px rgba(60,8,12,.45);outline:5px dashed rgba(200,50,58,.5);outline-offset:-12px}
+.stage{margin:0;background:#dfe7f3;display:flex;flex-direction:column}
+.stage img{width:100%;flex:1;aspect-ratio:5/4;object-fit:cover;cursor:zoom-in;transition:opacity .25s}
+.stage img.fit{object-fit:contain;background:#efe6d6}
+.stage img.fade{opacity:.35}
+.stage figcaption{background:#fff;border-top:2px solid #eadcc6;padding:12px 18px;font-weight:700;font-size:15px;line-height:1.4;min-height:4.2em}
+.controls{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #e3d3bb;background:#fff;color:var(--ink);font:800 15px/1 var(--body);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green2);color:#fff}
+#pane p{margin:0;font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:16px 0}
+.opts button{min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;border:2px solid #eadcc6;background:#fff;color:var(--ink);font:700 14px/1.25 var(--body);text-align:left;cursor:pointer;box-shadow:0 3px 0 #eadcc6;transition:transform .1s}
+.opts button span{font-size:24px;line-height:1;flex:none}
+.opts button:hover{transform:translateY(-2px)}
+.opts button[aria-pressed=true]{border-color:var(--red);box-shadow:0 3px 0 var(--red2);background:#fff4f1}
+.more{color:var(--muted)}
+.studio-band .chips li{background:rgba(255,243,214,.14);color:#fff3d6}
+
+/* Activities */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 #e9dcc6,0 12px 30px rgba(74,44,23,.09);display:flex;flex-direction:column}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;cursor:zoom-in}
+.card div{padding:18px 22px 22px}
+.card h3{font-size:26px;margin-bottom:6px;color:var(--green)}
+.card p{margin:0;font-size:16px}
+.card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center}
+.card--wide img{height:100%;aspect-ratio:auto;min-height:320px}
+.card--wide div{padding:28px 34px}
+.card--wide h3{font-size:34px}
+/* Postcards: candy-stripe airmail border, snow on the picture, a stamp and a postmark */
+.pc{position:relative;border:7px solid transparent;border-radius:12px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(-45deg,#c8323a 0 11px,#fffaf0 11px 18px,#2f8a55 18px 29px,#fffaf0 29px 36px) border-box;box-shadow:0 14px 30px rgba(74,44,23,.16),0 2px 4px rgba(74,44,23,.12);overflow:visible;transition:transform .2s}
+.pc:hover{transform:translateY(-3px) rotate(-.4deg)}
+.pc img{border-radius:5px 5px 0 0}
+.pc.card--wide img{border-radius:5px 0 0 5px}
+.pc::before{content:"";position:absolute;z-index:2;top:-1px;left:-1px;right:-1px;height:20px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2222%22 viewBox=%220 0 160 22%22%3E%3Cpath d=%22M-2 0 H162 V8 C150 13 142 9 134 11 C128 12 127 19 124 19 C121 19 121 12 114 11 C100 9 92 14 80 12 C70 10 62 8 52 11 C46 13 45 17 42 17 C39 17 39 12 33 11 C22 9 12 13 -2 9 Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M-2 9 C12 13 22 9 33 11 C39 12 39 17 42 17 C45 17 46 13 52 11 C62 8 70 10 80 12 C92 14 100 9 114 11 C121 12 121 19 124 19 C127 19 128 12 134 11 C142 9 150 13 162 8%22 fill=%22none%22 stroke=%22%23c9dcef%22 stroke-width=%221.2%22/%3E%3C/svg%3E") repeat-x left top/160px 22px;border-radius:5px 5px 0 0}
+.pc.card--wide::before{right:auto;width:calc((100% + 2px) * 1.6 / 2.6)}
+.pc>div{position:relative;padding-top:20px}
+.pc .from{display:block;font-family:Lobster,cursive;color:var(--red);font-size:18px;line-height:1;margin:2px 0 2px;padding-right:96px}
+.pc.card--wide h3{padding-right:96px}
+.pc .stamp{position:absolute;top:16px;right:18px;width:60px;height:70px;padding:6px;display:grid;place-items:center;font-size:28px;line-height:1;transform:rotate(3deg);
+  background:linear-gradient(var(--sc,#3d7fd6),var(--sc,#3d7fd6)) content-box,#f4ead7 border-box;
+  -webkit-mask:radial-gradient(circle,transparent 2.8px,#000 3.2px) -5px -5px/10px 10px,linear-gradient(#000 0 0) content-box;-webkit-mask-composite:source-over;
+  mask:radial-gradient(circle,transparent 2.8px,#000 3.2px) -5px -5px/10px 10px,linear-gradient(#000 0 0) content-box;mask-composite:add}
+.pc .pmark{position:absolute;top:8px;right:46px;width:112px;height:63px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%2284%22 viewBox=%220 0 150 84%22%3E %3Cdefs%3E%3Cpath id=%22r%22 d=%22M108 42 m-28 0 a28 28 0 1 1 56 0 a28 28 0 1 1 -56 0%22/%3E%3C/defs%3E %3Cg opacity=%22.62%22%3E%3Cpath d=%22M0 30 q7.5 -5 15 0 t15 0 t15 0 t15 0%22 fill=%22none%22 stroke=%22%233b3557%22 stroke-width=%222%22/%3E%3Cpath d=%22M0 40 q7.5 -5 15 0 t15 0 t15 0 t15 0%22 fill=%22none%22 stroke=%22%233b3557%22 stroke-width=%222%22/%3E%3Cpath d=%22M0 50 q7.5 -5 15 0 t15 0 t15 0 t15 0%22 fill=%22none%22 stroke=%22%233b3557%22 stroke-width=%222%22/%3E %3Ccircle cx=%22108%22 cy=%2242%22 r=%2238%22 fill=%22none%22 stroke=%22%233b3557%22 stroke-width=%222.4%22/%3E %3Ccircle cx=%22108%22 cy=%2242%22 r=%2220%22 fill=%22none%22 stroke=%22%233b3557%22 stroke-width=%221.4%22/%3E %3Ctext font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22700%22 font-size=%2210.5%22 letter-spacing=%221.6%22 fill=%22%233b3557%22%3E%3CtextPath href=%22%23r%22 startOffset=%220%22%3ENISSEBYEN %E2%9C%B6 JULEPOST %E2%9C%B6%3C/textPath%3E%3C/text%3E %3Ctext x=%22108%22 y=%2240%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22700%22 font-size=%2210%22 fill=%22%233b3557%22%3EDES%3C/text%3E %3Ctext x=%22108%22 y=%2251%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22700%22 font-size=%2210%22 fill=%22%233b3557%22%3E2026%3C/text%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg);pointer-events:none;z-index:1}
+.pc.card--wide>div{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-left:1.5px dashed rgba(74,44,23,.22);margin:22px 0;padding-top:28px;padding-bottom:28px}
+.pc.card--wide .stamp{top:0;right:22px}
+.pc.card--wide .pmark{top:-4px;right:52px}
+.pc p{line-height:26px;background:linear-gradient(transparent 25px,rgba(74,44,23,.13) 25px) 0 0/100% 26px}
+@media (prefers-reduced-motion:reduce){.pc{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 0;padding:0;list-style:none}
+.chips li{background:var(--cream);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+
+/* Your cabin */
+.cabin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.room{margin:0}
+.room img{width:100%;border:10px solid #fff6e6;border-radius:50% 50% 16px 16px/34% 34% 16px 16px;outline:3px dashed rgba(255,246,230,.75);outline-offset:7px;box-shadow:0 22px 50px rgba(30,10,2,.45);cursor:zoom-in}
+.street{list-style:none;padding:0;margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(8px,2vw,24px)}
+.street li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.street li::before{content:"";position:absolute;z-index:0;left:0;right:0;bottom:40px;height:17%;background:radial-gradient(closest-side,rgba(34,12,2,.5),rgba(34,12,2,.28) 55%,rgba(34,12,2,0));filter:blur(2px)}
+.ginger{overflow-x:clip}
+.street img{position:relative;z-index:1;width:100%;filter:drop-shadow(0 4px 6px rgba(30,10,2,.18))}
+.street span{position:relative;z-index:1;margin-top:10px;background:#fff6e6;color:var(--ink);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 rgba(60,25,8,.25)}
+.cabin h2{color:var(--gold)}
+
+/* Edges between bands: each reaches a little into its neighbour (SVG tiles, drawn in deco.py) */
+.edge-up,.edge-down{position:relative}
+.edge-up::before,.edge-down::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:3;background-repeat:repeat-x}
+.edge-up::before{bottom:calc(100% - 1px)}
+.edge-down::after{top:calc(100% - 1px)}
+.e-drift-paper::before{height:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%2246%22 viewBox=%220 0 520 46%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 30 C40 14 80 10 120 20 S190 38 240 26 S320 4 370 14 S450 34 520 30 V46 H0 Z%22 fill=%22%23fffaf0%22/%3E%3Cpath d=%22M0 30 C40 14 80 10 120 20 S190 38 240 26 S320 4 370 14 S450 34 520 30%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%222%22/%3E%3C/svg%3E");background-size:520px 40px;background-position:left bottom}
+.e-drift-cream::before{height:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22520%22 height=%2246%22 viewBox=%220 0 520 46%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 30 C40 14 80 10 120 20 S190 38 240 26 S320 4 370 14 S450 34 520 30 V46 H0 Z%22 fill=%22%23f6ead6%22/%3E%3Cpath d=%22M0 30 C40 14 80 10 120 20 S190 38 240 26 S320 4 370 14 S450 34 520 30%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%222%22/%3E%3C/svg%3E");background-size:520px 40px;background-position:-170px bottom}
+.e-knit::before{height:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2226%22 viewBox=%220 0 48 26%22%3E%3Cpath d=%22M-12 28 V14 L0 4 L12 14 L24 4 L36 14 L48 4 L60 14 V28 Z%22 fill=%22%23c8323a%22/%3E%3Cpath d=%22M-12 21 L0 11 L12 21 L24 11 L36 21 L48 11 L60 21%22 stroke=%22%23fff3d6%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");background-size:63px 34px;background-position:left bottom}
+.e-ginger::before{height:46px;bottom:calc(100% - 20px);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2240%22 viewBox=%220 0 64 40%22%3E%3Cpath d=%22M0 40 V18 C0 6 12 2 32 2 C52 2 64 6 64 18 V40 Z%22 fill=%22%238f5128%22/%3E%3Cpath d=%22M2 16 C4 8 16 6 32 6 C48 6 60 8 62 16%22 fill=%22none%22 stroke=%22%23fffaf0%22 stroke-width=%223.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14 9 q2 8 4 0 M44 9 q2 11 4 0 M29 6.5 q1.6 6 3.2 0%22 fill=%22%23fffaf0%22 stroke=%22%23fffaf0%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2232%22 cy=%2222%22 r=%222.4%22 fill=%22%23e23b45%22/%3E%3Ccircle cx=%220%22 cy=%2224%22 r=%222.4%22 fill=%22%232f9a5c%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%222.4%22 fill=%22%232f9a5c%22/%3E%3C/svg%3E");background-size:74px 46px;background-position:left bottom}
+.e-trees-night::before{height:72px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22460%22 height=%2280%22 viewBox=%220 0 460 80%22%3E%3Cpath d=%22M0 80 V64 Q115 58 230 63 T460 64 V80 Z%22 fill=%22%23141b3d%22/%3E%3Cpath d=%22M10.0 15.7 L17.7 36.8 L2.3 36.8 Z M10.0 29.8 L22.9 51.9 L-2.9 51.9 Z M10.0 43.9 L28.1 66.0 L-8.1 66.0 Z M40.0 15.2 L47.8 36.6 L32.3 36.6 Z M40.0 29.5 L52.9 51.8 L27.2 51.8 Z M40.0 43.7 L58.1 66.0 L22.0 66.0 Z M66.0 25.4 L72.2 42.4 L59.8 42.4 Z M66.0 36.7 L76.3 54.6 L55.7 54.6 Z M66.0 48.1 L80.4 66.0 L51.5 66.0 Z M87.2 3.5 L95.8 29.7 L78.5 29.7 Z M87.2 21.0 L101.6 48.5 L72.8 48.5 Z M87.2 38.5 L107.3 66.0 L67.0 66.0 Z M112.4 28.7 L118.4 44.4 L106.3 44.4 Z M112.4 39.2 L122.5 55.6 L102.3 55.6 Z M112.4 49.6 L126.5 66.0 L98.3 66.0 Z M133.7 30.5 L139.7 45.4 L127.7 45.4 Z M133.7 40.4 L143.6 56.1 L123.7 56.1 Z M133.7 50.4 L147.6 66.0 L119.8 66.0 Z M157.2 8.5 L166.2 32.6 L148.3 32.6 Z M157.2 24.6 L172.2 49.9 L142.3 49.9 Z M157.2 40.7 L178.2 66.0 L136.3 66.0 Z M181.4 31.5 L186.6 46.0 L176.1 46.0 Z M181.4 41.1 L190.1 56.3 L172.6 56.3 Z M181.4 50.8 L193.7 66.0 L169.0 66.0 Z M194.7 25.2 L200.6 42.3 L188.9 42.3 Z M194.7 36.6 L204.5 54.6 L185.0 54.6 Z M194.7 48.0 L208.4 66.0 L181.1 66.0 Z M209.3 15.3 L216.9 36.6 L201.7 36.6 Z M209.3 29.5 L222.0 51.8 L196.6 51.8 Z M209.3 43.7 L227.0 66.0 L191.6 66.0 Z M237.8 13.3 L246.1 35.4 L229.6 35.4 Z M237.8 28.1 L251.6 51.2 L224.1 51.2 Z M237.8 42.8 L257.1 66.0 L218.6 66.0 Z M264.4 8.2 L273.1 32.4 L255.7 32.4 Z M264.4 24.3 L278.9 49.8 L249.9 49.8 Z M264.4 40.5 L284.7 66.0 L244.1 66.0 Z M289.5 -3.9 L301.3 25.4 L277.7 25.4 Z M289.5 15.7 L309.1 46.4 L269.8 46.4 Z M289.5 35.2 L317.0 66.0 L262.0 66.0 Z M333.7 6.5 L342.4 31.5 L325.0 31.5 Z M333.7 23.2 L348.1 49.3 L319.3 49.3 Z M333.7 39.8 L353.9 66.0 L313.5 66.0 Z M358.0 21.6 L364.1 40.2 L351.9 40.2 Z M358.0 34.0 L368.1 53.6 L347.8 53.6 Z M358.0 46.5 L372.2 66.0 L343.7 66.0 Z M380.1 17.6 L388.1 37.9 L372.2 37.9 Z M380.1 31.1 L393.3 52.4 L366.9 52.4 Z M380.1 44.7 L398.6 66.0 L361.7 66.0 Z M404.3 -2.5 L415.5 26.3 L393.1 26.3 Z M404.3 16.7 L422.9 46.8 L385.6 46.8 Z M404.3 35.9 L430.4 66.0 L378.1 66.0 Z M431.7 24.5 L438.5 41.9 L424.8 41.9 Z M431.7 36.1 L443.1 54.4 L420.2 54.4 Z M431.7 47.7 L447.7 66.0 L415.6 66.0 Z%22 fill=%22%23141b3d%22/%3E%3C/svg%3E");background-size:414px 72px;background-position:left bottom}
+.e-icicles::after{height:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%2252%22 viewBox=%220 0 300 52%22%3E%3Cpath d=%22M0 0 H300 V9 Q295.8 12 291.6 25.7 Q287.4 12 283.2 9 Q278.5 12 273.8 27.0 Q269.1 12 264.4 9 Q260.7 12 257.0 33.4 Q253.3 12 249.6 9 Q243.4 12 237.1 43.8 Q230.9 12 224.6 9 Q218.8 12 213.0 28.8 Q207.2 12 201.4 9 Q196.3 12 191.2 30.2 Q186.1 12 181.0 9 Q177.0 12 172.9 25.8 Q168.9 12 164.9 9 Q160.8 12 156.6 47.1 Q152.5 12 148.3 9 Q142.3 12 136.4 44.0 Q130.4 12 124.4 9 Q118.5 12 112.6 28.0 Q106.7 12 100.8 9 Q96.4 12 91.9 39.3 Q87.5 12 83.1 9 Q77.4 12 71.7 45.2 Q66.0 12 60.3 9 Q54.1 12 48.0 25.3 Q41.9 12 35.7 9 Q30.4 12 25.1 40.5 Q19.8 12 14.5 9 L0 9 Z%22 fill=%22%23fffaf0%22/%3E%3C/svg%3E");background-size:265px 46px;background-position:left top}
+.e-lights{position:relative}
+.e-photos::before{height:70px;bottom:calc(100% - 10px);background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%2258%22 viewBox=%220 0 300 58%22%3E%3Cpath d=%22M-6 20 L0 22 Q150 74 300 22 L306 20 V60 H-6 Z%22 fill=%22%23d3a46e%22/%3E%3Cpath d=%22M0 22 Q150 74 300 22%22 fill=%22none%22 stroke=%22%23000%22 stroke-opacity=%22.18%22 stroke-width=%222.5%22 transform=%22translate(0 2.5)%22/%3E%3Cpath d=%22M0 22 Q150 74 300 22%22 fill=%22none%22 stroke=%22%236b4426%22 stroke-width=%222%22/%3E%3Cg transform=%22translate(0 22)%22%3E%3Ccircle r=%227%22 fill=%22%23000%22 opacity=%22.2%22 transform=%22translate(1.5 2)%22/%3E%3Ccircle r=%227%22 fill=%22%23d9363e%22/%3E%3Ccircle cx=%22-2.2%22 cy=%22-2.4%22 r=%222.2%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3C/g%3E%3Cg transform=%22translate(300 22)%22%3E%3Ccircle r=%227%22 fill=%22%23000%22 opacity=%22.2%22 transform=%22translate(1.5 2)%22/%3E%3Ccircle r=%227%22 fill=%22%23d9363e%22/%3E%3Ccircle cx=%22-2.2%22 cy=%22-2.4%22 r=%222.2%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3C/g%3E%3C/svg%3E");background-size:360px 70px;background-position:center bottom}
+@media (max-width:700px){.e-photos::before{height:46px;bottom:calc(100% - 6px);background-size:240px 46px}}
+/* The garland hangs between the hero and the green band, whose top follows the garland's swags (a mask) so the hero shows above them */
+:root{--gtop:-50px;--gw:298px;--gh:84px;--pull:38px}
+.garland{position:relative;height:0;z-index:4}
+.garland::before{content:"";position:absolute;left:0;right:0;top:var(--gtop);height:var(--gh);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22340%22 height=%2296%22 viewBox=%220 0 340 96%22%3E %3Cpath d=%22M0 16 Q170 92 340 16%22 fill=%22none%22 stroke=%22%23123d27%22 stroke-width=%2220%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M0 16 Q170 92 340 16%22 fill=%22none%22 stroke=%22%231f6b45%22 stroke-width=%2217%22 stroke-dasharray=%222 2.5%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M0 16 Q170 92 340 16%22 fill=%22none%22 stroke=%22%232f8a55%22 stroke-width=%2212%22 stroke-dasharray=%221.5 3%22/%3E %3Cpath d=%22M0 16 Q170 92 340 16%22 fill=%22none%22 stroke=%22%234aa86e%22 stroke-width=%225%22 stroke-dasharray=%221 4%22/%3E %3Cline x1=%2257.8%22 y1=%2237.4%22 x2=%2257.8%22 y2=%2245.4%22 stroke=%22%23c9a24a%22 stroke-width=%221.2%22/%3E%3Crect x=%2254.3%22 y=%2244.4%22 width=%227%22 height=%225%22 rx=%221%22 fill=%22%23d8b860%22/%3E%3Ccircle cx=%2257.8%22 cy=%2256.4%22 r=%2210%22 fill=%22%23e23b45%22/%3E%3Cellipse cx=%2254.3%22 cy=%2252.4%22 rx=%223%22 ry=%224%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3Cline x1=%22115.6%22 y1=%2250.1%22 x2=%22115.6%22 y2=%2264.1%22 stroke=%22%23c9a24a%22 stroke-width=%221.2%22/%3E%3Crect x=%22112.1%22 y=%2263.1%22 width=%227%22 height=%225%22 rx=%221%22 fill=%22%23d8b860%22/%3E%3Ccircle cx=%22115.6%22 cy=%2275.1%22 r=%2210%22 fill=%22%23f2c14e%22/%3E%3Cellipse cx=%22112.1%22 cy=%2271.1%22 rx=%223%22 ry=%224%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3Cline x1=%22170.0%22 y1=%2254.0%22 x2=%22170.0%22 y2=%2262.0%22 stroke=%22%23c9a24a%22 stroke-width=%221.2%22/%3E%3Crect x=%22166.5%22 y=%2261.0%22 width=%227%22 height=%225%22 rx=%221%22 fill=%22%23d8b860%22/%3E%3Ccircle cx=%22170.0%22 cy=%2273.0%22 r=%2210%22 fill=%22%233d7fd6%22/%3E%3Cellipse cx=%22166.5%22 cy=%2269.0%22 rx=%223%22 ry=%224%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3Cline x1=%22224.4%22 y1=%2250.1%22 x2=%22224.4%22 y2=%2264.1%22 stroke=%22%23c9a24a%22 stroke-width=%221.2%22/%3E%3Crect x=%22220.9%22 y=%2263.1%22 width=%227%22 height=%225%22 rx=%221%22 fill=%22%23d8b860%22/%3E%3Ccircle cx=%22224.4%22 cy=%2275.1%22 r=%2210%22 fill=%22%23e23b45%22/%3E%3Cellipse cx=%22220.9%22 cy=%2271.1%22 rx=%223%22 ry=%224%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3Cline x1=%22282.2%22 y1=%2237.4%22 x2=%22282.2%22 y2=%2245.4%22 stroke=%22%23c9a24a%22 stroke-width=%221.2%22/%3E%3Crect x=%22278.7%22 y=%2244.4%22 width=%227%22 height=%225%22 rx=%221%22 fill=%22%23d8b860%22/%3E%3Ccircle cx=%22282.2%22 cy=%2256.4%22 r=%2210%22 fill=%22%23f2c14e%22/%3E%3Cellipse cx=%22278.7%22 cy=%2252.4%22 rx=%223%22 ry=%224%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3Cg transform=%22translate(0 14)%22%3E%3Cpath d=%22M-3 4 L-12 26 L-5 23 L-1 30 Z M3 4 L12 26 L5 23 L1 30 Z%22 fill=%22%23b8232c%22/%3E%3Cellipse cx=%22-11%22 cy=%22-1%22 rx=%2212%22 ry=%227%22 transform=%22rotate(-18 -11 -1)%22 fill=%22%23d9363e%22/%3E%3Cellipse cx=%2211%22 cy=%22-1%22 rx=%2212%22 ry=%227%22 transform=%22rotate(18 11 -1)%22 fill=%22%23d9363e%22/%3E%3Ccircle r=%225.5%22 fill=%22%23b8232c%22/%3E%3C/g%3E%3Cg transform=%22translate(340 14)%22%3E%3Cpath d=%22M-3 4 L-12 26 L-5 23 L-1 30 Z M3 4 L12 26 L5 23 L1 30 Z%22 fill=%22%23b8232c%22/%3E%3Cellipse cx=%22-11%22 cy=%22-1%22 rx=%2212%22 ry=%227%22 transform=%22rotate(-18 -11 -1)%22 fill=%22%23d9363e%22/%3E%3Cellipse cx=%2211%22 cy=%22-1%22 rx=%2212%22 ry=%227%22 transform=%22rotate(18 11 -1)%22 fill=%22%23d9363e%22/%3E%3Ccircle r=%225.5%22 fill=%22%23b8232c%22/%3E%3C/g%3E%3C/svg%3E") repeat-x center top/var(--gw) var(--gh);filter:drop-shadow(0 6px 6px rgba(0,0,0,.28))}
+.swag-top{margin-top:calc(-1 * var(--pull));--swag:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22340%22 height=%2296%22 viewBox=%220 0 340 96%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 17 Q170 93 340 17 V96 H0 Z%22/%3E%3C/svg%3E");-webkit-mask:var(--swag) repeat-x center calc(var(--pull) + var(--gtop))/var(--gw) var(--gh),linear-gradient(#000 0 0) no-repeat 0 calc(var(--pull) + var(--gtop) + var(--gh) - 1px)/100% 100%;mask:var(--swag) repeat-x center calc(var(--pull) + var(--gtop))/var(--gw) var(--gh),linear-gradient(#000 0 0) no-repeat 0 calc(var(--pull) + var(--gtop) + var(--gh) - 1px)/100% 100%}
+.e-lights::before{content:"";position:absolute;left:0;right:0;top:-6px;height:40px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%2244%22 viewBox=%220 0 220 44%22%3E%3Cpath d=%22M-4 -4 H224 V5 L220 6 Q110 46 0 6 L-4 5 Z%22 fill=%22%23f6ead6%22/%3E%3Cpath d=%22M0 6 Q110 46 220 6%22 fill=%22none%22 stroke=%22%235b4632%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2244.0%22 cy=%2227.8%22 r=%229%22 fill=%22%23f2c14e%22 opacity=%22.22%22/%3E%3Crect x=%2241.5%22 y=%2217.8%22 width=%225%22 height=%225%22 rx=%221%22 fill=%22%235b4632%22/%3E%3Cellipse cx=%2244.0%22 cy=%2226.8%22 rx=%224.2%22 ry=%226%22 fill=%22%23f2c14e%22/%3E%3Cellipse cx=%2242.6%22 cy=%2224.8%22 rx=%221.3%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Ccircle cx=%22110.0%22 cy=%2235.0%22 r=%229%22 fill=%22%23e23b45%22 opacity=%22.22%22/%3E%3Crect x=%22107.5%22 y=%2225.0%22 width=%225%22 height=%225%22 rx=%221%22 fill=%22%235b4632%22/%3E%3Cellipse cx=%22110.0%22 cy=%2234.0%22 rx=%224.2%22 ry=%226%22 fill=%22%23e23b45%22/%3E%3Cellipse cx=%22108.6%22 cy=%2232.0%22 rx=%221.3%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Ccircle cx=%22176.0%22 cy=%2227.8%22 r=%229%22 fill=%22%232f9a5c%22 opacity=%22.22%22/%3E%3Crect x=%22173.5%22 y=%2217.8%22 width=%225%22 height=%225%22 rx=%221%22 fill=%22%235b4632%22/%3E%3Cellipse cx=%22176.0%22 cy=%2226.8%22 rx=%224.2%22 ry=%226%22 fill=%22%232f9a5c%22/%3E%3Cellipse cx=%22174.6%22 cy=%2224.8%22 rx=%221.3%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3C/svg%3E") repeat-x left top/200px 40px}
+:root{--glitter:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22%3E%3Ccircle cx=%2234.9%22 cy=%22220.3%22 r=%221.1%22 fill=%22%23f2c14e%22 opacity=%220.26%22/%3E%3Ccircle cx=%22169.4%22 cy=%22205.1%22 r=%221.0%22 fill=%22%23f2c14e%22 opacity=%220.34%22/%3E%3Ccircle cx=%22157.9%22 cy=%22199.5%22 r=%221.3%22 fill=%22%23f2c14e%22 opacity=%220.27%22/%3E%3Ccircle cx=%2226.6%22 cy=%2282.5%22 r=%221.6%22 fill=%22%23f2c14e%22 opacity=%220.19%22/%3E%3Ccircle cx=%2299.1%22 cy=%2256.3%22 r=%221.4%22 fill=%22%23f2c14e%22 opacity=%220.41%22/%3E%3Cpath d=%22M244.2 138.9 Q244.2 143.7 249.0 143.7 Q244.2 143.7 244.2 148.6 Q244.2 143.7 239.3 143.7 Q244.2 143.7 244.2 138.9 Z%22 fill=%22%23ffffff%22 opacity=%220.25%22/%3E%3Ccircle cx=%2275.3%22 cy=%225.6%22 r=%221.5%22 fill=%22%23f2c14e%22 opacity=%220.24%22/%3E%3Ccircle cx=%2231.4%22 cy=%2286.5%22 r=%220.8%22 fill=%22%23f2c14e%22 opacity=%220.34%22/%3E%3Ccircle cx=%2273.9%22 cy=%22253.1%22 r=%221.2%22 fill=%22%23f2c14e%22 opacity=%220.45%22/%3E%3Cpath d=%22M9.0 57.9 Q9.0 63.1 14.2 63.1 Q9.0 63.1 9.0 68.3 Q9.0 63.1 3.8 63.1 Q9.0 63.1 9.0 57.9 Z%22 fill=%22%23f2c14e%22 opacity=%220.31%22/%3E%3Ccircle cx=%22182.8%22 cy=%22175.4%22 r=%220.7%22 fill=%22%23ffffff%22 opacity=%220.21%22/%3E%3Cpath d=%22M42.6 215.2 Q42.6 218.4 45.7 218.4 Q42.6 218.4 42.6 221.6 Q42.6 218.4 39.4 218.4 Q42.6 218.4 42.6 215.2 Z%22 fill=%22%23ffffff%22 opacity=%220.34%22/%3E%3Cpath d=%22M182.9 251.7 Q182.9 255.6 186.8 255.6 Q182.9 255.6 182.9 259.5 Q182.9 255.6 179.0 255.6 Q182.9 255.6 182.9 251.7 Z%22 fill=%22%23f2c14e%22 opacity=%220.39%22/%3E%3Ccircle cx=%223.2%22 cy=%2251.9%22 r=%221.5%22 fill=%22%23ffe7a0%22 opacity=%220.31%22/%3E%3Ccircle cx=%2291.9%22 cy=%22236.5%22 r=%221.7%22 fill=%22%23f2c14e%22 opacity=%220.30%22/%3E%3Ccircle cx=%22244.0%22 cy=%22133.2%22 r=%221.1%22 fill=%22%23ffe7a0%22 opacity=%220.35%22/%3E%3Ccircle cx=%2214.6%22 cy=%22226.2%22 r=%221.5%22 fill=%22%23ffe7a0%22 opacity=%220.48%22/%3E%3Cpath d=%22M107.8 -3.5 Q107.8 0.4 111.7 0.4 Q107.8 0.4 107.8 4.3 Q107.8 0.4 103.8 0.4 Q107.8 0.4 107.8 -3.5 Z%22 fill=%22%23ffffff%22 opacity=%220.33%22/%3E%3Ccircle cx=%2246.1%22 cy=%22152.0%22 r=%221.5%22 fill=%22%23f2c14e%22 opacity=%220.44%22/%3E%3Cpath d=%22M66.4 215.8 Q66.4 218.9 69.4 218.9 Q66.4 218.9 66.4 221.9 Q66.4 218.9 63.3 218.9 Q66.4 218.9 66.4 215.8 Z%22 fill=%22%23f2c14e%22 opacity=%220.21%22/%3E%3Cpath d=%22M196.5 60.7 Q196.5 64.9 200.6 64.9 Q196.5 64.9 196.5 69.0 Q196.5 64.9 192.3 64.9 Q196.5 64.9 196.5 60.7 Z%22 fill=%22%23f2c14e%22 opacity=%220.44%22/%3E%3Ccircle cx=%2243.5%22 cy=%2266.4%22 r=%220.9%22 fill=%22%23ffe7a0%22 opacity=%220.39%22/%3E%3Ccircle cx=%22182.7%22 cy=%22129.1%22 r=%221.1%22 fill=%22%23f2c14e%22 opacity=%220.19%22/%3E%3Ccircle cx=%2248.9%22 cy=%2228.3%22 r=%221.7%22 fill=%22%23ffe7a0%22 opacity=%220.49%22/%3E%3Cpath d=%22M58.6 97.5 Q58.6 103.3 64.4 103.3 Q58.6 103.3 58.6 109.1 Q58.6 103.3 52.8 103.3 Q58.6 103.3 58.6 97.5 Z%22 fill=%22%23f2c14e%22 opacity=%220.41%22/%3E%3Ccircle cx=%22176.3%22 cy=%22141.6%22 r=%221.4%22 fill=%22%23ffe7a0%22 opacity=%220.49%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22170%22 height=%22170%22 viewBox=%220 0 170 170%22%3E%3Ccircle cx=%22162.5%22 cy=%22161.1%22 r=%220.8%22 fill=%22%23f2c14e%22 opacity=%220.21%22/%3E%3Ccircle cx=%22137.5%22 cy=%22145.2%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.37%22/%3E%3Ccircle cx=%2226.9%22 cy=%2273.2%22 r=%221.2%22 fill=%22%23f2c14e%22 opacity=%220.44%22/%3E%3Ccircle cx=%2263.3%22 cy=%22159.1%22 r=%221.0%22 fill=%22%23ffffff%22 opacity=%220.47%22/%3E%3Ccircle cx=%22158.4%22 cy=%22154.3%22 r=%221.2%22 fill=%22%23f2c14e%22 opacity=%220.47%22/%3E%3Ccircle cx=%2240.1%22 cy=%224.1%22 r=%221.0%22 fill=%22%23ffffff%22 opacity=%220.24%22/%3E%3Ccircle cx=%2287.3%22 cy=%2295.2%22 r=%221.6%22 fill=%22%23f2c14e%22 opacity=%220.43%22/%3E%3Ccircle cx=%22129.7%22 cy=%22134.3%22 r=%221.1%22 fill=%22%23ffffff%22 opacity=%220.30%22/%3E%3Ccircle cx=%22162.3%22 cy=%2268.0%22 r=%220.9%22 fill=%22%23f2c14e%22 opacity=%220.39%22/%3E%3Ccircle cx=%2284.7%22 cy=%2287.6%22 r=%221.6%22 fill=%22%23ffffff%22 opacity=%220.39%22/%3E%3Ccircle cx=%2259.6%22 cy=%22123.4%22 r=%221.0%22 fill=%22%23f2c14e%22 opacity=%220.34%22/%3E%3Ccircle cx=%22118.9%22 cy=%2228.2%22 r=%220.9%22 fill=%22%23ffffff%22 opacity=%220.43%22/%3E%3Ccircle cx=%22135.9%22 cy=%22141.3%22 r=%221.2%22 fill=%22%23f2c14e%22 opacity=%220.28%22/%3E%3Ccircle cx=%22158.8%22 cy=%22106.0%22 r=%220.6%22 fill=%22%23f2c14e%22 opacity=%220.43%22/%3E%3Ccircle cx=%22138.6%22 cy=%22169.5%22 r=%220.9%22 fill=%22%23f2c14e%22 opacity=%220.20%22/%3E%3Ccircle cx=%2238.5%22 cy=%22148.8%22 r=%220.9%22 fill=%22%23f2c14e%22 opacity=%220.42%22/%3E%3Ccircle cx=%22140.2%22 cy=%22160.4%22 r=%220.6%22 fill=%22%23f2c14e%22 opacity=%220.32%22/%3E%3Ccircle cx=%2261.6%22 cy=%2229.2%22 r=%220.6%22 fill=%22%23f2c14e%22 opacity=%220.21%22/%3E%3Ccircle cx=%22124.0%22 cy=%223.6%22 r=%221.4%22 fill=%22%23ffffff%22 opacity=%220.22%22/%3E%3Ccircle cx=%2288.9%22 cy=%220.3%22 r=%221.7%22 fill=%22%23f2c14e%22 opacity=%220.43%22/%3E%3Ccircle cx=%220.7%22 cy=%22159.5%22 r=%220.9%22 fill=%22%23f2c14e%22 opacity=%220.27%22/%3E%3Ccircle cx=%2293.8%22 cy=%22102.9%22 r=%221.5%22 fill=%22%23f2c14e%22 opacity=%220.47%22/%3E%3Ccircle cx=%22119.9%22 cy=%2280.4%22 r=%221.5%22 fill=%22%23ffe7a0%22 opacity=%220.21%22/%3E%3Ccircle cx=%224.1%22 cy=%22134.0%22 r=%221.1%22 fill=%22%23ffe7a0%22 opacity=%220.35%22/%3E%3Ccircle cx=%2255.8%22 cy=%22148.7%22 r=%221.1%22 fill=%22%23ffffff%22 opacity=%220.26%22/%3E%3Ccircle cx=%223.1%22 cy=%2294.9%22 r=%220.7%22 fill=%22%23ffe7a0%22 opacity=%220.39%22/%3E%3Ccircle cx=%2229.0%22 cy=%2277.1%22 r=%221.6%22 fill=%22%23ffe7a0%22 opacity=%220.34%22/%3E%3Ccircle cx=%22169.1%22 cy=%2239.5%22 r=%220.9%22 fill=%22%23f2c14e%22 opacity=%220.20%22/%3E%3Ccircle cx=%22134.6%22 cy=%22106.1%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.26%22/%3E%3Ccircle cx=%220.8%22 cy=%226.0%22 r=%220.7%22 fill=%22%23f2c14e%22 opacity=%220.23%22/%3E%3Cpath d=%22M17.3 -2.3 Q17.3 3.4 23.0 3.4 Q17.3 3.4 17.3 9.0 Q17.3 3.4 11.6 3.4 Q17.3 3.4 17.3 -2.3 Z%22 fill=%22%23ffe7a0%22 opacity=%220.21%22/%3E%3Ccircle cx=%2277.2%22 cy=%2291.0%22 r=%221.7%22 fill=%22%23f2c14e%22 opacity=%220.25%22/%3E%3Cpath d=%22M123.9 69.1 Q123.9 73.7 128.6 73.7 Q123.9 73.7 123.9 78.4 Q123.9 73.7 119.2 73.7 Q123.9 73.7 123.9 69.1 Z%22 fill=%22%23f2c14e%22 opacity=%220.37%22/%3E%3Ccircle cx=%2289.3%22 cy=%2230.8%22 r=%220.6%22 fill=%22%23f2c14e%22 opacity=%220.39%22/%3E%3Ccircle cx=%22163.3%22 cy=%2220.2%22 r=%221.0%22 fill=%22%23ffffff%22 opacity=%220.27%22/%3E%3Ccircle cx=%223.2%22 cy=%22116.5%22 r=%221.5%22 fill=%22%23f2c14e%22 opacity=%220.21%22/%3E%3Ccircle cx=%22140.3%22 cy=%22138.1%22 r=%220.8%22 fill=%22%23f2c14e%22 opacity=%220.31%22/%3E%3Ccircle cx=%22100.1%22 cy=%2212.5%22 r=%221.4%22 fill=%22%23ffffff%22 opacity=%220.19%22/%3E%3Ccircle cx=%2237.3%22 cy=%2283.4%22 r=%221.1%22 fill=%22%23f2c14e%22 opacity=%220.36%22/%3E%3Ccircle cx=%22128.1%22 cy=%2267.2%22 r=%221.3%22 fill=%22%23f2c14e%22 opacity=%220.26%22/%3E%3C/svg%3E");--twinkle:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22210%22 height=%22210%22 viewBox=%220 0 210 210%22%3E%3Cpath d=%22M50.0 109.0 Q50.0 114.3 55.3 114.3 Q50.0 114.3 50.0 119.6 Q50.0 114.3 44.6 114.3 Q50.0 114.3 50.0 109.0 Z%22 fill=%22%23ffffff%22 opacity=%220.47%22/%3E%3Cpath d=%22M127.2 183.9 Q127.2 190.9 134.2 190.9 Q127.2 190.9 127.2 197.8 Q127.2 190.9 120.2 190.9 Q127.2 190.9 127.2 183.9 Z%22 fill=%22%23f2c14e%22 opacity=%220.26%22/%3E%3Ccircle cx=%2298.8%22 cy=%22175.7%22 r=%220.9%22 fill=%22%23f2c14e%22 opacity=%220.31%22/%3E%3Ccircle cx=%2231.8%22 cy=%22194.4%22 r=%220.7%22 fill=%22%23f2c14e%22 opacity=%220.42%22/%3E%3Ccircle cx=%22159.2%22 cy=%22124.1%22 r=%220.9%22 fill=%22%23ffffff%22 opacity=%220.43%22/%3E%3Ccircle cx=%22124.9%22 cy=%22193.2%22 r=%221.0%22 fill=%22%23f2c14e%22 opacity=%220.41%22/%3E%3Cpath d=%22M168.2 89.8 Q168.2 93.4 171.7 93.4 Q168.2 93.4 168.2 96.9 Q168.2 93.4 164.6 93.4 Q168.2 93.4 168.2 89.8 Z%22 fill=%22%23ffe7a0%22 opacity=%220.46%22/%3E%3Ccircle cx=%2245.6%22 cy=%22202.8%22 r=%221.1%22 fill=%22%23f2c14e%22 opacity=%220.43%22/%3E%3Ccircle cx=%22175.0%22 cy=%22120.5%22 r=%221.4%22 fill=%22%23f2c14e%22 opacity=%220.37%22/%3E%3Cpath d=%22M195.1 174.7 Q195.1 179.8 200.2 179.8 Q195.1 179.8 195.1 185.0 Q195.1 179.8 189.9 179.8 Q195.1 179.8 195.1 174.7 Z%22 fill=%22%23ffe7a0%22 opacity=%220.40%22/%3E%3Ccircle cx=%22120.1%22 cy=%2221.9%22 r=%220.9%22 fill=%22%23ffe7a0%22 opacity=%220.38%22/%3E%3Ccircle cx=%2226.1%22 cy=%22101.2%22 r=%221.1%22 fill=%22%23f2c14e%22 opacity=%220.21%22/%3E%3Cpath d=%22M31.7 56.3 Q31.7 61.7 37.1 61.7 Q31.7 61.7 31.7 67.2 Q31.7 61.7 26.2 61.7 Q31.7 61.7 31.7 56.3 Z%22 fill=%22%23f2c14e%22 opacity=%220.46%22/%3E%3Ccircle cx=%229.4%22 cy=%22150.9%22 r=%220.9%22 fill=%22%23ffffff%22 opacity=%220.36%22/%3E%3Ccircle cx=%2249.5%22 cy=%227.6%22 r=%220.6%22 fill=%22%23f2c14e%22 opacity=%220.20%22/%3E%3Cpath d=%22M41.5 79.2 Q41.5 85.7 47.9 85.7 Q41.5 85.7 41.5 92.1 Q41.5 85.7 35.0 85.7 Q41.5 85.7 41.5 79.2 Z%22 fill=%22%23ffffff%22 opacity=%220.23%22/%3E%3Ccircle cx=%2265.9%22 cy=%22201.3%22 r=%221.0%22 fill=%22%23f2c14e%22 opacity=%220.30%22/%3E%3Ccircle cx=%22182.0%22 cy=%22143.0%22 r=%221.2%22 fill=%22%23f2c14e%22 opacity=%220.38%22/%3E%3C/svg%3E")}
+/* Together: fir-green velvet with gold glitter under a garland, and the phone between two elves from the game */
+.together{position:relative;padding:calc(clamp(104px,10vw,140px) + var(--pull)) max(5vw,18px) clamp(88px,10vw,144px);background:var(--glitter),radial-gradient(ellipse 80% 90% at 72% 45%,#2c8053 0%,#1c5a39 48%,#123d27 100%);background-size:260px 260px,170px 170px,auto;isolation:isolate;overflow-x:clip}
+.together::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--twinkle) 0 0/210px 210px;animation:twinkle 3.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.08}to{opacity:.6}}
+.together .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.together .panel{max-width:560px}
+.together h2{color:var(--red);margin-bottom:12px}
+.perks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.perks li{display:grid;grid-template-columns:1.9em minmax(0,1fr);align-items:start;line-height:1.5}
+.perks li>span{font-size:1.2em;line-height:1.25}
+.crew{--pw:clamp(180px,20vw,260px);position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px}
+.crew::before{content:"";position:absolute;left:4%;right:4%;bottom:-10px;height:46px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(4,22,12,.62) 0,rgba(4,22,12,.38) 45%,rgba(4,22,12,0) 72%);filter:blur(2px)}
+.crew .phone{position:relative;z-index:1;flex:none;width:var(--pw)}
+.crew-elf{position:relative;z-index:2;flex:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.3))}
+.crew-elf--l{width:calc(var(--pw) * .68);margin-right:calc(var(--pw) * -.15)}
+.crew-elf--r{width:calc(var(--pw) * .82);margin-left:calc(var(--pw) * -.25)}
+
+/* The camera: a cork board, with pictures taken with the game's own camera pinned to it */
+.cork{position:relative;background:radial-gradient(circle at 30% 30%,rgba(110,70,34,.11) 1px,transparent 1.7px) 0 0/19px 17px,radial-gradient(circle at 50% 50%,rgba(120,76,36,.08) 2px,transparent 3px) 5px 7px/43px 39px,linear-gradient(180deg,#d3a46e,#d9b07f 60%,#dcb688)}
+.cork{padding-top:clamp(96px,10vw,144px)}
+.cork h2{color:var(--red2);font-size:clamp(46px,6.4vw,82px);line-height:1}
+.cork .head{display:block}
+.cork .head p{margin-top:16px;color:#2a1607;font-size:clamp(17px,1.5vw,19.5px);font-weight:600;line-height:1.6}
+.cam{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(44px,6vw,80px)}
+.cam .panel h3{color:var(--red);margin-bottom:6px}
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,34px) clamp(14px,2vw,26px);align-items:center;padding-top:120px;max-width:1080px;margin:0 auto}
+.pin{margin:0;position:relative;transform:rotate(var(--r,0deg));transition:transform .2s}
+.pin:hover{transform:rotate(0) scale(1.04);z-index:2}
+.pin .peek{position:absolute;z-index:-1;pointer-events:none;top:0;left:5%;width:37%;box-shadow:none;background:none;cursor:default;transform:translateY(-77%) rotate(-5deg);transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(60,30,8,.3))}
+.pin .peek-m{display:none}
+.pin .peek-d{left:44%}
+@media (min-width:1000px){.pins{padding-top:40px}}
+.pin img{width:100%;box-shadow:0 10px 22px rgba(60,30,8,.38),0 2px 4px rgba(60,30,8,.3);cursor:zoom-in;background:#fff}
+.pin::before{content:"";position:absolute;z-index:1;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff8 0 18%,transparent 26%),var(--pin,#d9363e);box-shadow:0 3px 3px rgba(0,0,0,.35)}
+.pin-l::before{left:16%}
+.pin:nth-child(3n+2){--pin:#2f9a5c}.pin:nth-child(3n){--pin:#f2c14e}
+.board{margin:0}
+.board figcaption{margin-top:22px}
+.board h3{color:var(--red2)}
+.board p{color:#2a1607;font-weight:600;font-size:clamp(16px,1.35vw,18px)}
+.board h3{font-size:clamp(24px,2.4vw,30px)}
+.board .shot{border:8px solid #7a4a26}
+
+/* The cabin band is gingerbread, with icing along its top */
+.ginger{background:radial-gradient(circle at 30% 40%,rgba(60,25,8,.22) 1px,transparent 1.7px) 0 0/23px 19px,radial-gradient(circle at 70% 60%,rgba(255,222,176,.12) 1px,transparent 1.9px) 0 0/31px 27px,linear-gradient(175deg,#8f5128,#74401f);color:#fff3d6}
+.ginger .muted{color:#f0d9bf}
+.phone{margin:0;border-radius:38px;padding:10px;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 2px #333}
+.phone img{border-radius:29px;cursor:zoom-in}
+.phone figcaption{color:#fff;text-align:center;font-weight:800;font-size:15px;padding:12px 0 4px}
+
+/* Gallery */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78vw,520px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.gal figcaption{font-weight:700;font-size:15px;padding-top:10px;color:#c4cde6}
+.galnav{display:flex;gap:10px}
+.galnav button{width:48px;height:48px;border-radius:50%;border:2px solid #c4cde6;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.galnav button:hover{background:rgba(255,255,255,.1)}
+
+/* Organiser */
+.org{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.org ol{margin:18px 0 26px;padding-left:1.3em;display:grid;gap:10px}
+.org ol li::marker{font:400 20px 'Lobster',cursive;color:var(--red)}
+.faq details{background:#fff;border-radius:16px;padding:0 20px;margin-bottom:12px;box-shadow:0 2px 0 #e9dcc6}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;font-size:16px}
+
+footer{background:var(--night2);color:#c4cde6;padding:44px max(5vw,18px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .logo{font-size:26px}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,94vw)}
+dialog::backdrop{background:rgba(10,14,40,.85)}
+dialog img{border-radius:14px;max-height:86vh;width:auto;margin:0 auto}
+dialog p{color:#fff;text-align:center;font-weight:700;margin:12px 0 0}
+dialog button{position:fixed;top:14px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:24px;cursor:pointer}
+
+/* Figures from the game, cut out with their own shadow */
+.fig{position:absolute;z-index:4;pointer-events:none;display:block}
+.fig img{display:block;width:100%;height:auto}
+.fig-santa{width:clamp(118px,11vw,156px);left:clamp(-128px,-8.8vw,-92px);bottom:-30px}
+.fig-tindra{width:112px;right:34px;top:-160px}
+.santa ul{padding-right:56px}
+.try{display:flex;align-items:flex-end;gap:6px;margin-top:44px}
+.fig-elf{position:relative;width:70px;margin:0 0 -4px 4px;flex:none}
+.say{position:absolute;left:78%;bottom:84%;white-space:nowrap;background:#fff;border:2px solid #e9dcc6;border-radius:14px 14px 14px 4px;padding:6px 12px;font:400 19px/1.1 'Lobster',cursive;color:var(--red);box-shadow:0 2px 0 #e9dcc6;transform:rotate(-4deg)}
+footer{position:relative}
+.fig-sleigh{width:clamp(250px,28vw,400px);right:7vw;bottom:calc(100% + 34px);animation:fly 6s ease-in-out infinite}
+.fig-sleigh::before{content:"";position:absolute;right:97%;top:44%;width:58%;height:26px;background:radial-gradient(circle,#f2c14e 0 1.6px,transparent 2.6px) 0 4px/19px 13px,radial-gradient(circle,#ffe39a 0 1.1px,transparent 2px) 9px 11px/23px 15px;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);transform:rotate(4deg)}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(.5deg)}}
+@media(max-width:900px){.fig-santa{width:96px;left:-14px;bottom:-44px}.santa ul{padding-right:0}#arrangor{padding-bottom:170px}}
+@media(max-width:700px){.fig-tindra{width:84px;right:16px;top:-122px}.doors{margin-top:100px}.say{left:auto;right:62%;border-radius:14px 14px 4px 14px;transform:rotate(3deg)}.fig-sleigh{right:4vw;bottom:calc(100% + 22px)}}
+@media(prefers-reduced-motion:reduce){.fig-sleigh{animation:none}}
+@media(min-width:821px){.hero{padding-top:190px}}
+@media(max-width:820px){.hero-peek{width:92px;left:calc(min(600px,100%) - 70px);top:-100px;transform:rotate(14deg)}}
+@media(max-width:640px){.hero-peek{left:calc(100% - 112px);top:-104px;transform:rotate(9deg)}}
+@media(max-width:900px){
+  .santa,.org,.together .wrap,.join,.studio,.cam{grid-template-columns:minmax(0,1fr)}
+  .builder{max-width:560px;margin:0 auto}
+  .cabin{grid-template-columns:minmax(0,1fr)}
+  .street{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(8px,4vw,24px)}
+  .street span{font-size:12.5px;padding:5px 11px}
+  .crew{--pw:min(250px,42vw)}
+  .card--wide{grid-template-columns:minmax(0,1fr)}.card--wide img{min-height:0;aspect-ratio:16/10}
+  .pc.card--wide::before{right:-1px;width:auto}.pc.card--wide img{border-radius:5px 5px 0 0}.pc.card--wide>div{border-left:0;margin:0}
+  .top{position:static}
+}
+@media(max-width:700px){
+  .hero{min-height:0;padding:0;display:block;background:var(--paper)}
+  .hero>img{position:static;height:auto;aspect-ratio:4/3;object-position:50% 30%}
+  .hero::after,.snow{display:none}
+  .hero .wrap{padding:0 14px 76px;margin-top:-56px;position:relative}
+  .cabin{grid-template-columns:minmax(0,1fr)}
+  .pins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pins{padding-top:120px}
+  .pin .peek-m{display:block;width:40%;left:3%}
+  .pin .peek-d{display:none}
+  .e-trees-night::before{height:46px;background-size:265px 46px}
+  :root{--gtop:-37px;--gw:224px;--gh:63px;--pull:29px}
+  .e-drift-paper::before,.e-drift-cream::before{height:28px;background-size:364px 28px}
+}
+@media(prefers-reduced-motion:reduce){.stage img,.opts button,.pin{transition:none}.snow,.together::after{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nissebyen, til toppen">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 6 16h5l-6 8h22l-6-8h5z" fill="#2f9a5c"/><rect x="14" y="24" width="4" height="5" fill="#8c5427"/><circle cx="16" cy="3" r="2.6" fill="#f2c14e"/></svg>
+      Nissebyen
+    </a>
+    <nav class="nav" aria-label="Innhold">
+      <a href="#alven">Alven din</a>
+      <a href="#aktiviteter">Aktiviteter</a>
+      <a href="#secret-santa">Secret Santa</a>
+      <a href="#bli-med">Bli med</a>
+      <a href="#sporsmal">Spørsmål</a>
+    </nav>
+    <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">Gå inn i landsbyen</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <img src="bilder/torget-skumring.jpg" width="2400" height="1350" alt="Torget i Nissebyen i skumringen: et stort juletre med lys, klokketårnet, pepperkakehytter og alver med navneskilt i snøen." fetchpriority="high">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="hero-peek" src="bilder/alv-titter.webp" width="275" height="480" alt="" aria-hidden="true">
+    <div class="panel">
+      <h1 id="hero-title">Velkommen til Nissebyen</h1>
+      <p class="tag">En koselig nisseby der kollegene møtes i førjulstiden.</p>
+      <p>Lag din egen alv, strikk en julegenser og ta med kjæledyret ditt på tur mellom pepperkakehyttene. Her møter du kollegene dine live: kast snøball, ta en runde på skøyteisen, dans på Sus &amp; Brus eller spill julesanger sammen på torget. Og vil kontoret ha Secret Santa, ordner alvene det også.</p>
+      <div class="ctas">
+        <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">🎄 Gå inn i landsbyen</a>
+        <a class="btn" href="#bli-med">Slik blir du med</a>
+      </div>
+      <ul class="facts">
+        <li>Rett i nettleseren</li>
+        <li>PC og mobil</li>
+        <li>Ingen konto, bare din egen lenke</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="garland" aria-hidden="true"></div>
+<section class="together swag-top" id="sammen" aria-labelledby="together-title">
+  <div class="wrap">
+    <div class="panel">
+      <h2 id="together-title">Sammen med kollegene</h2>
+      <p style="margin:0">Er dere inne samtidig, ser dere hverandre live: hvor folk går, hva de spiller og hvem som kaster snøball på hvem.</p>
+      <ul class="perks">
+        <li><span aria-hidden="true">👋</span>Vink, jubel, dans eller del ut en ørefik, så svarer alvene rundt deg.</li>
+        <li><span aria-hidden="true">❄️</span>Snøballtreff havner på Naughty-listen og vink på Nice-listen. Tavla ved porten viser hvem som ligger an til kull i år.</li>
+        <li><span aria-hidden="true">🚶</span>De som ikke er inne akkurat nå, rusler rundt på torget i sine egne klær, så landsbyen er aldri tom.</li>
+        <li><span aria-hidden="true">🌌</span>Landsbyen går etter klokka, med skumring, julelys og nordlys utover dagen. Fra 1. desember tennes nye lys langs stiene hver dag.</li>
+        <li><span aria-hidden="true">📱</span>Like fint på mobilen: joystick, trykk der du vil gå, og knapper i stedet for taster.</li>
+      </ul>
+    </div>
+    <div class="crew">
+      <img class="crew-elf crew-elf--l" src="bilder/alv-jubel.webp" width="481" height="976" alt="En alv i reinsdyrgenser og rød nisselue jubler med armene i været." loading="lazy">
+      <figure class="phone">
+        <img src="bilder/mobil.jpg" width="780" height="1688" alt="Nissebyen på mobil, med alver ved juletreet, joystick og handlingsknapper." loading="lazy">
+        <figcaption>Nissebyen på mobilen</figcaption>
+      </figure>
+      <img class="crew-elf crew-elf--r" src="bilder/alv-tommel-corgi.webp" width="578" height="968" alt="En skjeggete alv med briller og selburosegenser gir tommel opp, med corgien sin ved siden av." loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band studio-band edge-up e-knit" id="alven" aria-labelledby="elf-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="elf-title">Lag din egen alv</h2>
+      <p>Alven din er deg i landsbyen, og den er det kollegene ser. Strikk julegenseren selv, velg instrumentet du spiller i orkesteret, og ta med et kjæledyr som følger deg overalt.</p>
+    </div>
+    <div class="studio">
+      <figure class="stage">
+        <img id="stage-img" src="bilder/alv-genser-stygg.jpg" width="1000" height="800" alt="">
+        <figcaption id="stage-cap"></figcaption>
+      </figure>
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label="Velg hva du vil se">
+          <button type="button" role="tab" id="tab-genser" aria-controls="pane" aria-selected="true" data-tab="genser">🧶 Julegenser</button>
+          <button type="button" role="tab" id="tab-instrument" aria-controls="pane" aria-selected="false" tabindex="-1" data-tab="instrument">🎺 Instrument</button>
+          <button type="button" role="tab" id="tab-dyr" aria-controls="pane" aria-selected="false" tabindex="-1" data-tab="dyr">🐾 Kjæledyr</button>
+        </div>
+        <div id="pane" role="tabpanel" aria-labelledby="tab-genser">
+          <p id="pane-text"></p>
+          <div class="opts" id="opts" role="group" aria-label="Valg"></div>
+          <p class="more" id="pane-more"></p>
+        </div>
+      </div>
+    </div>
+    <ul class="chips" aria-label="Mer i alvebyggeren">
+      <li>🎩 Nisselue, gevir, krone eller topplue</li><li>💇 Ni frisyrer og åtte skjegg</li><li>👓 Briller, monokkel og karnevalsmaske</li><li>🤵 Dress og kjole til julebordet</li><li>👗 Lagre opptil åtte antrekk</li><li>🎲 Tilfeldig alv</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band cork edge-up e-photos" id="kamera" aria-labelledby="cam-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="cam-title">Si ooost!</h2>
+      <p>Kameraet har blitt en av favorittene i landsbyen. Ta selfier med grimaser og positurer, knips kollegene på torget, og heng de beste bildene opp på Fototavla.</p>
+    </div>
+    <div class="pins">
+      <figure class="pin" style="--r:-3deg"><img src="bilder/foto-tunge.jpg" width="1420" height="1115" alt="Julekort med en selfie: en alv i lilla genser rekker tunge og gjør fredstegn foran porten til Nissebyen. Teksten er «God jul!»." loading="lazy"></figure>
+      <figure class="pin" style="--r:2.5deg"><img class="peek peek-m" src="bilder/alv-kamera.webp" width="419" height="1028" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-isen.jpg" width="1382" height="1083" alt="Polaroid med en selfie på Isvannet: en overrasket alv med armene i været. Teksten er «Første tur på isen»." loading="lazy"></figure>
+      <figure class="pin" style="--r:-1.5deg"><img class="peek peek-d" src="bilder/alv-kamera.webp" width="419" height="1028" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-gruppe.jpg" width="1420" height="1115" alt="Julekort med et gruppebilde: fem alver foran juletreet i skumringen, med armene i været, fredstegn, hjerte, tommel opp og disko. Teksten er «Hele gjengen!»." loading="lazy"></figure>
+      <figure class="pin" style="--r:3deg"><img src="bilder/foto-skrik.jpg" width="1420" height="1115" alt="Julekort med en selfie: en alv skriker med vottene mot kinnene på Snømannsletta. Teksten er «Snøballkrig!»." loading="lazy"></figure>
+      <figure class="pin" style="--r:-2.5deg"><img src="bilder/foto-sus-og-brus.jpg" width="1382" height="1083" alt="Polaroid med en selfie om kvelden: en alv med stort skjegg sender et kyss og holder et hjerte, med torget og juletreet bak. Teksten er «Kveld på Sus &amp; Brus»." loading="lazy"></figure>
+      <figure class="pin pin-l" style="--r:1.5deg"><img src="bilder/foto-dans.jpg" width="1280" height="853" alt="Bilde uten ramme: kolleger som danser på det lysende dansegulvet foran baren Sus &amp; Brus om kvelden, under neonskiltet." loading="lazy"></figure>
+    </div>
+    <div class="cam">
+      <div class="panel">
+        <h3>Slik tar du bilder</h3>
+        <ul class="perks">
+          <li><span aria-hidden="true">📸</span>Kameraet henger rundt halsen. Trykk P, eller 🤳 på mobilen, så kommer søkeren opp.</li>
+          <li><span aria-hidden="true">🤳</span>Snu kameraet til selfie og velg blant tolv ansiktsuttrykk og tolv positurer. Rekk tunge, blunk, skrik eller send et slengkyss.</li>
+          <li><span aria-hidden="true">📣</span>Rop «Si ooost!», så snur alvene rundt deg seg og vinker.</li>
+          <li><span aria-hidden="true">⏱️</span>Med selvutløseren setter du fra deg kameraet og blir med på gruppebildet selv.</li>
+          <li><span aria-hidden="true">🎄</span>Bildet blir et julekort, en polaroid eller et bilde uten ramme, med en hilsen du skriver selv. Last det ned, kopier det eller del det rett fra mobilen.</li>
+          <li><span aria-hidden="true">🖼️</span>Lagre de beste i albumet ditt, med plass til 30 bilder. Derfra kan de henge på Fototavla og vises på storskjermen.</li>
+        </ul>
+      </div>
+      <figure class="board">
+        <img class="shot" src="bilder/fototavla.jpg" width="1600" height="1000" alt="Fototavla på torget: en korktavle i treramme med åtte bilder kollegene har hengt opp, ved siden av Naughty & Nice-tavla." loading="lazy">
+        <figcaption>
+          <h3>Fototavla på torget</h3>
+          <p style="margin-top:10px">Tavla står ved Naughty &amp; Nice, med de åtte nyeste bildene kollegene har hengt opp. Trykk E ved tavla for å se alle sammen.</p>
+          <p style="margin:0">Det er ingen likes eller stemmer, bare bilder. Du bestemmer selv hvilke av dine som henger der, og arrangøren kan ta ned det som ikke passer.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band edge-up e-drift-paper" id="aktiviteter" aria-labelledby="act-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="act-title">Alltid noe å finne på</h2>
+      <p class="muted">Ta en snøballrunde i lunsjen, let etter dagens ti pakker eller bli med på en curlingkamp. Landsbyen blir litt mer julete for hver dag i desember.</p>
+    </div>
+    <div class="grid">
+      <article class="card card--wide pc" style="--sc:#5aa6d6">
+        <img src="bilder/isvannet.jpg" width="1600" height="1000" alt="Det islagte vannet med curlingbane, hockeyrink, pingviner og en alv på isen." loading="lazy">
+        <div><span class="stamp" aria-hidden="true">⛸️</span><span class="pmark" aria-hidden="true"></span><span class="from">Hilsen fra</span><h3>Isvannet</h3><p>Ta på skøytene og gli ut på isen. Her er curlingbane, hockeyrink med Straffeslag, isfiske med «Dagens fangst» på tavla og kakaobu ved bredden.</p></div>
+      </article>
+      <article class="card pc" style="--sc:#c8323a"><img src="bilder/snoballbanen.jpg" width="1600" height="1000" alt="Snøballbanen med blinker og gullstjerne bak disken." loading="lazy"><div><h3>Snøballbanen</h3><p>45 sekunder, blinker og gullstjerner. Den beste poengsummen hver dag havner på tavla ved boden.</p></div></article>
+      <article class="card pc" style="--sc:#2f8a55"><img src="bilder/julekalenderen.jpg" width="700" height="860" style="object-position:50% 97%" alt="Julekalenderen med 24 luker i rødt, grønt, krem og gull." loading="lazy"><div><h3>Julekalenderen</h3><p>En ny luke hver morgen fra 1. til 24. desember, med julequiz, små utfordringer og hilsener fra alvene. For hver luke du åpner, henger det en ny gullkule over hytta di.</p></div></article>
+      <article class="card pc" style="--sc:#1fa39a"><img src="bilder/sus-og-brus-dansegulvet.jpg" width="1600" height="1000" alt="Dansegulvet på Sus &amp; Brus om natten med lysende fliser og dansende alver." loading="lazy"><div><h3>Sus &amp; Brus</h3><p>En tropisk strandbar i snøen, med DJ Frost, lysende dansegulv og dansekonkurranse.</p></div></article>
+      <article class="card pc" style="--sc:#d9822b"><img src="bilder/nisseverkstedet.jpg" width="1600" height="1000" alt="Nisseverkstedet på torget, med julenissen og alver foran." loading="lazy"><div><h3>Nisseverkstedet</h3><p>Sank kongler, granbar og rognebær ute, og lag leker og pynt av dem. Vis dem fram på benken ved hytta di, eller gi dem bort.</p></div></article>
+      <article class="card pc" style="--sc:#7fb2e0"><img src="bilder/snomannsletta.jpg" width="1600" height="1000" alt="Snømannsletta med ni pyntede snømenn bak et tau med polkagrisstolper." loading="lazy"><div><h3>Snømannsletta</h3><p>Rull tre kuler, stabel dem og pynt med hatt, nese og skjerf. Snømannen din står der for alle.</p></div></article>
+      <article class="card pc" style="--sc:#3d7fd6"><img src="bilder/hoppbakken.jpg" width="1600" height="1000" alt="Hoppbakken med heis og publikum i bunnen." loading="lazy"><div><h3>Hoppbakken og lysløypa</h3><p>Ta T-kroken opp, sats på kanten og len deg fram i lufta. Eller gå en rolig runde i den opplyste løypa gjennom skogen.</p></div></article>
+      <article class="card pc" style="--sc:#e2a92e"><img src="bilder/landsbyorkesteret.jpg" width="1600" height="1000" alt="To alver som spiller på torget, med juletreet og kolleger bak." loading="lazy"><div><h3>Landsbyorkesteret</h3><p>Alle alver har et instrument. Begynn å spille, så går du inn i julesangen som allerede spilles, i takt med alle andre.</p></div></article>
+      <article class="card pc" style="--sc:#8f5128"><img src="bilder/rudolf-flytur.jpg" width="1600" height="1000" alt="En alv rir på Rudolf over isen, med landsbyen i skumringen bak." loading="lazy"><div><h3>Rudolf og snøscooteren</h3><p>Klapp Rudolf, så får du ri. Han flyr også. Eller ta snøscooteren, sparkstøttingen eller kjelken.</p></div></article>
+      <article class="card pc" style="--sc:#4f8a3a"><img src="bilder/elgen.jpg" width="1600" height="1000" alt="En elg mellom grantrærne i skogen utenfor landsbyen." loading="lazy"><div><h3>Skogens dyr</h3><p>Elg, rev, hare og dompap lever sine egne liv utenfor gjerdet. List deg innpå for å komme nærmere.</p></div></article>
+      <article class="card pc" style="--sc:#1d2756"><img src="bilder/casinoet.jpg" width="1600" height="1000" alt="Kasinoet Sukkerspinn &amp; Vinn om natten, med neonskilt og lyskastere." loading="lazy"><div><h3>Sukkerspinn &amp; Vinn</h3><p>Rulett og spilleautomat om pepperkaker. Bare på liksom, aldri ekte penger.</p></div></article>
+      <article class="card pc" style="--sc:#6b5aa8"><img src="bilder/minnelunden.jpg" width="1600" height="1000" alt="Minnelunden om natten, med minnestein, lykter og vennlige spøkelser." loading="lazy"><div><h3>Minnelunden</h3><p>Kolleger som har sluttet svever rundt som vennlige spøkelser. Vink, så sier de «Bø!» tilbake.</p></div></article>
+      <article class="card pc" style="--sc:#b8232c"><img src="bilder/gjesteboka.jpg" width="1600" height="1000" alt="Den store gjesteboka på torget, med opplyste hytter bak." loading="lazy"><div><h3>Gjesteboka</h3><p>En stor bok på torget, mellom treet og julekalenderen. Skriv en hilsen til hele landsbyen, og les hva de andre har skrevet.</p></div></article>
+    </div>
+    <ul class="chips" aria-label="Mer å oppdage">
+      <li>🎁 Ti pakker å finne hver dag</li><li>😇 Naughty &amp; Nice-listen</li><li>🏆 Prestasjoner</li><li>👼 Snøengler</li><li>🕯️ Adventskransen</li><li>🎆 Fyrverkeri på gavedagen</li><li>🥣 Fjøsnissen og grøten</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band ginger edge-up e-ginger" aria-labelledby="cabin-title">
+  <div class="wrap">
+    <div class="cabin">
+      <div>
+        <h2 id="cabin-title">Din egen hytte</h2>
+        <p class="lead" style="margin-top:16px">Alle får en pepperkakehytte. Mal veggene i marsipan, heng opp lysslynger og sett ut lykter og juletre i hagen. Gå inn og innred rommet, med peis og vindu ut mot snøen.</p>
+        <p class="muted">Mer pynt låses opp etter hvert som du åpner luker i julekalenderen: sjokoladetak, istapper, rein på taket og nissen i pipa.</p>
+      </div>
+      <figure class="room"><img class="shot" src="bilder/inne-i-hytta.jpg" width="1600" height="1000" alt="Inne i hytta: et rom med peis, seng, bord og en alv, sett ovenfra som et dukkehus." loading="lazy"></figure>
+    </div>
+    <ul class="street" aria-label="Fire hytter pyntet på hver sin måte">
+      <li><img src="bilder/hytte-klassisk.webp" width="640" height="655" alt="Pepperkakehytte med snø på taket, stjerne på toppen, fargerike lys, juletre og to lykter ved døra." loading="lazy"><span>Pepperkake og snøtak</span></li>
+      <li><img src="bilder/hytte-rosa.webp" width="640" height="655" alt="Rosa marsipanhytte med rødt tak, rein på taket, røde skodder, polkagriser og en snømann." loading="lazy"><span>Rosa marsipan med rein på taket</span></li>
+      <li><img src="bilder/hytte-mint.webp" width="640" height="655" alt="Mintgrønn hytte med sjokoladetak, blå lys, istapper, nissen i pipa, gaver og en kjelke." loading="lazy"><span>Mintgrønn med nissen i pipa</span></li>
+      <li><img src="bilder/hytte-hvit.webp" width="640" height="655" alt="Hvit glasurhytte med grønt tak, røde lys, grønne skodder, juletre og postkasse." loading="lazy"><span>Hvit glasur og grønt tak</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band edge-up e-drift-paper edge-down e-icicles" id="bli-med" aria-labelledby="join-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="join-title">Slik blir du med</h2>
+      <p class="muted">Ingen registrering og ingen app. Invitasjonen fra arrangøren er nøkkelen din til landsbyen, og uten den kan du se deg rundt som gjest.</p>
+    </div>
+    <div class="join">
+    <ol class="doors">
+      <li class="door"><span class="n">1</span><h3>Åpne invitasjonen</h3><p>Du får en personlig lenke fra arrangøren. Den er innloggingen din, så ikke del den med noen.</p></li>
+      <li class="door"><span class="n">2</span><h3>Lag alven din</h3><p>Velg lue, hår, skjegg, julegenser, briller, instrument og kjæledyr. Alven din er den kollegene ser.</p></li>
+      <li class="door"><span class="n">3</span><h3>Gå på oppdagelse</h3><p>Tindra ved porten viser deg veien, kartet har alle stedene, og oppgavelisten sier hva du kan finne på i dag.</p></li>
+      <li class="door"><span class="n">4</span><h3>Si hei til kollegene</h3><p>Vink, kast en snøball eller bli med i orkesteret. Alvene rundt deg svarer, og noen slår nok tilbake.</p></li>
+      <li class="fig fig-tindra" aria-hidden="true"><img src="bilder/tindra.webp" width="264" height="420" alt="" loading="lazy"></li>
+    </ol>
+    <figure class="builder"><img class="shot" src="bilder/alvebyggeren.jpg" width="940" height="860" alt="Alvebyggeren: alven på en egen scene, med faner for lue, hår og skjegg, ansikt, briller, overtøy, instrument og kjæledyr." loading="lazy"><figcaption>Alvebyggeren: ni faner med lue, hår, julegenser, kjæledyr og mye mer.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band night" aria-labelledby="gal-title" style="background:var(--night2)">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="gal-title" style="color:var(--gold)">Flere bilder fra landsbyen</h2>
+      <div class="galnav"><button type="button" id="prev" aria-label="Forrige bilde">‹</button><button type="button" id="next" aria-label="Neste bilde">›</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Bildegalleri, bruk piltastene">
+      <figure><img class="shot" src="bilder/kolleger-ved-treet.jpg" width="2000" height="1125" alt="Alver samlet ved juletreet på torget, under lysslynger og nordlys." loading="lazy"><figcaption>Kolleger samlet ved treet</figcaption></figure>
+      <figure><img class="shot" src="bilder/sus-og-brus.jpg" width="1600" height="1000" alt="Baren Sus &amp; Brus om natten med palmer, tiki-fakler og lyskastere." loading="lazy"><figcaption>Sus &amp; Brus om kvelden</figcaption></figure>
+      <figure><img class="shot" src="bilder/torget-nordlys.jpg" width="2400" height="1350" alt="Torget ovenfra om natten, med nordlys over fjellene og lys i alle hyttene." loading="lazy"><figcaption>Torget under nordlyset</figcaption></figure>
+      <figure><img class="shot" src="bilder/curling-og-hockey.jpg" width="1600" height="1000" alt="Curlingbanen og hockeyrinken på isen, med pingviner." loading="lazy"><figcaption>Curling og hockey på Isvannet</figcaption></figure>
+      <figure><img class="shot" src="bilder/reven.jpg" width="1600" height="1000" alt="En rev i snøen i skumringen, med reinsdyr lenger bak." loading="lazy"><figcaption>Reven i skumringen</figcaption></figure>
+      <figure><img class="shot" src="bilder/lysloypa.jpg" width="1600" height="1000" alt="Inngangen til lysløypa om natten, med hoppbakken bak." loading="lazy"><figcaption>Lysløypa</figcaption></figure>
+      <figure><img class="shot" src="bilder/snoscooter.jpg" width="1600" height="1000" alt="En alv på snøscooter mellom opplyste hytter i skumringen." loading="lazy"><figcaption>Snøscooter i skumringen</figcaption></figure>
+      <figure><img class="shot" src="bilder/isfiske.jpg" width="1600" height="1000" alt="En alv ved et hull i isen med bøtte og fiskestang." loading="lazy"><figcaption>Isfiske</figcaption></figure>
+      <figure><img class="shot" src="bilder/kirken.jpg" width="1600" height="1000" alt="Den hvite kirken på en ås i skumringen, med opplyste vinduer." loading="lazy"><figcaption>Kirken på åsen, der klokka slår hver time</figcaption></figure>
+      <figure><img class="shot" src="bilder/torget-ovenfra.jpg" width="1600" height="1000" alt="Torget ovenfra i skumringen, med kolleger, juletreet og klokketårnet." loading="lazy"><figcaption>Kollegene på torget</figcaption></figure>
+      <figure><img class="shot" src="bilder/tindra.jpg" width="1600" height="1000" alt="Tindra, vertsalven ved porten, med hjelpepanelet åpent." loading="lazy"><figcaption>Tindra viser deg veien</figcaption></figure>
+      <figure><img class="shot" src="bilder/gester-ved-treet.jpg" width="1600" height="1000" alt="En alv danser foran juletreet med gaver under." loading="lazy"><figcaption>Dans under juletreet</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band edge-up e-drift-cream" id="secret-santa" aria-labelledby="santa-title" style="background:var(--cream)">
+  <div class="wrap santa">
+    <div>
+      <h2 id="santa-title">Secret Santa, om dere vil</h2>
+      <p class="lead" style="margin-top:16px">Nissebyen kan også ordne kontorets gavebytte. Alle skriver ønskebrev på Postkontoret, og etter trekningen har postmesteren et brev til deg med navnet på den du skal kjøpe til. Ingen ser hvem som kjøper til hvem, heller ikke arrangøren.</p>
+      <ul>
+        <li data-i="✉️">Spør anonymt i Alveposten. Brevene kommer fram med slede 10 til 40 minutter senere, så ingen kan gjette hvem som satt ved pulten.</li>
+        <li data-i="✅">En privat sjekkliste i julekalenderen holder deg i rute: kjøpt, pakket, under treet.</li>
+        <li data-i="🙋">Vil du ikke være med, står du bare over. Resten av landsbyen er like åpen.</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <img src="bilder/postkontoret-kort.webp" width="540" height="808" alt="Brevet fra Postkontoret: du er Secret Santa for en kollega, med ønskebrevet deres." loading="lazy">
+      <img src="bilder/alveposten-kort.webp" width="540" height="658" alt="Alveposten: en anonym samtale med den du kjøper gave til." loading="lazy">
+      <span class="fig fig-santa" aria-hidden="true"><img src="bilder/julenissen.webp" width="333" height="520" alt="" loading="lazy"></span>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<section class="band e-lights" id="arrangor" aria-labelledby="org-title">
+  <div class="wrap org">
+    <div>
+      <h2 id="org-title">For arrangøren</h2>
+      <p class="lead" style="margin-top:16px">Du setter opp landsbyen på noen minutter.</p>
+      <ol>
+        <li>Gi landsbyen et navn.</li>
+        <li>Lim inn navnene på kollegene, ett per linje.</li>
+        <li>Send hver kollega den personlige lenken sin, privat.</li>
+        <li>Legg til kontorets hunder og katter, og tidligere kolleger i Minnelunden, om du vil.</li>
+        <li>Skal dere ha Secret Santa: sett gavedag og budsjett, og trykk «Trekk navn» når ønskebrevene er skrevet. Ingen ser hele listen, heller ikke du.</li>
+      </ol>
+      <p>Sett storskjermen i sosialsonen på <b>/tv</b>, så glir kameraet rundt i landsbyen med dagens topplister, dagens fangst på isen og nyheter fra landsbyen.</p>
+      <div class="try">
+        <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">Prøv demoen først</a>
+        <span class="fig-elf" aria-hidden="true"><img src="bilder/alv-vinker.webp" width="199" height="400" alt="" loading="lazy" style="display:block;width:100%;height:auto"><span class="say">Denne veien!</span></span>
+      </div>
+    </div>
+    <div class="faq" id="sporsmal">
+      <h2 style="font-size:36px;margin-bottom:18px">Spørsmål</h2>
+      <details><summary>Må jeg installere noe?</summary><p>Nei. Landsbyen kjører i nettleseren, på PC, Mac, nettbrett og mobil.</p></details>
+      <details><summary>Hvem kan lese ønskebrevet mitt?</summary><p>Bare den som trekker deg. Ønskebrevene vises aldri i landsbyen eller på storskjermen.</p></details>
+      <details><summary>Må jeg være med på Secret Santa?</summary><p>Nei. Du kan stå over gavebyttet og bruke landsbyen akkurat som alle andre.</p></details>
+      <details><summary>Kan jeg se meg rundt uten invitasjon?</summary><p>Ja, som gjest. Du kan gå rundt, kaste snøball og prøve alvebyggeren, men ingenting blir lagret, og du er ikke med i trekningen.</p></details>
+      <details><summary>Hva om jeg mister lenken?</summary><p>Spør arrangøren, som finner den igjen på arrangørsiden.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="edge-up e-trees-night">
+  <span class="fig fig-sleigh" aria-hidden="true"><img src="bilder/sleden.webp" width="960" height="388" alt="" loading="lazy"></span>
+  <div class="wrap">
+    <span class="logo">Nissebyen</span>
+    <span>En koselig nisseby der kollegene møtes i førjulstiden.</span>
+    <span>Skjermbilder fra spillet, med oppdiktede kolleger. Lenkene går til demoen.</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Forstørret bilde">
+  <button type="button" id="lbx" aria-label="Lukk">×</button>
+  <img id="lbimg" src="" alt="">
+  <p id="lbcap"></p>
+</dialog>
+
+<script>
+{
+  const gal = document.getElementById('gal');
+  const step = (dir) => {
+    const fig = gal.querySelector('figure');
+    gal.scrollBy({ left: dir * (fig.getBoundingClientRect().width + 18), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
+  // The dressing room: tabs, options, one picture each
+  const ELF = {
+    genser: {
+      text: 'Strikk din egen julegenser: garn, strikkemønster, motiv foran og bak, en ferdig tekst, opptil tre slags pynt og passform. Du kan ha tre gensere i skapet og bytte når du vil.',
+      more: 'Ikke inspirert? «🎲 Tilfeldig genser» eller «🤢 Så stygg som mulig» gjør jobben for deg.',
+      opts: [
+        ['🤢', 'Så stygg som mulig', 'alv-genser-stygg', 'Så stygg som mulig: giftgrønn sikksakk, gløggkopp og tekst, lyslenke, bjeller og pomponger, i altfor stor størrelse.'],
+        ['🦌', 'Reinsdyr', 'alv-genser-reinsdyr', 'Klassisk rød med snøfnugg, reinsdyr og rød nese.'],
+        ['⭐', 'Selburoser', 'alv-genser-selburoser', 'Mørkeblå med selburoser, hvitt garn og en gul stjerne foran.'],
+        ['🎅', 'Ho ho ho', 'alv-genser-hohoho', 'Grønn og rutete, med «HO HO HO» og glitterbånd nederst.'],
+        ['🍪', 'Pepperkake', 'alv-genser-pepperkake', 'Brun med prikker, pepperkakemann, sløyfe og høy hals.'],
+        ['🧶', 'Strikk din egen', 'alv-strikk', 'Strikkesiden i alvebyggeren: alt du velger, vises på alven med en gang.', true],
+      ],
+    },
+    instrument: {
+      text: 'Alle alver har et instrument. Hold C (eller 🎵), så spiller alven sin stemme i julesangen som går, i takt med alle andre som spiller. Fem kolleger på torget blir et helt orkester.',
+      more: 'Også bjeller, skarptromme, fløyte, klokkespill, trombone, eller sang.',
+      opts: [
+        ['🪗', 'Trekkspill', 'alv-instrument-accordion', 'Trekkspill: melodien, med um-pa-pa-akkorder.'],
+        ['📯', 'Tuba', 'alv-instrument-tuba', 'Tuba: bassen som holder orkesteret sammen.'],
+        ['🎺', 'Trompet', 'alv-instrument-trumpet', 'Trompet: melodien, klar og høy.'],
+        ['🪕', 'Banjo', 'alv-instrument-banjo', 'Banjo: plukker melodien.'],
+        ['👼', 'Harpe', 'alv-instrument-harp', 'Harpe: klimper med i julesangen.'],
+        ['🎷', 'Saksofon', 'alv-instrument-sax', 'Saksofon: blåser med i julesangen.'],
+      ],
+    },
+    dyr: {
+      text: 'Kjæledyret ditt følger deg overalt, med navnet sitt over hodet, og kollegene ser det også. Gi det halsbånd med bjelle, et skjerf eller en bitteliten nisselue.',
+      more: 'Ni slags: ekorn, pingvin, rotte, kanin, ugle, minigris, høne, hund og katt, hver med sine egne raser og farger.',
+      opts: [
+        ['🐿️', 'Ekorn', 'alv-kjaeledyr-ekorn', 'Nøtti, et rødt ekorn med grønt skjerf.'],
+        ['🐧', 'Pingvin', 'alv-kjaeledyr-pingvin', 'Pingo, en keiserpingvin med rødt skjerf.'],
+        ['🐷', 'Minigris', 'alv-kjaeledyr-minigris', 'Trulte, en rosa minigris med nisselue.'],
+        ['🐔', 'Høne', 'alv-kjaeledyr-hone', 'Kluk, en silkehøne med halsbånd og bjelle.'],
+        ['🐰', 'Kanin', 'alv-kjaeledyr-kanin', 'Snurr, en kanin med hengeører og grønt skjerf.'],
+        ['🐕', 'Corgi', 'alv-kjaeledyr-corgi', 'Bamse, en corgi med rødt skjerf.'],
+      ],
+    },
+  };
+  const stageImg = document.getElementById('stage-img');
+  const stageCap = document.getElementById('stage-cap');
+  const opts = document.getElementById('opts');
+  const pane = document.getElementById('pane');
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  let tab = 'genser';
+  const show = (i) => {
+    const [, label, file, cap, fit] = ELF[tab].opts[i];
+    for (const b of opts.children) b.setAttribute('aria-pressed', String(b.dataset.i === String(i)));
+    stageImg.classList.add('fade');
+    const next = new Image();
+    next.onload = next.onerror = () => {
+      stageImg.src = next.src;
+      stageImg.classList.toggle('fit', !!fit);
+      stageImg.alt = `Alven med ${label.toLowerCase()}: ${cap}`;
+      stageImg.classList.remove('fade');
+    };
+    next.src = `bilder/${file}.jpg`;
+    stageCap.textContent = cap;
+  };
+  const openTab = (id, focus) => {
+    tab = id;
+    for (const t of tabs) {
+      const on = t.dataset.tab === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) { pane.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
+    }
+    document.getElementById('pane-text').textContent = ELF[id].text;
+    document.getElementById('pane-more').textContent = ELF[id].more;
+    opts.innerHTML = ELF[id].opts.map(([e, label], i) => `<button type="button" data-i="${i}" aria-pressed="false"><span aria-hidden="true">${e}</span>${label}</button>`).join('');
+    show(0);
+    for (const o of ELF[id].opts) new Image().src = `bilder/${o[2]}.jpg`; // (ready before they're clicked)
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => openTab(t.dataset.tab));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); openTab(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); }
+    });
+  });
+  opts.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(Number(b.dataset.i)); });
+  openTab('genser');
+
+  const lb = document.getElementById('lb');
+  const lbimg = document.getElementById('lbimg');
+  const lbcap = document.getElementById('lbcap');
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('.shot, .card img, .pair>img, .phone img, .stage img, .pin img:not(.peek)');
+    if (!img || !lb.showModal) return;
+    lbimg.src = img.currentSrc || img.src;
+    lbimg.alt = img.alt;
+    lbcap.textContent = img.id === 'stage-img' ? stageCap.textContent : img.alt;
+    lb.showModal();
+  });
+  document.getElementById('lbx').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+}
+</script>
+</body>
+</html>
