@@ -4,17 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nissebyen</title>
-<meta name="description" content="En koselig 3D-nisseby i nettleseren der kollegene møtes i førjulstiden: lag din egen alv, kast snøball, gå på skøyter og spill julesanger sammen.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="En koselig 3D-nisseby i nettleseren der dere kan møtes i førjulstiden: lag din egen alv, kast snøball, gå på skøyter og spill julesanger sammen.">
+<link rel="canonical" href="https://sillynuff.github.io/nissebyen/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d2756">
+<!-- How the page looks when shared (LinkedIn, Slack, Teams, Facebook…): these need full addresses -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Nissebyen">
+<meta property="og:url" content="https://sillynuff.github.io/nissebyen/">
+<meta property="og:title" content="Nissebyen – en koselig 3D-nisseby for hele gjengen">
+<meta property="og:description" content="Lag din egen alv og møt hverandre live i nettleseren: kast snøball, gå på skøyter, dans på Sus &amp; Brus og syng julesanger sammen på torget. Under utvikling – prøv demoen!">
+<meta property="og:image" content="https://sillynuff.github.io/nissebyen/bilder/deling.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Velkommen til Nissebyen: åtte smilende alver i julegensere med kjæledyrene sine på torget i skumringen.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mountains-of-christmas.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: warm and playful, an invitation passed round the office in December.
    IDEA: the page behaves like the game's own UI: cream paper panels with a dashed candy-stitch edge, laid over the village.
    PICTURE: real screenshots; the hero is the plaza at dusk with the welcome as an in-game panel on top of it.
    COLOUR and TYPE: December night #1d2756, paper #fffaf0, red #c8323a, fir green #1f6b45, gold #f2c14e; Mountains of Christmas, Nunito, Lobster numbers.
    LAYOUT: coloured bands (fir green with glitter, sweater red, gingerbread, night) between paper bands, full width, each edge
-   something from the season (garland, knitting, snowdrift, icing, icicles, fairy lights, fir trees); content to 1240px; stacks under 700px. */
+   something from the season (garland, knitting, snowdrift, icing, icicles, fairy lights, fir trees); content to 1440px; stacks under 700px. */
+/* The fonts are served from this site, not Google Fonts: the page asks nothing of anyone else (licences in fonts/LICENSES.txt) */
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url('fonts/nunito.woff2') format('woff2')}
+@font-face{font-family:'Mountains of Christmas';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/mountains-of-christmas.woff2') format('woff2')}
+@font-face{font-family:'Lobster';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/lobster.woff2') format('woff2')}
 :root{color-scheme:light;--night:#1d2756;--night2:#141b3d;--paper:#fffaf0;--cream:#f6ead6;--ink:#4a2c17;--muted:#7d604a;--red:#c8323a;--red2:#9e2229;--green:#1f6b45;--green2:#164d32;--gold:#f2c14e;--snow:#eef3fb;
   --display:'Mountains of Christmas',Georgia,cursive;--body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -25,9 +44,9 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(34px,4.4vw,52px)}
-h3{font-size:27px}
+h3{font-family:var(--body);font-weight:800;font-size:22px;line-height:1.25}
 p{margin:0 0 .8em}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1440px;margin:0 auto}
 .band{padding:clamp(72px,9vw,136px) max(5vw,18px)}
 .night{background:var(--night);color:var(--snow)}
 .night .muted{color:#c4cde6}
@@ -37,9 +56,14 @@ p{margin:0 0 .8em}
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
 .btn--red{background:var(--red);border-color:var(--red2);color:#fff;box-shadow:0 4px 0 var(--red2)}
 .btn--red:hover{box-shadow:0 6px 0 var(--red2)}
+.btn--link{background:none;border-color:transparent;box-shadow:none;padding-inline:10px;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
+.btn--link:hover{box-shadow:none;transform:none;text-decoration-color:var(--red)}
+.btn--big{min-height:60px;padding:14px 34px;font-size:20px}
 .btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* The game's panel: paper, a fat rounded edge and the dashed red stitch inside it */
 .panel{background:var(--paper);color:var(--ink);border-radius:24px;border:10px solid var(--paper);outline:5px dashed rgba(200,50,58,.55);outline-offset:-12px;box-shadow:0 18px 50px rgba(10,14,40,.35);padding:clamp(22px,3vw,34px)}
+/* A plainer card for ordinary content, so the stitched panel above stays special */
+.panel--plain{outline:none;border-width:0;box-shadow:0 14px 34px rgba(10,14,40,.22),0 2px 0 rgba(10,14,40,.06)}
 .shot{border-radius:16px;box-shadow:0 14px 36px rgba(10,14,40,.28);cursor:zoom-in;background:#cfd8ea}
 
 /* Top bar */
@@ -59,12 +83,18 @@ p{margin:0 0 .8em}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,27,61,.05) 40%,rgba(20,27,61,.55))}
 .hero .wrap{width:100%;position:relative}
-.hero .panel{max-width:600px;position:relative;z-index:1}
-.hero-peek{position:absolute;z-index:0;width:150px;left:calc(min(600px,100%) - 100px);top:-160px;transform:rotate(16deg);transform-origin:50% 92%;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(10,14,40,.35))}
-.hero h1{font-size:clamp(46px,6.4vw,78px);color:var(--red)}
-.hero .tag{font:800 20px/1.35 var(--body);color:var(--green);margin:10px 0 14px}
+.hero .panel{max-width:640px;position:relative;z-index:1}
+.hero-peek{position:absolute;z-index:0;width:150px;left:calc(min(640px,100%) - 100px);top:-160px;transform:rotate(16deg);transform-origin:50% 92%;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(10,14,40,.35))}
+.hero h1{font-size:clamp(50px,6.8vw,86px);color:var(--red)}
+.hero .intro{font-size:18px;margin:0}
+.hero .tag{font:800 21px/1.35 var(--body);color:var(--green);margin:10px 0 14px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 16px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0;list-style:none;font-size:15px;font-weight:700;color:var(--muted)}
+/* «Under development»: a small label on the welcome, not a banner over the page */
+.status{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:5px 14px 5px 11px;border-radius:999px;background:#e6f2ea;border:2px solid #bcdcc8;color:var(--green2);font:800 14px/1.3 var(--body)}
+.status .dot{width:9px;height:9px;border-radius:50%;background:#2f9a5c;box-shadow:0 0 0 0 rgba(47,154,92,.5);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,154,92,.55)}70%,100%{box-shadow:0 0 0 8px rgba(47,154,92,0)}}
+@media(prefers-reduced-motion:reduce){.status .dot{animation:none}}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0;list-style:none;font-size:16px;font-weight:700;color:var(--muted)}
 .facts li::before{content:"❄";color:#7fa6d9;margin-right:6px}
 .snow{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 60%,transparent),radial-gradient(2px 2px at 120px 80px,#fff 60%,transparent),radial-gradient(3px 3px at 200px 160px,#fff 60%,transparent),radial-gradient(2px 2px at 60px 200px,#fff 60%,transparent);background-size:240px 240px;opacity:.75;animation:fall 16s linear infinite}
 @keyframes fall{to{background-position:60px 960px,-40px 960px,30px 960px,-20px 960px}}
@@ -74,14 +104,14 @@ p{margin:0 0 .8em}
 .head p{max-width:56ch;margin:0}
 .join{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
 .doors{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;padding:0;margin:0;list-style:none}
-.builder{margin:0}.builder figcaption{font-size:15px;font-weight:700;color:var(--muted);padding-top:12px;text-align:center}
+.builder{margin:0}.builder figcaption{font-size:16px;font-weight:700;color:var(--muted);padding-top:12px;text-align:center}
 .door{background:#fff;border-radius:18px;padding:22px;box-shadow:0 2px 0 #e9dcc6,0 10px 26px rgba(74,44,23,.08)}
 .door .n{display:grid;place-items:center;width:64px;height:76px;border-radius:12px 12px 6px 6px;font:400 38px/1 'Lobster',cursive;color:#fff3d6;background:linear-gradient(var(--red),var(--red2));box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);margin-bottom:16px;position:relative}
 .door .n::after{content:"";position:absolute;right:9px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .door:nth-child(2) .n{background:linear-gradient(#2a7a4f,#1a5536);color:#f5d27a}
 .door:nth-child(3) .n{background:linear-gradient(#fbf1dc,#ecd9b4);color:var(--red)}
 .door:nth-child(4) .n{background:linear-gradient(#f5d27a,#d9a63c);color:var(--red2)}
-.door h3{font-size:25px;margin-bottom:8px}
+.door h3{font-size:21px;margin-bottom:8px}
 .door p{margin:0;font-size:16px}
 
 /* Secret Santa: three panels scattered like letters */
@@ -102,7 +132,7 @@ p{margin:0 0 .8em}
 .stage img{width:100%;flex:1;aspect-ratio:5/4;object-fit:cover;cursor:zoom-in;transition:opacity .25s}
 .stage img.fit{object-fit:contain;background:#efe6d6}
 .stage img.fade{opacity:.35}
-.stage figcaption{background:#fff;border-top:2px solid #eadcc6;padding:12px 18px;font-weight:700;font-size:15px;line-height:1.4;min-height:4.2em}
+.stage figcaption{background:#fff;border-top:2px solid #eadcc6;padding:12px 18px;font-weight:700;font-size:16px;line-height:1.4;min-height:4.2em}
 .controls{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #e3d3bb;background:#fff;color:var(--ink);font:800 15px/1 var(--body);cursor:pointer}
@@ -147,11 +177,45 @@ p{margin:0 0 .8em}
 .pc.card--wide .pmark{top:-4px;right:52px}
 .pc p{line-height:26px;background:linear-gradient(transparent 25px,rgba(74,44,23,.13) 25px) 0 0/100% 26px}
 @media (prefers-reduced-motion:reduce){.pc{transition:none}}
+/* What there is to do: a bento of tiles, the Isvannet postcard big, a few pictures wide with the text on them, the rest small and plain */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:22px}
+.tile{position:relative;margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 0 #eadcc6,0 12px 28px rgba(74,44,23,.1);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 2px 0 #eadcc6,0 18px 36px rgba(74,44,23,.16)}
+.tile img{width:100%;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in}
+.tile>div{padding:14px 18px 18px}
+.tile h3{font:800 20px/1.25 var(--body);color:var(--green);margin:0 0 4px}
+.tile p{margin:0;font-size:16px;line-height:1.5}
+.tile--wide{grid-column:span 2;min-height:290px;justify-content:flex-end;background:var(--night)}
+.tile--wide img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.tile--wide>div{position:relative;padding:72px 26px 22px;color:#fff;background:linear-gradient(rgba(10,14,40,0),rgba(10,14,40,.85) 55%);pointer-events:none}
+.tile--wide h3{font:700 36px/1.05 var(--display);color:#fff;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.tile--wide p{max-width:46ch}
+.tile--big{grid-column:span 2;grid-row:span 2;border-radius:12px}
+.tile--big.pc{background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(-45deg,#c8323a 0 11px,#fffaf0 11px 18px,#2f8a55 18px 29px,#fffaf0 29px 36px) border-box;box-shadow:0 14px 30px rgba(74,44,23,.16),0 2px 4px rgba(74,44,23,.12)}
+.tile--big img{flex:1 1 0;min-height:240px;aspect-ratio:auto;height:auto}
+.tile--big.pc>div{padding:20px 26px 24px}
+.tile--big h3{font:700 38px/1.05 var(--display);padding-right:96px}
+.tile--big:hover{transform:translateY(-3px) rotate(-.3deg)}
+@media(max-width:1100px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile--big{grid-row:auto}.tile--big img{flex:none;aspect-ratio:16/9}
+}
+@media(max-width:600px){
+  .bento{grid-template-columns:minmax(0,1fr);gap:16px}
+  .tile--wide,.tile--big{grid-column:auto}
+  .tile:not(.tile--wide):not(.tile--big){flex-direction:row;align-items:stretch}
+  .tile:not(.tile--wide):not(.tile--big) img{width:38%;flex:none;aspect-ratio:auto;height:auto;min-height:120px}
+  .tile:not(.tile--wide):not(.tile--big)>div{padding:12px 14px}
+  .tile h3{font-size:18px}.tile p{font-size:15px}
+  .tile--wide{min-height:230px}.tile--wide>div{padding:56px 18px 16px}.tile--wide h3{font-size:30px}
+  .tile--big h3{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 0;padding:0;list-style:none}
-.chips li{background:var(--cream);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.chips li{background:var(--cream);border-radius:999px;padding:8px 16px;font-weight:700;font-size:16px}
 
 /* Your cabin */
-.cabin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cabin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:center}
 .room{margin:0}
 .room img{width:100%;border:10px solid #fff6e6;border-radius:50% 50% 16px 16px/34% 34% 16px 16px;outline:3px dashed rgba(255,246,230,.75);outline-offset:7px;box-shadow:0 22px 50px rgba(30,10,2,.45);cursor:zoom-in}
 .street{list-style:none;padding:0;margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(8px,2vw,24px)}
@@ -223,7 +287,7 @@ p{margin:0 0 .8em}
 .board figcaption{margin-top:22px}
 .board h3{color:var(--red2)}
 .board p{color:#2a1607;font-weight:600;font-size:clamp(16px,1.35vw,18px)}
-.board h3{font-size:clamp(24px,2.4vw,30px)}
+.board h3{font-size:22px}
 .board .shot{border:8px solid #7a4a26}
 
 /* The cabin band is gingerbread, with icing along its top */
@@ -231,19 +295,27 @@ p{margin:0 0 .8em}
 .ginger .muted{color:#f0d9bf}
 .phone{margin:0;border-radius:38px;padding:10px;background:#111;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 2px #333}
 .phone img{border-radius:29px;cursor:zoom-in}
-.phone figcaption{color:#fff;text-align:center;font-weight:800;font-size:15px;padding:12px 0 4px}
+.phone figcaption{color:#fff;text-align:center;font-weight:800;font-size:16px;padding:12px 0 4px}
 
 /* Gallery */
-.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+/* The strip runs out to both edges of the window, its first picture in line with the heading; no scrollbar:
+   the next picture peeking in at the edge and the arrows show there is more */
+.galband{container-type:inline-size}
+.gal{--bleed:max(5vw,18px,(100vw - 1440px) / 2);--bleed:calc(max(5vw,18px) + max(0px,(100cqw - 1440px) / 2));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--bleed));padding:4px var(--bleed) 8px;scroll-padding-inline:var(--bleed);scrollbar-width:none;overscroll-behavior-x:contain}
+.gal::-webkit-scrollbar{display:none}
+.gal:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .gal figure{flex:0 0 min(78vw,520px);margin:0;scroll-snap-align:start}
 .gal img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.gal figcaption{font-weight:700;font-size:15px;padding-top:10px;color:#c4cde6}
+.gal figcaption{font-weight:700;font-size:16px;padding-top:10px;color:#c4cde6}
 .galnav{display:flex;gap:10px}
 .galnav button{width:48px;height:48px;border-radius:50%;border:2px solid #c4cde6;background:transparent;color:#fff;font-size:22px;cursor:pointer}
-.galnav button:hover{background:rgba(255,255,255,.1)}
+.galnav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.galnav button:disabled{opacity:.35;cursor:default}
 
 /* Organiser */
 .org{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 40px}
+.org-how{margin:0 0 4px;padding-top:30px;border-top:2px dashed #e2cfb2}
 .org ol{margin:18px 0 26px;padding-left:1.3em;display:grid;gap:10px}
 .org ol li::marker{font:400 20px 'Lobster',cursive;color:var(--red)}
 .faq details{background:#fff;border-radius:16px;padding:0 20px;margin-bottom:12px;box-shadow:0 2px 0 #e9dcc6}
@@ -255,6 +327,8 @@ p{margin:0 0 .8em}
 footer{background:var(--night2);color:#c4cde6;padding:44px max(5vw,18px);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer .logo{font-size:26px}
+footer .privacy{flex-basis:100%;margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(196,205,230,.2);font-size:14px;line-height:1.55}
+footer a{color:#fff;text-decoration-color:var(--gold);text-underline-offset:3px}
 
 dialog{border:0;padding:0;background:transparent;max-width:min(1400px,94vw)}
 dialog::backdrop{background:rgba(10,14,40,.85)}
@@ -268,18 +342,30 @@ dialog button{position:fixed;top:14px;right:18px;width:48px;height:48px;border-r
 .fig-santa{width:clamp(118px,11vw,156px);left:clamp(-128px,-8.8vw,-92px);bottom:-30px}
 .fig-tindra{width:112px;right:34px;top:-160px}
 .santa ul{padding-right:56px}
+/* The ending: an invitation over the plaza on an evening with northern lights */
+.finale{position:relative;isolation:isolate;overflow:hidden;padding:clamp(140px,12vw,170px) max(5vw,18px) clamp(70px,7vw,110px);background:var(--night2);color:#fff;text-align:center}
+.finale>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;filter:blur(6px);transform:scale(1.06)}
+/* The plaza behind is out of focus, and darker behind the words */
+.finale::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 44% at 50% 40%,rgba(14,19,46,.72),rgba(14,19,46,.5) 55%,rgba(14,19,46,0) 100%),linear-gradient(180deg,rgba(14,19,46,.75),rgba(14,19,46,.3) 30%,rgba(14,19,46,0) 55%)}
+.finale .btn{box-shadow:0 0 0 4px rgba(255,243,214,.9),0 10px 28px rgba(0,0,0,.5)}
+.finale h2{font-size:clamp(46px,6.4vw,84px);color:var(--gold);text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.finale p{font-size:21px;max-width:38ch;margin:16px auto 0;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.finale .try{justify-content:center;margin-top:30px}
+/* The welcoming crowd under the button, and Santa's sleigh up in the northern lights */
+.crowd{display:block;width:min(1060px,88vw);height:auto;margin:clamp(30px,4vw,52px) auto 0;filter:drop-shadow(0 8px 22px rgba(8,12,34,.6))}
+.finale .fig-sleigh{top:clamp(40px,5vw,80px);bottom:auto;right:5vw;width:clamp(180px,22vw,330px)}
+@media(max-width:700px){.finale{min-height:0;padding:150px 18px 70px}.crowd{width:100vw;max-width:none;margin-left:50%;transform:translateX(-50%)}.finale .fig-sleigh{top:44px;right:4vw;width:170px}.finale>img{object-position:50% 80%}.finale::after{background:radial-gradient(ellipse 95% 46% at 50% 36%,rgba(14,19,46,.72),rgba(14,19,46,.5) 55%,rgba(14,19,46,0) 100%),linear-gradient(180deg,rgba(14,19,46,.75),rgba(14,19,46,.3) 30%,rgba(14,19,46,0) 55%)}.finale p{font-size:18px}.btn--big{font-size:18px;padding:12px 24px}}
 .try{display:flex;align-items:flex-end;gap:6px;margin-top:44px}
-.fig-elf{position:relative;width:70px;margin:0 0 -4px 4px;flex:none}
-.say{position:absolute;left:78%;bottom:84%;white-space:nowrap;background:#fff;border:2px solid #e9dcc6;border-radius:14px 14px 14px 4px;padding:6px 12px;font:400 19px/1.1 'Lobster',cursive;color:var(--red);box-shadow:0 2px 0 #e9dcc6;transform:rotate(-4deg)}
 footer{position:relative}
 .fig-sleigh{width:clamp(250px,28vw,400px);right:7vw;bottom:calc(100% + 34px);animation:fly 6s ease-in-out infinite}
 .fig-sleigh::before{content:"";position:absolute;right:97%;top:44%;width:58%;height:26px;background:radial-gradient(circle,#f2c14e 0 1.6px,transparent 2.6px) 0 4px/19px 13px,radial-gradient(circle,#ffe39a 0 1.1px,transparent 2px) 9px 11px/23px 15px;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);transform:rotate(4deg)}
 @keyframes fly{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(.5deg)}}
-@media(max-width:900px){.fig-santa{width:96px;left:-14px;bottom:-44px}.santa ul{padding-right:0}#arrangor{padding-bottom:170px}}
-@media(max-width:700px){.fig-tindra{width:84px;right:16px;top:-122px}.doors{margin-top:100px}.say{left:auto;right:62%;border-radius:14px 14px 4px 14px;transform:rotate(3deg)}.fig-sleigh{right:4vw;bottom:calc(100% + 22px)}}
+@media(max-width:900px){.fig-santa{width:96px;left:-14px;bottom:-44px}.santa ul{padding-right:0}}
+@media(max-width:520px){.crowd{width:120vw;transform:translateX(-58%)}}
+@media(max-width:700px){.fig-tindra{width:84px;right:16px;top:-122px}.doors{margin-top:100px}.fig-sleigh{right:4vw;bottom:calc(100% + 22px)}}
 @media(prefers-reduced-motion:reduce){.fig-sleigh{animation:none}}
 @media(min-width:821px){.hero{padding-top:190px}}
-@media(max-width:820px){.hero-peek{width:92px;left:calc(min(600px,100%) - 70px);top:-100px;transform:rotate(14deg)}}
+@media(max-width:820px){.hero-peek{width:92px;left:calc(min(640px,100%) - 70px);top:-100px;transform:rotate(14deg)}}
 @media(max-width:640px){.hero-peek{left:calc(100% - 112px);top:-104px;transform:rotate(9deg)}}
 @media(max-width:900px){
   .santa,.org,.together .wrap,.join,.studio,.cam{grid-template-columns:minmax(0,1fr)}
@@ -318,10 +404,10 @@ footer{position:relative}
       Nissebyen
     </a>
     <nav class="nav" aria-label="Innhold">
-      <a href="#alven">Alven din</a>
       <a href="#aktiviteter">Aktiviteter</a>
-      <a href="#secret-santa">Secret Santa</a>
+      <a href="#alven">Alven din</a>
       <a href="#bli-med">Bli med</a>
+      <a href="#secret-santa">Secret Santa</a>
       <a href="#sporsmal">Spørsmål</a>
     </nav>
     <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">Gå inn i landsbyen</a>
@@ -330,17 +416,18 @@ footer{position:relative}
 
 <main id="top">
 <section class="hero" aria-labelledby="hero-title">
-  <img src="bilder/torget-skumring.jpg" width="2400" height="1350" alt="Torget i Nissebyen i skumringen: et stort juletre med lys, klokketårnet, pepperkakehytter og alver med navneskilt i snøen." fetchpriority="high">
+  <img src="bilder/torget-skumring.jpg" width="2400" height="1350" alt="Nissebyen i skumringen med det snødekte fjellet Nissetinden bak: torget med et stort juletre med lys, klokketårnet, buen med skiltet Nissebyen, pepperkakehytter og alver i snøen." fetchpriority="high">
   <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
     <img class="hero-peek" src="bilder/alv-titter.webp" width="275" height="480" alt="" aria-hidden="true">
     <div class="panel">
+      <p class="status"><span class="dot" aria-hidden="true"></span>Under utvikling</p>
       <h1 id="hero-title">Velkommen til Nissebyen</h1>
-      <p class="tag">En koselig nisseby der kollegene møtes i førjulstiden.</p>
-      <p>Lag din egen alv, strikk en julegenser og ta med kjæledyret ditt på tur mellom pepperkakehyttene. Her møter du kollegene dine live: kast snøball, ta en runde på skøyteisen, dans på Sus &amp; Brus eller spill julesanger sammen på torget. Og vil kontoret ha Secret Santa, ordner alvene det også.</p>
+      <p class="tag">En koselig nisseby der dere kan møtes i førjulstiden.</p>
+      <p class="intro">Lag din egen alv og møt hverandre live: kast snøball, gå på skøyter, dans på Sus &amp; Brus og syng julesanger sammen på torget.</p>
       <div class="ctas">
         <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">🎄 Gå inn i landsbyen</a>
-        <a class="btn" href="#bli-med">Slik blir du med</a>
+        <a class="btn btn--link" href="#bli-med">Slik blir du med →</a>
       </div>
       <ul class="facts">
         <li>Rett i nettleseren</li>
@@ -354,8 +441,8 @@ footer{position:relative}
 <div class="garland" aria-hidden="true"></div>
 <section class="together swag-top" id="sammen" aria-labelledby="together-title">
   <div class="wrap">
-    <div class="panel">
-      <h2 id="together-title">Sammen med kollegene</h2>
+    <div class="panel panel--plain">
+      <h2 id="together-title">Sammen med gjengen</h2>
       <p style="margin:0">Er dere inne samtidig, ser dere hverandre live: hvor folk går, hva de spiller og hvem som kaster snøball på hvem.</p>
       <ul class="perks">
         <li><span aria-hidden="true">👋</span>Vink, jubel, dans eller del ut en ørefik, så svarer alvene rundt deg.</li>
@@ -376,11 +463,41 @@ footer{position:relative}
   </div>
 </section>
 
+<section class="band edge-up e-drift-paper" id="aktiviteter" aria-labelledby="act-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="act-title">Alltid noe å finne på</h2>
+      <p class="muted">Ta en snøballrunde i en ledig stund, let etter dagens ti pakker eller bli med på en curlingkamp. Landsbyen blir litt mer julete for hver dag i desember.</p>
+    </div>
+    <div class="bento">
+      <article class="card pc tile tile--big" style="--sc:#5aa6d6">
+        <img src="bilder/isvannet.jpg" width="1600" height="1000" alt="Det islagte vannet med curlingbane, hockeyrink, pingviner og en alv på isen." loading="lazy">
+        <div><span class="stamp" aria-hidden="true">⛸️</span><span class="pmark" aria-hidden="true"></span><span class="from">Hilsen fra</span><h3>Isvannet</h3><p>Ta på skøytene og gli ut på isen. Her er curling, hockey med Straffeslag, isfiske med «Dagens fangst» på tavla og kakaobu ved bredden.</p></div>
+      </article>
+      <article class="tile tile--wide"><img src="bilder/sus-og-brus-dansegulvet.jpg" width="1600" height="1000" alt="Dansegulvet på Sus &amp; Brus om natten med lysende fliser og dansende alver." loading="lazy"><div><h3>Sus &amp; Brus</h3><p>En tropisk strandbar i snøen, med DJ Frost, lysende dansegulv og dansekonkurranse.</p></div></article>
+      <article class="tile"><img src="bilder/snoballbanen.jpg" width="1600" height="1000" alt="Snøballbanen med blinker og gullstjerne bak disken." loading="lazy"><div><h3>Snøballbanen</h3><p>45 sekunder med blinker og gullstjerner. Dagens beste havner på tavla ved boden.</p></div></article>
+      <article class="tile"><img src="bilder/julekalenderen.jpg" width="700" height="860" style="object-position:50% 97%" alt="Julekalenderen med 24 luker i rødt, grønt, krem og gull." loading="lazy"><div><h3>Julekalenderen</h3><p>En ny luke hver morgen fram til jul, med quiz, små utfordringer og en ny gullkule over hytta di.</p></div></article>
+      <article class="tile"><img src="bilder/nisseverkstedet.jpg" width="1600" height="1000" alt="Nisseverkstedet på torget, med julenissen og alver foran." loading="lazy"><div><h3>Nisseverkstedet</h3><p>Sank kongler, granbar og rognebær, og lag leker og pynt du kan vise fram eller gi bort.</p></div></article>
+      <article class="tile"><img src="bilder/snomannsletta.jpg" width="1600" height="1000" alt="Snømannsletta med ni pyntede snømenn bak et tau med polkagrisstolper." loading="lazy"><div><h3>Snømannsletta</h3><p>Rull tre kuler, stabel dem og pynt med hatt, nese og skjerf. Snømannen din står der for alle.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/hoppbakken.jpg" width="1600" height="1000" alt="Hoppbakken med heis og publikum i bunnen." loading="lazy"><div><h3>Hoppbakken og lysløypa</h3><p>Ta T-kroken opp, sats på kanten og len deg fram i lufta. Eller gå en rolig runde i den opplyste løypa.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/landsbyorkesteret.jpg" width="1600" height="1000" alt="To alver som spiller på torget, med juletreet og flere alver bak." loading="lazy"><div><h3>Landsbyorkesteret</h3><p>Alle alver har et instrument. Begynn å spille, så går du rett inn i julesangen som allerede spilles.</p></div></article>
+      <article class="tile"><img src="bilder/rudolf-flytur.jpg" width="1600" height="1000" alt="En alv rir på Rudolf over isen, med landsbyen i skumringen bak." loading="lazy"><div><h3>Rudolf og snøscooteren</h3><p>Klapp Rudolf, så får du ri, og han flyr også. Eller ta snøscooteren, sparken eller kjelken.</p></div></article>
+      <article class="tile"><img src="bilder/elgen.jpg" width="1600" height="1000" alt="En elg mellom grantrærne i skogen utenfor landsbyen." loading="lazy"><div><h3>Skogens dyr</h3><p>Elg, rev, hare og dompap lever sine egne liv utenfor gjerdet. List deg innpå.</p></div></article>
+      <article class="tile"><img src="bilder/minnelunden.jpg" width="1600" height="1000" alt="Minnelunden om natten, med minnestein, lykter og vennlige spøkelser." loading="lazy"><div><h3>Minnelunden</h3><p>De som ikke er med lenger, som kolleger som har sluttet, svever rundt som vennlige spøkelser. Vink, så sier de «Bø!».</p></div></article>
+      <article class="tile"><img src="bilder/gjesteboka.jpg" width="1600" height="1000" alt="Den store gjesteboka på torget, med opplyste hytter bak." loading="lazy"><div><h3>Gjesteboka</h3><p>Skriv en hilsen til hele landsbyen i den store boka på torget, og les hva de andre har skrevet.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/casinoet.jpg" width="1600" height="1000" alt="Kasinoet Kull &amp; Gull om natten, med neonskilt, lyskastere og nordlys, og en dørvakt-alv ved den røde løperen." loading="lazy"><div><h3>Kull &amp; Gull</h3><p>Rulett og spilleautomat om pepperkaker. Bare på liksom, aldri ekte penger.</p></div></article>
+    </div>
+    <ul class="chips" aria-label="Mer å oppdage">
+      <li>🎁 Ti pakker å finne hver dag</li><li>😇 Naughty &amp; Nice-listen</li><li>🏆 Prestasjoner</li><li>👼 Snøengler</li><li>🕯️ Adventskransen</li><li>🎆 Fyrverkeri på gavedagen</li><li>🥣 Fjøsnissen og grøten</li>
+    </ul>
+  </div>
+</section>
+
 <section class="band studio-band edge-up e-knit" id="alven" aria-labelledby="elf-title">
   <div class="wrap">
     <div class="head">
       <h2 id="elf-title">Lag din egen alv</h2>
-      <p>Alven din er deg i landsbyen, og den er det kollegene ser. Strikk julegenseren selv, velg instrumentet du spiller i orkesteret, og ta med et kjæledyr som følger deg overalt.</p>
+      <p>Alven din er deg i landsbyen, og den er det de andre ser. Strikk julegenseren selv, velg instrumentet du spiller i orkesteret, og ta med et kjæledyr som følger deg overalt.</p>
     </div>
     <div class="studio">
       <figure class="stage">
@@ -406,83 +523,15 @@ footer{position:relative}
   </div>
 </section>
 
-<section class="band cork edge-up e-photos" id="kamera" aria-labelledby="cam-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="cam-title">Si ooost!</h2>
-      <p>Kameraet har blitt en av favorittene i landsbyen. Ta selfier med grimaser og positurer, knips kollegene på torget, og heng de beste bildene opp på Fototavla.</p>
-    </div>
-    <div class="pins">
-      <figure class="pin" style="--r:-3deg"><img src="bilder/foto-tunge.jpg" width="1420" height="1115" alt="Julekort med en selfie: en alv i lilla genser rekker tunge og gjør fredstegn foran porten til Nissebyen. Teksten er «God jul!»." loading="lazy"></figure>
-      <figure class="pin" style="--r:2.5deg"><img class="peek peek-m" src="bilder/alv-kamera.webp" width="419" height="1028" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-isen.jpg" width="1382" height="1083" alt="Polaroid med en selfie på Isvannet: en overrasket alv med armene i været. Teksten er «Første tur på isen»." loading="lazy"></figure>
-      <figure class="pin" style="--r:-1.5deg"><img class="peek peek-d" src="bilder/alv-kamera.webp" width="419" height="1028" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-gruppe.jpg" width="1420" height="1115" alt="Julekort med et gruppebilde: fem alver foran juletreet i skumringen, med armene i været, fredstegn, hjerte, tommel opp og disko. Teksten er «Hele gjengen!»." loading="lazy"></figure>
-      <figure class="pin" style="--r:3deg"><img src="bilder/foto-skrik.jpg" width="1420" height="1115" alt="Julekort med en selfie: en alv skriker med vottene mot kinnene på Snømannsletta. Teksten er «Snøballkrig!»." loading="lazy"></figure>
-      <figure class="pin" style="--r:-2.5deg"><img src="bilder/foto-sus-og-brus.jpg" width="1382" height="1083" alt="Polaroid med en selfie om kvelden: en alv med stort skjegg sender et kyss og holder et hjerte, med torget og juletreet bak. Teksten er «Kveld på Sus &amp; Brus»." loading="lazy"></figure>
-      <figure class="pin pin-l" style="--r:1.5deg"><img src="bilder/foto-dans.jpg" width="1280" height="853" alt="Bilde uten ramme: kolleger som danser på det lysende dansegulvet foran baren Sus &amp; Brus om kvelden, under neonskiltet." loading="lazy"></figure>
-    </div>
-    <div class="cam">
-      <div class="panel">
-        <h3>Slik tar du bilder</h3>
-        <ul class="perks">
-          <li><span aria-hidden="true">📸</span>Kameraet henger rundt halsen. Trykk P, eller 🤳 på mobilen, så kommer søkeren opp.</li>
-          <li><span aria-hidden="true">🤳</span>Snu kameraet til selfie og velg blant tolv ansiktsuttrykk og tolv positurer. Rekk tunge, blunk, skrik eller send et slengkyss.</li>
-          <li><span aria-hidden="true">📣</span>Rop «Si ooost!», så snur alvene rundt deg seg og vinker.</li>
-          <li><span aria-hidden="true">⏱️</span>Med selvutløseren setter du fra deg kameraet og blir med på gruppebildet selv.</li>
-          <li><span aria-hidden="true">🎄</span>Bildet blir et julekort, en polaroid eller et bilde uten ramme, med en hilsen du skriver selv. Last det ned, kopier det eller del det rett fra mobilen.</li>
-          <li><span aria-hidden="true">🖼️</span>Lagre de beste i albumet ditt, med plass til 30 bilder. Derfra kan de henge på Fototavla og vises på storskjermen.</li>
-        </ul>
-      </div>
-      <figure class="board">
-        <img class="shot" src="bilder/fototavla.jpg" width="1600" height="1000" alt="Fototavla på torget: en korktavle i treramme med åtte bilder kollegene har hengt opp, ved siden av Naughty & Nice-tavla." loading="lazy">
-        <figcaption>
-          <h3>Fototavla på torget</h3>
-          <p style="margin-top:10px">Tavla står ved Naughty &amp; Nice, med de åtte nyeste bildene kollegene har hengt opp. Trykk E ved tavla for å se alle sammen.</p>
-          <p style="margin:0">Det er ingen likes eller stemmer, bare bilder. Du bestemmer selv hvilke av dine som henger der, og arrangøren kan ta ned det som ikke passer.</p>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="band edge-up e-drift-paper" id="aktiviteter" aria-labelledby="act-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="act-title">Alltid noe å finne på</h2>
-      <p class="muted">Ta en snøballrunde i lunsjen, let etter dagens ti pakker eller bli med på en curlingkamp. Landsbyen blir litt mer julete for hver dag i desember.</p>
-    </div>
-    <div class="grid">
-      <article class="card card--wide pc" style="--sc:#5aa6d6">
-        <img src="bilder/isvannet.jpg" width="1600" height="1000" alt="Det islagte vannet med curlingbane, hockeyrink, pingviner og en alv på isen." loading="lazy">
-        <div><span class="stamp" aria-hidden="true">⛸️</span><span class="pmark" aria-hidden="true"></span><span class="from">Hilsen fra</span><h3>Isvannet</h3><p>Ta på skøytene og gli ut på isen. Her er curlingbane, hockeyrink med Straffeslag, isfiske med «Dagens fangst» på tavla og kakaobu ved bredden.</p></div>
-      </article>
-      <article class="card pc" style="--sc:#c8323a"><img src="bilder/snoballbanen.jpg" width="1600" height="1000" alt="Snøballbanen med blinker og gullstjerne bak disken." loading="lazy"><div><h3>Snøballbanen</h3><p>45 sekunder, blinker og gullstjerner. Den beste poengsummen hver dag havner på tavla ved boden.</p></div></article>
-      <article class="card pc" style="--sc:#2f8a55"><img src="bilder/julekalenderen.jpg" width="700" height="860" style="object-position:50% 97%" alt="Julekalenderen med 24 luker i rødt, grønt, krem og gull." loading="lazy"><div><h3>Julekalenderen</h3><p>En ny luke hver morgen fra 1. til 24. desember, med julequiz, små utfordringer og hilsener fra alvene. For hver luke du åpner, henger det en ny gullkule over hytta di.</p></div></article>
-      <article class="card pc" style="--sc:#1fa39a"><img src="bilder/sus-og-brus-dansegulvet.jpg" width="1600" height="1000" alt="Dansegulvet på Sus &amp; Brus om natten med lysende fliser og dansende alver." loading="lazy"><div><h3>Sus &amp; Brus</h3><p>En tropisk strandbar i snøen, med DJ Frost, lysende dansegulv og dansekonkurranse.</p></div></article>
-      <article class="card pc" style="--sc:#d9822b"><img src="bilder/nisseverkstedet.jpg" width="1600" height="1000" alt="Nisseverkstedet på torget, med julenissen og alver foran." loading="lazy"><div><h3>Nisseverkstedet</h3><p>Sank kongler, granbar og rognebær ute, og lag leker og pynt av dem. Vis dem fram på benken ved hytta di, eller gi dem bort.</p></div></article>
-      <article class="card pc" style="--sc:#7fb2e0"><img src="bilder/snomannsletta.jpg" width="1600" height="1000" alt="Snømannsletta med ni pyntede snømenn bak et tau med polkagrisstolper." loading="lazy"><div><h3>Snømannsletta</h3><p>Rull tre kuler, stabel dem og pynt med hatt, nese og skjerf. Snømannen din står der for alle.</p></div></article>
-      <article class="card pc" style="--sc:#3d7fd6"><img src="bilder/hoppbakken.jpg" width="1600" height="1000" alt="Hoppbakken med heis og publikum i bunnen." loading="lazy"><div><h3>Hoppbakken og lysløypa</h3><p>Ta T-kroken opp, sats på kanten og len deg fram i lufta. Eller gå en rolig runde i den opplyste løypa gjennom skogen.</p></div></article>
-      <article class="card pc" style="--sc:#e2a92e"><img src="bilder/landsbyorkesteret.jpg" width="1600" height="1000" alt="To alver som spiller på torget, med juletreet og kolleger bak." loading="lazy"><div><h3>Landsbyorkesteret</h3><p>Alle alver har et instrument. Begynn å spille, så går du inn i julesangen som allerede spilles, i takt med alle andre.</p></div></article>
-      <article class="card pc" style="--sc:#8f5128"><img src="bilder/rudolf-flytur.jpg" width="1600" height="1000" alt="En alv rir på Rudolf over isen, med landsbyen i skumringen bak." loading="lazy"><div><h3>Rudolf og snøscooteren</h3><p>Klapp Rudolf, så får du ri. Han flyr også. Eller ta snøscooteren, sparkstøttingen eller kjelken.</p></div></article>
-      <article class="card pc" style="--sc:#4f8a3a"><img src="bilder/elgen.jpg" width="1600" height="1000" alt="En elg mellom grantrærne i skogen utenfor landsbyen." loading="lazy"><div><h3>Skogens dyr</h3><p>Elg, rev, hare og dompap lever sine egne liv utenfor gjerdet. List deg innpå for å komme nærmere.</p></div></article>
-      <article class="card pc" style="--sc:#1d2756"><img src="bilder/casinoet.jpg" width="1600" height="1000" alt="Kasinoet Sukkerspinn &amp; Vinn om natten, med neonskilt og lyskastere." loading="lazy"><div><h3>Sukkerspinn &amp; Vinn</h3><p>Rulett og spilleautomat om pepperkaker. Bare på liksom, aldri ekte penger.</p></div></article>
-      <article class="card pc" style="--sc:#6b5aa8"><img src="bilder/minnelunden.jpg" width="1600" height="1000" alt="Minnelunden om natten, med minnestein, lykter og vennlige spøkelser." loading="lazy"><div><h3>Minnelunden</h3><p>Kolleger som har sluttet svever rundt som vennlige spøkelser. Vink, så sier de «Bø!» tilbake.</p></div></article>
-      <article class="card pc" style="--sc:#b8232c"><img src="bilder/gjesteboka.jpg" width="1600" height="1000" alt="Den store gjesteboka på torget, med opplyste hytter bak." loading="lazy"><div><h3>Gjesteboka</h3><p>En stor bok på torget, mellom treet og julekalenderen. Skriv en hilsen til hele landsbyen, og les hva de andre har skrevet.</p></div></article>
-    </div>
-    <ul class="chips" aria-label="Mer å oppdage">
-      <li>🎁 Ti pakker å finne hver dag</li><li>😇 Naughty &amp; Nice-listen</li><li>🏆 Prestasjoner</li><li>👼 Snøengler</li><li>🕯️ Adventskransen</li><li>🎆 Fyrverkeri på gavedagen</li><li>🥣 Fjøsnissen og grøten</li>
-    </ul>
-  </div>
-</section>
-
-<section class="band ginger edge-up e-ginger" aria-labelledby="cabin-title">
+<section class="band ginger edge-up e-ginger" id="hytta" aria-labelledby="cabin-title">
   <div class="wrap">
     <div class="cabin">
       <div>
-        <h2 id="cabin-title">Din egen hytte</h2>
-        <p class="lead" style="margin-top:16px">Alle får en pepperkakehytte. Mal veggene i marsipan, heng opp lysslynger og sett ut lykter og juletre i hagen. Gå inn og innred rommet, med peis og vindu ut mot snøen.</p>
+        <h2 id="cabin-title">Et lite sted du kan kalle ditt eget</h2>
+        <p class="lead" style="margin-top:16px">Alle får sin egen pepperkakehytte. Mal veggene i marsipan, heng opp lysslynger og sett juletre i hagen. Inne innreder du rommet slik du vil, med peis, gyngestol, et piano som spiller julesanger og en kurv med en sovende katt.</p>
         <p class="muted">Mer pynt låses opp etter hvert som du åpner luker i julekalenderen: sjokoladetak, istapper, rein på taket og nissen i pipa.</p>
       </div>
-      <figure class="room"><img class="shot" src="bilder/inne-i-hytta.jpg" width="1600" height="1000" alt="Inne i hytta: et rom med peis, seng, bord og en alv, sett ovenfra som et dukkehus." loading="lazy"></figure>
+      <figure class="room"><img class="shot" src="bilder/inne-i-hytta.jpg" width="1600" height="1000" alt="Inne i hytta, sett ovenfra som et dukkehus: tømmervegger, peis med fyr, juletre, seng, et rundt bord med to stoler og en alv i døra." loading="lazy"></figure>
     </div>
     <ul class="street" aria-label="Fire hytter pyntet på hver sin måte">
       <li><img src="bilder/hytte-klassisk.webp" width="640" height="655" alt="Pepperkakehytte med snø på taket, stjerne på toppen, fargerike lys, juletre og to lykter ved døra." loading="lazy"><span>Pepperkake og snøtak</span></li>
@@ -493,7 +542,68 @@ footer{position:relative}
   </div>
 </section>
 
-<section class="band edge-up e-drift-paper edge-down e-icicles" id="bli-med" aria-labelledby="join-title">
+<section class="band cork edge-up e-photos" id="kamera" aria-labelledby="cam-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="cam-title">Smiiil!</h2>
+      <p>Kameraet har blitt en av favorittene i landsbyen. Ta selfier med grimaser og positurer, knips hverandre på torget, og heng de beste bildene opp på Fototavla.</p>
+    </div>
+    <div class="pins">
+      <figure class="pin" style="--r:-3deg"><img src="bilder/foto-tunge.jpg" width="1420" height="1115" alt="Julekort med en selfie: en alv i lilla genser rekker tunge og gjør fredstegn foran porten til Nissebyen. Teksten er «God jul!»." loading="lazy"></figure>
+      <figure class="pin" style="--r:2.5deg"><img class="peek peek-m" src="bilder/alv-kamera.webp" width="419" height="1028" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-isen.jpg" width="1382" height="1083" alt="Polaroid med en selfie på Isvannet: en overrasket alv med armene i været. Teksten er «Første tur på isen»." loading="lazy"></figure>
+      <figure class="pin" style="--r:-1.5deg"><img class="peek peek-d" src="bilder/alv-kamera.webp" width="419" height="1028" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-gruppe.jpg" width="1420" height="1115" alt="Julekort med et gruppebilde: fem alver foran juletreet i skumringen, med armene i været, fredstegn, hjerte, tommel opp og disko. Teksten er «Hele gjengen!»." loading="lazy"></figure>
+      <figure class="pin" style="--r:3deg"><img src="bilder/foto-skrik.jpg" width="1420" height="1115" alt="Julekort med en selfie: en alv skriker med vottene mot kinnene på Snømannsletta. Teksten er «Snøballkrig!»." loading="lazy"></figure>
+      <figure class="pin" style="--r:-2.5deg"><img src="bilder/foto-sus-og-brus.jpg" width="1382" height="1083" alt="Polaroid med en selfie om kvelden: en alv med stort skjegg sender et kyss og holder et hjerte, med torget og juletreet bak. Teksten er «Kveld på Sus &amp; Brus»." loading="lazy"></figure>
+      <figure class="pin pin-l" style="--r:1.5deg"><img src="bilder/foto-dans.jpg" width="1280" height="853" alt="Bilde uten ramme: alver som danser på det lysende dansegulvet foran baren Sus &amp; Brus om kvelden, under neonskiltet." loading="lazy"></figure>
+    </div>
+    <div class="cam">
+      <div class="panel panel--plain">
+        <h3>Slik tar du bilder</h3>
+        <ul class="perks">
+          <li><span aria-hidden="true">📸</span>Kameraet henger rundt halsen. Trykk P, eller 🤳 på mobilen, så kommer søkeren opp.</li>
+          <li><span aria-hidden="true">🤳</span>Snu kameraet til selfie og velg blant tolv ansiktsuttrykk og tolv positurer. Rekk tunge, blunk, skrik eller send et slengkyss.</li>
+          <li><span aria-hidden="true">📣</span>Rop «Se hit!», så snur alvene rundt deg seg og vinker.</li>
+          <li><span aria-hidden="true">⏱️</span>Med selvutløseren setter du fra deg kameraet og blir med på gruppebildet selv.</li>
+          <li><span aria-hidden="true">🎄</span>Bildet blir et julekort, en polaroid eller et bilde uten ramme, med en hilsen du skriver selv. Last det ned, kopier det eller del det rett fra mobilen.</li>
+          <li><span aria-hidden="true">🖼️</span>Lagre de beste i albumet ditt, med plass til 30 bilder. Derfra kan de henge på Fototavla og vises på storskjermen.</li>
+        </ul>
+      </div>
+      <figure class="board">
+        <img class="shot" src="bilder/fototavla.jpg" width="1600" height="1000" alt="Fototavla på torget: en korktavle i treramme med åtte bilder alvene har hengt opp, ved siden av Naughty & Nice-tavla." loading="lazy">
+        <figcaption>
+          <h3>Fototavla på torget</h3>
+          <p style="margin-top:10px">Tavla står ved Naughty &amp; Nice, med de åtte nyeste bildene dere har hengt opp. Trykk E ved tavla for å se alle sammen.</p>
+          <p style="margin:0">Det er ingen likes eller stemmer, bare bilder. Du bestemmer selv hvilke av dine som henger der, og arrangøren kan ta ned det som ikke passer.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band night edge-up e-trees-night galband" aria-labelledby="gal-title" style="background:var(--night2)">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="gal-title" style="color:var(--gold)">Flere bilder fra landsbyen</h2>
+      <div class="galnav"><button type="button" id="prev" aria-label="Forrige bilde">‹</button><button type="button" id="next" aria-label="Neste bilde">›</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Bildegalleri, bruk piltastene">
+      <figure><img class="shot" src="bilder/kolleger-ved-treet.jpg" width="2000" height="1125" alt="Alver samlet ved juletreet på torget, under lysslynger og nordlys." loading="lazy"><figcaption>Gjengen samlet ved treet</figcaption></figure>
+      <figure><img class="shot" src="bilder/sus-og-brus.jpg" width="1600" height="1000" alt="Baren Sus &amp; Brus om natten med palmer, tiki-fakler og lyskastere." loading="lazy"><figcaption>Sus &amp; Brus om kvelden</figcaption></figure>
+      <figure><img class="shot" src="bilder/torget-nordlys.jpg" width="2400" height="1350" alt="Torget ovenfra om natten, med nordlys over Nissetinden og fjellene og lys i alle hyttene." loading="lazy"><figcaption>Torget under nordlyset</figcaption></figure>
+      <figure><img class="shot" src="bilder/curling-og-hockey.jpg" width="1600" height="1000" alt="Curlingbanen og hockeyrinken på isen, med pingviner." loading="lazy"><figcaption>Curling og hockey på Isvannet</figcaption></figure>
+      <figure><img class="shot" src="bilder/reven.jpg" width="1600" height="1000" alt="En rev i snøen i skumringen, med reinsdyr lenger bak." loading="lazy"><figcaption>Reven i skumringen</figcaption></figure>
+      <figure><img class="shot" src="bilder/lysloypa.jpg" width="1600" height="1000" alt="Inngangen til lysløypa om natten, med hoppbakken bak." loading="lazy"><figcaption>Lysløypa</figcaption></figure>
+      <figure><img class="shot" src="bilder/snoscooter.jpg" width="1600" height="1000" alt="En alv på snøscooter mellom opplyste hytter i skumringen." loading="lazy"><figcaption>Snøscooter i skumringen</figcaption></figure>
+      <figure><img class="shot" src="bilder/isfiske.jpg" width="1600" height="1000" alt="En alv ved et hull i isen med bøtte og fiskestang." loading="lazy"><figcaption>Isfiske</figcaption></figure>
+      <figure><img class="shot" src="bilder/kirken.jpg" width="1600" height="1000" alt="Den hvite kirken på en ås i skumringen, med klokke i tårnet, opplyste vinduer, en lang trapp opp og et pyntet juletre ved siden av." loading="lazy"><figcaption>Kirken på åsen, der klokka slår hver time</figcaption></figure>
+      <figure><img class="shot" src="bilder/torget-ovenfra.jpg" width="1600" height="1000" alt="Torget ovenfra i skumringen: juletreet, klokketårnet og hyttene, med togbanen i en ring rundt og skogen og fjellene bak." loading="lazy"><figcaption>Torget og togbanen ovenfra</figcaption></figure>
+      <figure><img class="shot" src="bilder/tindra.jpg" width="1600" height="1000" alt="Tindra, vertsalven ved porten, med hjelpepanelet åpent." loading="lazy"><figcaption>Tindra viser deg veien</figcaption></figure>
+      <figure><img class="shot" src="bilder/gester-ved-treet.jpg" width="1600" height="1000" alt="En alv danser foran juletreet med gaver under." loading="lazy"><figcaption>Dans under juletreet</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band edge-up e-drift-paper" id="bli-med" aria-labelledby="join-title">
   <div class="wrap">
     <div class="head">
       <h2 id="join-title">Slik blir du med</h2>
@@ -502,35 +612,12 @@ footer{position:relative}
     <div class="join">
     <ol class="doors">
       <li class="door"><span class="n">1</span><h3>Åpne invitasjonen</h3><p>Du får en personlig lenke fra arrangøren. Den er innloggingen din, så ikke del den med noen.</p></li>
-      <li class="door"><span class="n">2</span><h3>Lag alven din</h3><p>Velg lue, hår, skjegg, julegenser, briller, instrument og kjæledyr. Alven din er den kollegene ser.</p></li>
+      <li class="door"><span class="n">2</span><h3>Lag alven din</h3><p>Velg lue, hår, skjegg, julegenser, briller, instrument og kjæledyr. Alven din er den de andre ser.</p></li>
       <li class="door"><span class="n">3</span><h3>Gå på oppdagelse</h3><p>Tindra ved porten viser deg veien, kartet har alle stedene, og oppgavelisten sier hva du kan finne på i dag.</p></li>
-      <li class="door"><span class="n">4</span><h3>Si hei til kollegene</h3><p>Vink, kast en snøball eller bli med i orkesteret. Alvene rundt deg svarer, og noen slår nok tilbake.</p></li>
+      <li class="door"><span class="n">4</span><h3>Si hei til gjengen</h3><p>Vink, kast en snøball eller bli med i orkesteret. Alvene rundt deg svarer, og noen slår nok tilbake.</p></li>
       <li class="fig fig-tindra" aria-hidden="true"><img src="bilder/tindra.webp" width="264" height="420" alt="" loading="lazy"></li>
     </ol>
-    <figure class="builder"><img class="shot" src="bilder/alvebyggeren.jpg" width="940" height="860" alt="Alvebyggeren: alven på en egen scene, med faner for lue, hår og skjegg, ansikt, briller, overtøy, instrument og kjæledyr." loading="lazy"><figcaption>Alvebyggeren: ni faner med lue, hår, julegenser, kjæledyr og mye mer.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band night" aria-labelledby="gal-title" style="background:var(--night2)">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="gal-title" style="color:var(--gold)">Flere bilder fra landsbyen</h2>
-      <div class="galnav"><button type="button" id="prev" aria-label="Forrige bilde">‹</button><button type="button" id="next" aria-label="Neste bilde">›</button></div>
-    </div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Bildegalleri, bruk piltastene">
-      <figure><img class="shot" src="bilder/kolleger-ved-treet.jpg" width="2000" height="1125" alt="Alver samlet ved juletreet på torget, under lysslynger og nordlys." loading="lazy"><figcaption>Kolleger samlet ved treet</figcaption></figure>
-      <figure><img class="shot" src="bilder/sus-og-brus.jpg" width="1600" height="1000" alt="Baren Sus &amp; Brus om natten med palmer, tiki-fakler og lyskastere." loading="lazy"><figcaption>Sus &amp; Brus om kvelden</figcaption></figure>
-      <figure><img class="shot" src="bilder/torget-nordlys.jpg" width="2400" height="1350" alt="Torget ovenfra om natten, med nordlys over fjellene og lys i alle hyttene." loading="lazy"><figcaption>Torget under nordlyset</figcaption></figure>
-      <figure><img class="shot" src="bilder/curling-og-hockey.jpg" width="1600" height="1000" alt="Curlingbanen og hockeyrinken på isen, med pingviner." loading="lazy"><figcaption>Curling og hockey på Isvannet</figcaption></figure>
-      <figure><img class="shot" src="bilder/reven.jpg" width="1600" height="1000" alt="En rev i snøen i skumringen, med reinsdyr lenger bak." loading="lazy"><figcaption>Reven i skumringen</figcaption></figure>
-      <figure><img class="shot" src="bilder/lysloypa.jpg" width="1600" height="1000" alt="Inngangen til lysløypa om natten, med hoppbakken bak." loading="lazy"><figcaption>Lysløypa</figcaption></figure>
-      <figure><img class="shot" src="bilder/snoscooter.jpg" width="1600" height="1000" alt="En alv på snøscooter mellom opplyste hytter i skumringen." loading="lazy"><figcaption>Snøscooter i skumringen</figcaption></figure>
-      <figure><img class="shot" src="bilder/isfiske.jpg" width="1600" height="1000" alt="En alv ved et hull i isen med bøtte og fiskestang." loading="lazy"><figcaption>Isfiske</figcaption></figure>
-      <figure><img class="shot" src="bilder/kirken.jpg" width="1600" height="1000" alt="Den hvite kirken på en ås i skumringen, med opplyste vinduer." loading="lazy"><figcaption>Kirken på åsen, der klokka slår hver time</figcaption></figure>
-      <figure><img class="shot" src="bilder/torget-ovenfra.jpg" width="1600" height="1000" alt="Torget ovenfra i skumringen, med kolleger, juletreet og klokketårnet." loading="lazy"><figcaption>Kollegene på torget</figcaption></figure>
-      <figure><img class="shot" src="bilder/tindra.jpg" width="1600" height="1000" alt="Tindra, vertsalven ved porten, med hjelpepanelet åpent." loading="lazy"><figcaption>Tindra viser deg veien</figcaption></figure>
-      <figure><img class="shot" src="bilder/gester-ved-treet.jpg" width="1600" height="1000" alt="En alv danser foran juletreet med gaver under." loading="lazy"><figcaption>Dans under juletreet</figcaption></figure>
+    <figure class="builder"><img class="shot" src="bilder/alvebyggeren.jpg" width="1160" height="840" alt="Min alv i spillet: alven din til venstre, og til høyre hver lue vist som et bilde av din egen alv med den på, med faner for hår, ansikt, briller, overtøy, skjerf og sko, antrekkene dine og kjæledyr." loading="lazy"><figcaption>Min alv: hver lue, frisyre og hvert plagg vises som et bilde av din egen alv.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -539,7 +626,7 @@ footer{position:relative}
   <div class="wrap santa">
     <div>
       <h2 id="santa-title">Secret Santa, om dere vil</h2>
-      <p class="lead" style="margin-top:16px">Nissebyen kan også ordne kontorets gavebytte. Alle skriver ønskebrev på Postkontoret, og etter trekningen har postmesteren et brev til deg med navnet på den du skal kjøpe til. Ingen ser hvem som kjøper til hvem, heller ikke arrangøren.</p>
+      <p class="lead" style="margin-top:16px">Nissebyen kan også ordne gavebyttet deres. Alle skriver ønskebrev på Postkontoret, og etter trekningen har postmesteren et brev til deg med navnet på den du skal kjøpe til. Ingen ser hvem som kjøper til hvem, heller ikke arrangøren.</p>
       <ul>
         <li data-i="✉️">Spør anonymt i Alveposten. Brevene kommer fram med slede 10 til 40 minutter senere, så ingen kan gjette hvem som satt ved pulten.</li>
         <li data-i="✅">En privat sjekkliste i julekalenderen holder deg i rute: kjøpt, pakket, under treet.</li>
@@ -547,7 +634,7 @@ footer{position:relative}
       </ul>
     </div>
     <div class="pair">
-      <img src="bilder/postkontoret-kort.webp" width="540" height="808" alt="Brevet fra Postkontoret: du er Secret Santa for en kollega, med ønskebrevet deres." loading="lazy">
+      <img src="bilder/postkontoret-kort.webp" width="540" height="808" alt="Brevet fra Postkontoret: du er Secret Santa for en annen i landsbyen, med ønskebrevet deres." loading="lazy">
       <img src="bilder/alveposten-kort.webp" width="540" height="658" alt="Alveposten: en anonym samtale med den du kjøper gave til." loading="lazy">
       <span class="fig fig-santa" aria-hidden="true"><img src="bilder/julenissen.webp" width="333" height="520" alt="" loading="lazy"></span>
     </div>
@@ -564,23 +651,24 @@ footer{position:relative}
 
 
 
-<section class="band e-lights" id="arrangor" aria-labelledby="org-title">
+<section class="band e-lights edge-down e-icicles" id="arrangor" aria-labelledby="org-title">
   <div class="wrap org">
     <div>
-      <h2 id="org-title">For arrangøren</h2>
-      <p class="lead" style="margin-top:16px">Du setter opp landsbyen på noen minutter.</p>
+      <h2 id="org-title">Vil du ha Nissebyen hos dere?</h2>
+      <p class="lead" style="margin-top:16px">Nissebyen er under utvikling og ikke klar for andre ennå, men vil du ha den på jobben, i vennegjengen eller i familien, send meg gjerne en melding, så sier jeg fra når den er klar.</p>
+      <div class="contact">
+        <a class="btn btn--red" href="https://www.linkedin.com/in/andreasrasmuss1/">Send melding på LinkedIn</a>
+      </div>
+      <h3 class="org-how">Slik blir det for arrangøren</h3>
+      <p>Du setter opp landsbyen på noen minutter:</p>
       <ol>
         <li>Gi landsbyen et navn.</li>
-        <li>Lim inn navnene på kollegene, ett per linje.</li>
-        <li>Send hver kollega den personlige lenken sin, privat.</li>
-        <li>Legg til kontorets hunder og katter, og tidligere kolleger i Minnelunden, om du vil.</li>
+        <li>Lim inn navnene på alle som skal være med, ett per linje.</li>
+        <li>Send hver av dem den personlige lenken sin, privat.</li>
+        <li>Legg til hundene og kattene deres om du vil, og minnes dem som ikke er med lenger i Minnelunden.</li>
         <li>Skal dere ha Secret Santa: sett gavedag og budsjett, og trykk «Trekk navn» når ønskebrevene er skrevet. Ingen ser hele listen, heller ikke du.</li>
       </ol>
-      <p>Sett storskjermen i sosialsonen på <b>/tv</b>, så glir kameraet rundt i landsbyen med dagens topplister, dagens fangst på isen og nyheter fra landsbyen.</p>
-      <div class="try">
-        <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">Prøv demoen først</a>
-        <span class="fig-elf" aria-hidden="true"><img src="bilder/alv-vinker.webp" width="199" height="400" alt="" loading="lazy" style="display:block;width:100%;height:auto"><span class="say">Denne veien!</span></span>
-      </div>
+      <p>Åpne <b>/tv</b> på en storskjerm eller TV-en, så glir kameraet rundt i landsbyen med dagens topplister, dagens fangst på isen og nyheter fra landsbyen.</p>
     </div>
     <div class="faq" id="sporsmal">
       <h2 style="font-size:36px;margin-bottom:18px">Spørsmål</h2>
@@ -594,12 +682,25 @@ footer{position:relative}
 </section>
 </main>
 
-<footer class="edge-up e-trees-night">
+<section class="finale" aria-labelledby="finale-title">
   <span class="fig fig-sleigh" aria-hidden="true"><img src="bilder/sleden.webp" width="960" height="388" alt="" loading="lazy"></span>
+  <img src="bilder/kveld-torget.jpg" width="2000" height="1000" alt="Torget i Nissebyen en kveld med nordlys: det store juletreet, klokketårnet, buen med skiltet Nissebyen og alver mellom de opplyste hyttene." loading="lazy">
+  <div class="wrap">
+    <h2 id="finale-title">Vi sees i Nissebyen!</h2>
+    <p>Treet er tent, kakaoen er varm og snøballene ligger klare. Det eneste som mangler, er deg.</p>
+    <div class="try">
+      <a class="btn btn--red btn--big" href="https://sillynuff.github.io/nissebyen-demo/">🎄 Gå inn i landsbyen</a>
+    </div>
+    <img class="crowd" src="bilder/alvegjengen.webp" srcset="bilder/alvegjengen-liten.webp 1200w, bilder/alvegjengen.webp 2563w" sizes="(max-width:520px) 120vw, (max-width:700px) 100vw, min(1060px,88vw)" width="2563" height="751" alt="Åtte alver i julegensere og luer jubler, danser, klapper og vinker, med en corgi, en kanin, en katt, en pingvin, en gris, en snøugle og en høne foran seg, og en stor, hvit Yeti som jubler med armene i været ytterst til høyre." loading="lazy">
+  </div>
+</section>
+
+<footer class="edge-up e-trees-night">
   <div class="wrap">
     <span class="logo">Nissebyen</span>
-    <span>En koselig nisseby der kollegene møtes i førjulstiden.</span>
-    <span>Skjermbilder fra spillet, med oppdiktede kolleger. Lenkene går til demoen.</span>
+    <span>Under utvikling. Kontakt: <a href="https://www.linkedin.com/in/andreasrasmuss1/">LinkedIn</a></span>
+    <span>Skjermbilder fra spillet, med oppdiktede navn. Lenkene går til demoen.</span>
+    <p class="privacy"><strong>Personvern:</strong> Denne siden bruker ingen informasjonskapsler eller sporing, og henter ingenting fra andre nettsteder. Den ligger på GitHub Pages, som logger IP-adressen til besøkende av sikkerhetshensyn (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs personvernerklæring</a>). I demoen lagres alt du gjør, bare i din egen nettleser.</p>
   </div>
 </footer>
 
@@ -611,6 +712,7 @@ footer{position:relative}
 
 <script>
 {
+  // The e-mail address is put together here, not written out in the page, to keep it from address harvesters
   const gal = document.getElementById('gal');
   const step = (dir) => {
     const fig = gal.querySelector('figure');
@@ -622,6 +724,16 @@ footer{position:relative}
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
   });
+  // Dim the arrow that has nowhere left to go
+  const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next');
+  const ends = () => {
+    prevBtn.disabled = gal.scrollLeft < 4;
+    nextBtn.disabled = gal.scrollLeft + gal.clientWidth > gal.scrollWidth - 4;
+  };
+  gal.addEventListener('scroll', ends, { passive: true });
+  addEventListener('resize', ends);
+  addEventListener('load', ends);
+  ends();
 
   // The dressing room: tabs, options, one picture each
   const ELF = {
@@ -638,7 +750,7 @@ footer{position:relative}
       ],
     },
     instrument: {
-      text: 'Alle alver har et instrument. Hold C (eller 🎵), så spiller alven sin stemme i julesangen som går, i takt med alle andre som spiller. Fem kolleger på torget blir et helt orkester.',
+      text: 'Alle alver har et instrument. Hold C (eller 🎵), så spiller alven sin stemme i julesangen som går, i takt med alle andre som spiller. Fem alver på torget blir et helt orkester.',
       more: 'Også bjeller, skarptromme, fløyte, klokkespill, trombone, eller sang.',
       opts: [
         ['🪗', 'Trekkspill', 'alv-instrument-accordion', 'Trekkspill: melodien, med um-pa-pa-akkorder.'],
@@ -650,7 +762,7 @@ footer{position:relative}
       ],
     },
     dyr: {
-      text: 'Kjæledyret ditt følger deg overalt, med navnet sitt over hodet, og kollegene ser det også. Gi det halsbånd med bjelle, et skjerf eller en bitteliten nisselue.',
+      text: 'Kjæledyret ditt følger deg overalt, med navnet sitt over hodet, og de andre ser det også. Gi det halsbånd med bjelle, et skjerf eller en bitteliten nisselue.',
       more: 'Ni slags: ekorn, pingvin, rotte, kanin, ugle, minigris, høne, hund og katt, hver med sine egne raser og farger.',
       opts: [
         ['🐿️', 'Ekorn', 'alv-kjaeledyr-ekorn', 'Nøtti, et rødt ekorn med grønt skjerf.'],
@@ -710,7 +822,7 @@ footer{position:relative}
   const lbimg = document.getElementById('lbimg');
   const lbcap = document.getElementById('lbcap');
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.shot, .card img, .pair>img, .phone img, .stage img, .pin img:not(.peek)');
+    const img = e.target.closest('.shot, .card img, .tile img, .pair>img, .phone img, .stage img, .pin img:not(.peek)');
     if (!img || !lb.showModal) return;
     lbimg.src = img.currentSrc || img.src;
     lbimg.alt = img.alt;
