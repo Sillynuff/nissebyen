@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nissebyen</title>
 <meta name="description" content="En koselig 3D-nisseby i nettleseren der dere kan møtes i førjulstiden: lag din egen alv, kast snøball, gå på skøyter og spill julesanger sammen.">
-<link rel="canonical" href="https://sillynuff.github.io/nissebyen/">
+<link rel="canonical" href="https://nissebyen.no/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d2756">
@@ -13,10 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="Nissebyen">
-<meta property="og:url" content="https://sillynuff.github.io/nissebyen/">
+<meta property="og:url" content="https://nissebyen.no/">
 <meta property="og:title" content="Nissebyen – en koselig 3D-nisseby for hele gjengen">
 <meta property="og:description" content="Lag din egen alv og møt hverandre live i nettleseren: kast snøball, gå på skøyter, dans på Sus &amp; Brus og syng julesanger sammen på torget. Under utvikling – prøv demoen!">
-<meta property="og:image" content="https://sillynuff.github.io/nissebyen/bilder/deling.jpg">
+<meta property="og:image" content="https://nissebyen.no/bilder/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Velkommen til Nissebyen: åtte smilende alver i julegensere med kjæledyrene sine, Skogsvolva med staven sin og en jublende Yeti, på torget i skumringen.">
@@ -211,6 +211,18 @@ p{margin:0 0 .8em}
   .tile--big h3{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+/* Utenfor gjerdet: the same bento on the night band, Nidhogg tall */
+.wildband{background:var(--night2)}
+.wildband h2{color:var(--gold)}
+.wildband .head p{color:#c4cde6}
+.wildband .tile{box-shadow:0 14px 32px rgba(0,0,0,.4)}
+.wildband .tile:not(.tile--wide)>div{color:var(--ink)}
+.wildband .tile:hover{box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.tile--tall{grid-row:span 2;min-height:600px}
+.tile--tall h3{font-size:48px}
+.tile--tall p{font-size:17px}
+@media(max-width:1100px){.tile--tall{grid-row:auto;min-height:420px}}
+@media(max-width:600px){.tile--tall{min-height:300px}.tile--tall h3{font-size:34px}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 0;padding:0;list-style:none}
 .chips li{background:var(--cream);border-radius:999px;padding:8px 16px;font-weight:700;font-size:16px}
 
@@ -409,7 +421,7 @@ footer{position:relative}
       <a href="#secret-santa">Secret Santa</a>
       <a href="#sporsmal">Spørsmål</a>
     </nav>
-    <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">Gå inn i landsbyen</a>
+    <a class="btn btn--red" href="https://demo.nissebyen.no/">Gå inn i landsbyen</a>
   </div>
 </header>
 
@@ -425,7 +437,7 @@ footer{position:relative}
       <p class="tag">En koselig nisseby der dere kan møtes i førjulstiden.</p>
       <p class="intro">Lag din egen alv og møt hverandre live: kast snøball, gå på skøyter, dans på Sus &amp; Brus og syng julesanger sammen på torget.</p>
       <div class="ctas">
-        <a class="btn btn--red" href="https://sillynuff.github.io/nissebyen-demo/">🎄 Gå inn i landsbyen</a>
+        <a class="btn btn--red" href="https://demo.nissebyen.no/">🎄 Gå inn i landsbyen</a>
         <a class="btn btn--link" href="#bli-med">Slik blir du med →</a>
       </div>
       <ul class="facts">
@@ -484,11 +496,31 @@ footer{position:relative}
       <article class="tile"><img src="bilder/elgen.jpg" width="1600" height="1000" alt="En elg mellom grantrærne i skogen utenfor landsbyen." loading="lazy"><div><h3>Skogens dyr</h3><p>Elg, rev, hare og dompap lever sine egne liv utenfor gjerdet. List deg innpå.</p></div></article>
       <article class="tile"><img src="bilder/minnelunden.jpg" width="1600" height="1000" alt="Minnelunden om natten, med minnestein, lykter og vennlige spøkelser." loading="lazy"><div><h3>Minnelunden</h3><p>De som ikke er med lenger, som kolleger som har sluttet, svever rundt som vennlige spøkelser. Vink, så sier de «Bø!».</p></div></article>
       <article class="tile"><img src="bilder/gjesteboka.jpg" width="1600" height="1000" alt="Den store gjesteboka på torget, med opplyste hytter bak." loading="lazy"><div><h3>Gjesteboka</h3><p>Skriv en hilsen til hele landsbyen i den store boka på torget, og les hva de andre har skrevet.</p></div></article>
-      <article class="tile tile--wide"><img src="bilder/casinoet.jpg" width="1600" height="1000" alt="Kasinoet Kull &amp; Gull om natten, med neonskilt, lyskastere og nordlys, og en dørvakt-alv ved den røde løperen." loading="lazy"><div><h3>Kull &amp; Gull</h3><p>Rulett og spilleautomat om pepperkaker. Bare på liksom, aldri ekte penger.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/casinoet.jpg" width="1600" height="1000" alt="Kasinoet Kull &amp; Gull om natten, med neonskilt, lyskastere og nordlys, og en dørvakt-alv ved den røde løperen." loading="lazy"><div><h3>Kull &amp; Gull</h3><p>Rulett, spilleautomat, høyt eller lavt med julekort, «Hvor er nøtta?» og kjempeterninger, om pepperkaker. Bare på liksom, aldri ekte penger.</p></div></article>
     </div>
     <ul class="chips" aria-label="Mer å oppdage">
-      <li>🎁 Ti pakker å finne hver dag</li><li>😇 Naughty &amp; Nice-listen</li><li>🏆 Prestasjoner</li><li>👼 Snøengler</li><li>🕯️ Adventskransen</li><li>🎆 Fyrverkeri på gavedagen</li><li>🥣 Fjøsnissen og grøten</li>
+      <li>🎁 Ti pakker å finne hver dag</li><li>😇 Naughty &amp; Nice-listen</li><li>🏆 Prestasjoner</li><li>👼 Snøengler</li><li>🕯️ Adventskransen</li><li>🎆 Fyrverkeri på gavedagen</li><li>📜 Dagens bestilling på verkstedet</li><li>👁️ Se alt med alvens egne øyne</li>
     </ul>
+  </div>
+</section>
+
+<section class="band night edge-up e-trees-night wildband" id="utenfor" aria-labelledby="wild-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="wild-title">Utenfor gjerdet</h2>
+      <p>Landsbyen slutter ikke ved porten. Følg veien opp på fjellet, ut til villmarka ved Langvatnet eller inn i låven, og husk å se opp innimellom.</p>
+    </div>
+    <div class="bento">
+      <article class="tile tile--wide tile--tall"><img src="bilder/nidhogg.jpg" width="1600" height="1000" style="object-position:30% 50%" alt="Dragen Nidhogg flyr over landsbyen om natten og spruter ild, under nordlys og fargerike ønskelykter." loading="lazy"><div><h3>Nidhogg</h3><p>Omtrent én gang i timen, fra morgen til kveld, flyr den store dragen over landsbyen, brøler og spruter ild. Alle som er inne, ser den på samme sted i samme øyeblikk.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/langvatnet.jpg" width="1600" height="1000" alt="Langvatnet i skumringen, sett ovenfra: et langt, frossent vann mellom skog og fjell, med koia og bålet ved bredden og røyk fra badstua." loading="lazy"><div><h3>Langvatnet</h3><p>Villmarka bak fjellet: ingen tavler og ingen kiosk, bare skogen, isen og stillheten. Fisk røye og ørret og heng fangsten på hjellen ved koia.</p></div></article>
+      <article class="tile"><img src="bilder/nissetinden.jpg" width="1600" height="1000" alt="Toppen av Nissetinden med en alv, et veiskilt og vardene alvene har bygd, og landsbyen langt der nede." loading="lazy"><div><h3>Nissetinden</h3><p>Gå opp med truger og stige, bygg din egen varde på toppen og ta den lange skiløypa ned.</p></div></article>
+      <article class="tile"><img src="bilder/badestampen.jpg" width="1600" height="1000" alt="En alv i en dampende badestamp ved Langvatnet i skumringen, med badstua og isen bak." loading="lazy"><div><h3>Badstua og stampen</h3><p>Svett i badstua ved Langvatnet, sett deg i den varme stampen og ta et isbad etterpå.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/lykter-over-byen.jpg" width="1600" height="1000" alt="Fargerike ønskelykter svever over takene i landsbyen om natten, med nordlys, månen og klokketårnet." loading="lazy"><div><h3>Ønskelykter</h3><p>Tenn din egen lykt på Lyktehaugen. Den svever over takene sammen med alle de andres fram til julaften, da de stiger mot stjernene sammen.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/laaven.jpg" width="1600" height="1000" alt="Inne i låven: Fjøsnissen spiller trekkspill mens rotter danser i høyet, med kua Dagros, en stige og høyloftet." loading="lazy"><div><h3>Inne i låven</h3><p>Fjøsnissen sitter med grøten og trekkspillet, rottene bor i høyet og kua står i båsen. Gå inn og hils på.</p></div></article>
+      <article class="tile"><img src="bilder/garasjen.jpg" width="1600" height="1000" alt="Inne i Nissegarasjen: en rød snøscooter med neonlys og navnet JULEKULA, og en haiformet snøscooter på løfteren." loading="lazy"><div><h3>Nissegarasjen</h3><p>Bygg din egen snøscooter: form, lakk, dekor, neonlys, horn og motorlyd.</p></div></article>
+      <article class="tile"><img src="bilder/gavesekken.jpg" width="1600" height="1000" alt="Julenissens slede med en kjempestor gavesekk full av leker, gaver i snøen og en tavle som teller lekene." loading="lazy"><div><h3>Gavesekken</h3><p>Lag leker på verkstedet og legg dem i julenissens sekk. Hele landsbyen fyller den sammen.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/forvandling-rev.jpg" width="1600" height="1000" alt="En alv forvandlet til en rødrev står i snøen i skumringen, med et reinsdyr og akebakken bak." loading="lazy"><div><h3>Forvandling</h3><p>Finn Skogsvolva i skogen, så lærer hun deg å bli rev, hare, dompap, reinsdyr, hund, katt, ekorn, ørn eller pingvin. Fly over takene, klatre i trærne eller skli på magen.</p></div></article>
+    </div>
   </div>
 </section>
 
@@ -590,7 +622,9 @@ footer{position:relative}
       <figure><img class="shot" src="bilder/sus-og-brus.jpg" width="1600" height="1000" alt="Baren Sus &amp; Brus om natten med palmer, tiki-fakler og lyskastere." loading="lazy"><figcaption>Sus &amp; Brus om kvelden</figcaption></figure>
       <figure><img class="shot" src="bilder/torget-nordlys.jpg" width="2400" height="1350" alt="Torget ovenfra om natten, med nordlys over Nissetinden og fjellene og lys i alle hyttene." loading="lazy"><figcaption>Torget under nordlyset</figcaption></figure>
       <figure><img class="shot" src="bilder/curling-og-hockey.jpg" width="1600" height="1000" alt="Curlingbanen og hockeyrinken på isen, med pingviner." loading="lazy"><figcaption>Curling og hockey på Isvannet</figcaption></figure>
-      <figure><img class="shot" src="bilder/reven.jpg" width="1600" height="1000" alt="En rev i snøen i skumringen, med reinsdyr lenger bak." loading="lazy"><figcaption>Reven i skumringen</figcaption></figure>
+      <figure><img class="shot" src="bilder/ekornet.jpg" width="1600" height="1000" alt="En alv forvandlet til et rødt ekorn med store øyne, dusker på ørene og en stor busket hale, i snøen ved et grantre." loading="lazy"><figcaption>Forvandlet til ekorn</figcaption></figure>
+      <figure><img class="shot" src="bilder/kveld-sorporten.jpg" width="1600" height="1000" alt="Kveld ved Sørporten: Nissegarasjen med lysslynger, gatelykter langs stien inn mot torget, juletreet og klokketårnet, og ønskelykter på himmelen." loading="lazy"><figcaption>Kveld ved Sørporten</figcaption></figure>
+      <figure><img class="shot" src="bilder/dompappen.jpg" width="1600" height="1000" alt="En alv forvandlet til en rund dompap med rødt bryst og svart hette, i snøen på en lys dag." loading="lazy"><figcaption>Eller til dompap</figcaption></figure>
       <figure><img class="shot" src="bilder/lysloypa.jpg" width="1600" height="1000" alt="Inngangen til lysløypa om natten, med hoppbakken bak." loading="lazy"><figcaption>Lysløypa</figcaption></figure>
       <figure><img class="shot" src="bilder/snoscooter.jpg" width="1600" height="1000" alt="En alv på snøscooter mellom opplyste hytter i skumringen." loading="lazy"><figcaption>Snøscooter i skumringen</figcaption></figure>
       <figure><img class="shot" src="bilder/isfiske.jpg" width="1600" height="1000" alt="En alv ved et hull i isen med bøtte og fiskestang." loading="lazy"><figcaption>Isfiske</figcaption></figure>
@@ -688,7 +722,7 @@ footer{position:relative}
     <h2 id="finale-title">Vi sees i Nissebyen!</h2>
     <p>Treet er tent, kakaoen er varm og snøballene ligger klare. Det eneste som mangler, er deg.</p>
     <div class="try">
-      <a class="btn btn--red btn--big" href="https://sillynuff.github.io/nissebyen-demo/">🎄 Gå inn i landsbyen</a>
+      <a class="btn btn--red btn--big" href="https://demo.nissebyen.no/">🎄 Gå inn i landsbyen</a>
     </div>
     <img class="crowd" src="bilder/alvegjengen.webp" srcset="bilder/alvegjengen-liten.webp 1200w, bilder/alvegjengen.webp 2901w" sizes="(max-width:700px) 100vw, min(1060px,88vw)" width="2901" height="751" alt="Åtte alver i julegensere og luer jubler, danser, klapper og vinker, med en corgi, en kanin, en katt, en pingvin, en gris, en snøugle og en høne foran seg. Ytterst til venstre står Skogsvolva i blå kappe og lammeskinnshette, med staven sin og ravnen på skulderen, og ytterst til høyre jubler en stor, hvit Yeti med armene i været." loading="lazy">
   </div>
