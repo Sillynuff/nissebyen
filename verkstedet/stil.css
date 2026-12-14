@@ -36,7 +36,7 @@ article{max-width:1040px;margin:62px auto;padding:0 23px}
 .prose p{margin:1em 0}
 .prose h2{margin-top:1.5em}
 .prose img,video{display:block;width:100%;border-radius:14px}
-.prose em,small{display:block;font-size:16px;line-height:1.5}
+.prose p:has(img,video) + p > em:only-child,small{display:block;font-size:16px;line-height:1.5}
 .prose p a,.next{color:#9e2030}
 .next{display:block;border-top:1px solid #dccfb7;padding-top:28px;margin-top:46px}
 .next h2{margin-top:8px}
