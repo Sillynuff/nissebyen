@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hvor vanskelig kan det egentlig være å lage en rev? · Nissebyen</title><meta name="description" content="Vel, vi er på versjon 8 nå. Underveis har vi fått god hjelp av en fotograf som døde i 1904.">
+<link rel="canonical" href="https://nissebyen.no/verkstedet/reven/"><link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Hvor vanskelig kan det egentlig være å lage en rev?"><meta property="og:url" content="https://nissebyen.no/verkstedet/reven/">
+<meta property="og:description" content="Vel, vi er på versjon 8 nå. Underveis har vi fått god hjelp av en fotograf som døde i 1904."><meta property="og:type" content="article">
+<meta property="og:image" content="https://nissebyen.no/bilder/forvandling-rev.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/verkstedet/stil.css"></head>
+<body><header><nav><a class="logo" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 6 16h5l-6 8h22l-6-8h5z" fill="#2f9a5c"/><rect x="14" y="24" width="4" height="5" fill="#8c5427"/><circle cx="16" cy="3" r="2.6" fill="#f2c14e"/></svg>
+      Nissebyen
+    </a><a href="/verkstedet/">← Alle innlegg</a><a class="demo" href="https://demo.nissebyen.no/">Prøv Nissebyen →</a></nav></header>
+<main><article><div class="headline"><span class="tag">Innlegg 02 &nbsp; · &nbsp; Dyreliv i 3D</span><h1>Hvor vanskelig kan det egentlig være å lage en rev?</h1><p>Vel, vi er på versjon 8 nå. Underveis har vi fått god hjelp av en fotograf som døde i 1904.</p></div>
+  <img class="cover" src="/bilder/forvandling-rev.jpg" alt="">
+  <div class="prose"><p>Vi bygger dyrene i Nissebyen direkte i kode med Three.js. Før vi begynner, henter et verktøy vi har laget bilder fra <a href="https://commons.wikimedia.org/wiki/Category:Vulpes_vulpes">Wikimedia Commons</a> og samler dem på ett ark. Forfra ser vi hvordan kinnene og ørene danner den karakteristiske trekanten i reveansiktet. Fra siden blir det brutalt tydelig når vi har laget snuten litt for lang.</p>
+<h2>Prøv reven selv</h2>
+<p>Bytt mellom den første og den åttende reven. Dra i bildet for å se den fra siden, velg galopp og følg med på bakpotene. Musehoppet kan du prøve med versjon 8.</p>
+<section class="viewer" aria-label="Interaktiv rev">
+<div class="stage"><img src="/bilder/verkstedet/revene.png" alt="Første og åttende rev sett fra samme vinkel">
+<button class="start">Prøv reven i 3D →</button></div>
+<div class="controls" hidden>
+<div role="group" aria-label="Versjon"><button data-version="1">V1 · Første</button><button data-version="8" aria-pressed="true">V8 · Nyeste</button></div>
+<div role="group" aria-label="Bevegelse"><button data-motion="stand">Stå</button><button data-motion="walk" aria-pressed="true">Gå</button><button data-motion="run">Galopp</button><button data-motion="jump">Musehopp</button></div>
+<div><button id="pause">Pause</button><button id="reset">Nullstill vinkel</button></div>
+</div><small role="status">Dra for å rotere, eller bruk piltastene i 3D-visningen.</small></section>
+<script type="module">
+const start=document.querySelector('.start');
+start.onclick=async()=>{
+  start.disabled=true;
+  start.textContent='Henter reven …';
+  try { (await import('../rev.js')).mount(document.querySelector('.viewer')); }
+  catch { start.textContent='Prøv igjen'; start.disabled=false;
+    document.querySelector('[role=status]').textContent='Kunne ikke åpne 3D. Sjekk nett og WebGL, eller se filmen nedenfor.'; }
+};
+</script>
+
+<h2>En fotograf fra 1800-tallet</h2>
+<p>I 1887 ga Eadweard Muybridge ut <em>Animal Locomotion</em>. Han fotograferte dyr i bevegelse foran et rutenett. Når vi studerer bildene ett for ett, kan vi se hvilken pote som lander først, hvor lenge den står i bakken og når alle fire er i lufta.</p>
+<p>I koden bruker vi lengden på beina og vinkelen de svinger i til å regne ut hvor langt en pote kan bevege seg i et steg. Så bruker vi farten til å finne takten. Mens poten står i snøen, må den bevege seg like fort bakover i forhold til kroppen som reven beveger seg framover. Ellers går den på skøyter.</p>
+<p>Vi laget derfor et verktøy som sjekker potene <strong>480 ganger i sekundet</strong>. Det avslørte at bakbeina i en tidlig utgave av galoppen aldri traff bakken. En imponerende prestasjon, selv for en rev.</p>
+<p><a href="/bilder/verkstedet/galopp.png"><img src="/bilder/verkstedet/galopp.png" alt="Muybridges tolv tegninger av en hund i galopp og målingene av revens fire poter før og etter justering"></a></p>
+<p><em>Øverst ser du <a href="https://www.gutenberg.org/ebooks/40215">Muybridges tegninger av en hund fra 1893</a>. Under ser du to sekunder av revens galopp. Legg merke til de to tomme radene til venstre.</em></p>
+<p>Vi målte hvor langt ned hvert bein rekker i ulike vinkler. Nå senker reven kroppen før hver landing, og alle fire potene treffer snøen etter tur. I gange gikk glidningen fra 22–31 prosent til rundt 6 prosent.</p>
+<h2>Og hva gjør den når den bommer?</h2>
+<p>Reven ved stien er nysgjerrig, den ved løypa er leken og den i skogen er sky. Prøv å gå mot dem og se hvor nær du kommer. Hvis du står stille litt, får du kanskje se en av dem lytte etter mus under snøen. Først vender den det ene øret, så det andre. Så stuper den med snuten først.</p>
+<p><video controls playsinline preload="none" poster="/bilder/verkstedet/lytter.png" src="/bilder/verkstedet/musehopp.mp4" aria-label="Reven lytter, hopper, bommer og rister snø av snuten"></video></p>
+<p><em>Bom. Da er det bare å riste snøen av snuten og late som det var meningen.</em></p>
+<p>Resten av skogen har også fått mer å gjøre. Ulvene kan følge spor etter hare, elg og rådyr helt til snøen fyller dem igjen. Dompapene blir stille når en ørn flyr over, og i tett snøvær søker rådyrmora og de to kalvene ly under samme gran.</p>
+<p>Ganske mye skal altså klaffe mens du er på vei til postkontoret for å finne ut hvem du er hemmelig nisse for.</p>
+
+  <a class="next" href="/verkstedet/starten/"><span class="tag">Innlegg 01 &nbsp; · &nbsp; Bak kulissene</span><h2>Det skulle jo bare være hemmelig nisse →</h2></a></div></article></main><footer><a href="/">Nissebyen</a><a href="/verkstedet/">Fra nisseverkstedet</a></footer></body></html>
