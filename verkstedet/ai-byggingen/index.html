@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slik bygger jeg en by sammen med AI · Nissebyen</title><meta name="description" content="Jeg har ikke skrevet koden til Nissebyen selv. Her er hva jeg gjør, hva AI-en gjør, og hvorfor det står en skrikende geit på et høylass.">
+<link rel="canonical" href="https://nissebyen.no/verkstedet/ai-byggingen/"><link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Slik bygger jeg en by sammen med AI"><meta property="og:url" content="https://nissebyen.no/verkstedet/ai-byggingen/">
+<meta property="og:description" content="Jeg har ikke skrevet koden til Nissebyen selv. Her er hva jeg gjør, hva AI-en gjør, og hvorfor det står en skrikende geit på et høylass."><meta property="og:type" content="article">
+<meta property="og:image" content="https://nissebyen.no/bilder/verkstedet/torget-etter.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/verkstedet/stil.css"></head>
+<body><header><nav><a class="logo" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 6 16h5l-6 8h22l-6-8h5z" fill="#2f9a5c"/><rect x="14" y="24" width="4" height="5" fill="#8c5427"/><circle cx="16" cy="3" r="2.6" fill="#f2c14e"/></svg>
+      Nissebyen
+    </a><a href="/verkstedet/">← Alle innlegg</a><a class="demo" href="https://demo.nissebyen.no/">Prøv Nissebyen →</a></nav></header>
+<main><article><div class="headline"><span class="tag">Innlegg 03 &nbsp; · &nbsp; Bak kulissene</span><h1>Slik bygger jeg en by sammen med AI</h1><p>Jeg har ikke skrevet koden til Nissebyen selv. Her er hva jeg gjør, hva AI-en gjør, og hvorfor det står en skrikende geit på et høylass.</p></div>
+  <video class="cover" controls playsinline preload="none" poster="/bilder/verkstedet/torget-etter.jpg" src="/bilder/verkstedet/byen-bygger-seg.mp4" aria-label="Filmen til innlegget"></video>
+  <div class="prose"><p>Den 25. november lå den første Nissebyen klar. Den hadde juletre, klokketårn, postkontor og en ring med pepperkakehytter, og koden var på knapt 6 000 linjer. I dag er den på nærmere 200 000.</p>
+<p>Filmen viser byen vokse, én dag av gangen. Vil du heller se hele forskjellen med en gang, kan du dra i bildet:</p>
+<figure class="compare">
+<img src="/bilder/verkstedet/torget-for.jpg" width="1600" height="900" alt="Torget 25. november: et enkelt juletre, et lavt klokketårn, noen boder og små hytter">
+<img src="/bilder/verkstedet/torget-etter.jpg" width="1600" height="900" alt="Torget 21. desember: et snødekt juletre med gaver, et høyt klokketårn, flere boder og nisser, og fjell i bakgrunnen">
+<span>25. november</span><span>21. desember</span>
+<input type="range" min="0" max="100" value="50" aria-label="Sammenlign torget 25. november og 21. desember" oninput="this.parentNode.style.setProperty('--at',this.value+'%')">
+</figure>
+
+<p><em>Samme sted og samme kameravinkel. Innbyggerne er oppdiktet: I filmen flytter de inn litt etter litt, og fra 12. desember, da det ble mulig, bygger de på i høyden. Skogen har jeg holdt i ro, så den ikke hopper fra dag til dag. Resten er byen slik den var hver dag.</em></p>
+<h2>Det begynner gjerne med en setning</h2>
+<p>I desember fikk jeg en skrikende julegeit i Secret Santa på jobben. Den 18. desember klokka 11.53 skrev jeg dette til Claude:</p>
+<blockquote>
+<p>Jeg fikk Screaming Christmas Goat i Secret Santa-gave 😄 Noe tilsvarende må inn i Nissebyen, hvor den skriker hvis du interagerer med den. Make it so!</p>
+</blockquote>
+<p>Claude sjekket hva som fantes fra før, hentet referansebilder av geiter og bygde modellen i kode. En halvtime senere var den første Skrikebukken klar til å prøves, i rød strikkegenser med selburoser.</p>
+<p>Skriket var det verre med. Lyden var også laget i kode, av en AI som måtte innrømme: «Jeg har ikke kunnet høre den selv.» Så da ble jeg lydregissør. Først ba jeg om et skrik som var mer rælete og høylytt. Så måtte det være <em>mye</em> høyere pitch. Til slutt fant jeg et passende hyl i lydbiblioteket til ElevenLabs og sendte over fila.</p>
+<p>Klokka 13.18 sto geita på høylasset ved Låven, klar for alle i byen.</p>
+<p><video controls playsinline preload="none" poster="/bilder/verkstedet/skrikebukken.jpg" src="/bilder/verkstedet/skrikebukken.mp4" aria-label="En nisse ser opp på Skrikebukken, som kaster hodet bakover, skriker og tygger videre"></video></p>
+<p><em>Skru på lyden. Eller la være, hvis du sitter i åpent landskap. Skriket er fra ElevenLabs.</em></p>
+<p>Samme ettermiddag ba jeg om en finpuss, der ristingen gjerne kunne overdrives litt til. Nå kan du også lage din egen lille Skrikebukk på Nisseverkstedet. Den skriker når du klemmer på den.</p>
+<h2>Hvem gjør hva?</h2>
+<p>Jeg kommer med ideene, tar valgene og tester. AI-en skriver koden, lager 3D-modellene og setter opp driften. Det meste er bygget med Claude Code, og etter hvert har ChatGPT blitt med på laget.</p>
+<p>Jeg snakker mest med én Claude, som fordeler jobben videre. Da kan én bygge en geit mens en annen leter etter en feil. Det høres kanskje ryddig ut, og noen ganger er det også det.</p>
+<p>For at alle skal dra i samme retning, har de en felles regelbok. Når jeg tar et valg som skal gjelde videre, skrives det ned der:</p>
+<ul>
+<li>Alt skal kunne oppnås, også om du først blir med 10. januar.</li>
+<li>Ville dyr skal være vanskelige å finne.</li>
+<li>Det er bedre å vente litt lenger på lasteskjermen enn at spillet hakker.</li>
+</ul>
+<p>Når noe går galt, får det også et punkt, så vi ikke går i samme felle igjen. Den lista er på rundt hundre punkter nå. Jeg skulle gjerne sagt at det er fordi vi er så grundige.</p>
+<h2>Den riktige haren var ikke den beste</h2>
+<p>En natt i desember ble haren bygget på nytt etter fotografier. Beina, ørene og øynene ble riktigere. Haren ble også ganske mye kjedeligere.</p>
+<p><img src="/bilder/verkstedet/harene.jpg" alt="Tre utgaver av haren ved siden av hverandre"></p>
+<p><em>Fra venstre: den første haren, den naturtro haren og haren slik den er nå.</em></p>
+<p>Samme natt fikk den igjen de rosa ørene og de tydelige svarte tuppene, og de nye beina fikk den beholde. Likevel var det noe som manglet. Hva det var, så jeg først da jeg leste utkastet til dette innlegget: Den første haren hadde et stort, rundt snuteparti, og det var blitt smalt og pent. Nå er det tilbake.</p>
+<p>Siden den natten har regelen vært at dyrene skal være omtrent 35 prosent naturtro og 65 prosent stilisert, og at sjarmen går først.</p>
+<p>En AI kan <a href="/verkstedet/reven/">måle om en revepote treffer bakken</a>. Om haren har mistet sjarmen, må noen se etter selv.</p>
+<h2>Dagen da iPhonene ga opp</h2>
+<p>Den 18. desember handlet ikke bare om geiter. Samme morgen hadde vi publisert en oppdatering som skulle fjerne hakkingen i spillet. Mens lasteskjermen sto, gjorde vi klar alt du kunne se fra torget.</p>
+<p>Klokka 12.38, midt i diskusjonen om geiteskriket, måtte jeg skrive en litt mindre lystig melding: «En kollega har et problem hvor siden bare lastes inn på nytt av seg selv hele tiden.»</p>
+<p>Kollegaen brukte iPhone. Målingene våre tydet på at telefonen nå måtte holde på over dobbelt så mange 3D-former som dagen før. Det var trolig for mye for Safari, som stengte siden og åpnet den igjen. Og igjen.</p>
+<p>Tolv minutter senere lå en rettelse klar. Telefonene slapp den tunge forberedelsen, og endringen gikk ut i samme runde som Skrikebukken. Vi har over tusen automatiske tester, men ingen av dem sitter med en iPhone i hånda.</p>
+<p>Derfor er noe av det viktigste jeg gjør, fortsatt å gå en tur i byen og se hva som skjer.</p>
+<h2>Vil du bli med videre?</h2>
+<p>Desember går mot slutten, men jeg fortsetter å bygge. <a href="https://demo.nissebyen.no/">Ta en tur i demoen</a>, eller skriv til <a href="mailto:hei@nissebyen.no?subject=Jeg%20vil%20teste%20Nissebyen">hei@nissebyen.no</a> hvis du vil teste mens byen vokser.</p>
+<p>Og har du en god idé, så send den gjerne. I beste fall står den på et høylass før lunsjen er over.</p>
+
+  <a class="next" href="/verkstedet/starten/"><span class="tag">Innlegg 01 &nbsp; · &nbsp; Bak kulissene</span><h2>Det skulle jo bare være hemmelig nisse →</h2></a></div></article></main><footer><a href="/">Nissebyen</a><a href="/verkstedet/">Fra nisseverkstedet</a></footer></body></html>
