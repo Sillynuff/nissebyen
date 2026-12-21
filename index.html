@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://nissebyen.no/bilder/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Velkommen til Nissebyen. Tre nisser, en corgi og en pingvin på torget i skumringen.">
+<meta property="og:image:alt" content="Et digert steintroll og små snøtroll på vei mot en nisse, og teksten «Nissebyen. Lag din egen nisse, møt vennene dine og forsvar grøten mot trollene».">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/mountains-of-christmas.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,9 +94,14 @@ p{margin:0 0 .8em}
 .hero .btn--red{min-height:56px;padding-inline:28px;font-size:1.1875rem}
 .hero .btn--link{color:white;padding-inline:0}
 .facts{font-size:.9375rem;margin:1.4rem 0 0;color:var(--snow);font-weight:700}
-.friends{position:relative;width:46%;align-self:flex-end;pointer-events:none}
-.friends::before{content:"";position:absolute;inset:89% -4% -3%;background:radial-gradient(ellipse,#040920f0,transparent 70%)}
-.friends img{width:100%;position:relative;filter:drop-shadow(0 8px 14px #0c122d55)}
+.friends{position:relative;width:49%;align-self:center}
+/* A silent nine-second loop from the game in the paper frame, with the three elves in front of it. It starts by itself
+   only where motion and data allow, and the button always stops it (WCAG 2.2.2). */
+.film{position:relative;margin:0;padding:12px;border-radius:26px;background:var(--paper);outline:4px dashed rgba(200,50,58,.6);outline-offset:-8px;box-shadow:0 22px 50px #040920b0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#1d2756}
+.film button{position:absolute;right:22px;top:22px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#101937d9;color:#fff;font:800 16px/1 var(--body);cursor:pointer}
+.film button:hover{background:var(--red2)}
+.friends>img{width:52%;position:relative;z-index:1;display:block;margin:-13% auto 0;pointer-events:none;filter:drop-shadow(0 8px 14px #0c122d55)}
 @media(max-width:1120px){
   .top{position:static}
   .top .wrap{gap:6px}
@@ -128,7 +133,8 @@ p{margin:0 0 .8em}
   .hero .ctas{gap:5px 16px}
   .hero .btn--red{font-size:1.0625rem;min-height:48px;padding-inline:20px}
   .facts{margin-top:12px;font-size:.875rem}
-  .friends{width:min(96%,430px);align-self:center}
+  .friends{width:min(100%,520px)}
+  .friends>img{width:46%;margin-top:-9%}
   .logo{font-size:1.5rem;gap:4px}
   .top .btn{padding:7px 12px;font-size:.875rem}
 }
@@ -182,13 +188,13 @@ p{margin:0 0 .8em}
 .door p{margin:0;font-size:16px}
 
 /* Secret Santa: three panels scattered like letters */
+/* On a phone the picture of the editor is too small to read, and the phone above shows it already */
+@media(max-width:600px){.builder,.cam .panel{display:none}.cam{margin-top:36px}}
+@media(max-width:600px){.pin:nth-child(3){grid-column:1/-1;justify-self:center;width:62%}}
 .santa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.santa ul{padding:0;margin:22px 0 0;list-style:none;display:grid;gap:16px}
-.santa li{padding-left:40px;position:relative;font-size:16px}
-.santa li::before{content:attr(data-i);position:absolute;left:0;top:2px;font-size:24px}
-.pair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start;max-width:600px;margin-left:auto}
+.pair{position:relative;width:min(70%,340px);margin-inline:auto}
 .pair>img{position:relative;filter:drop-shadow(0 12px 22px rgba(74,44,23,.24));cursor:zoom-in}
-.pair>img:nth-child(1){transform:rotate(-2.5deg)}.pair>img:nth-child(2){z-index:1;transform:rotate(2.5deg);margin:56px 0 0 -5%;width:105%;max-width:none}
+.pair>img{width:100%;transform:rotate(2deg)}
 
 /* Make your elf: a dressing room with tabs, like the game's own picker */
 .studio-band{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff3d6}
@@ -255,7 +261,7 @@ p{margin:0 0 .8em}
 .pc.card--wide .pmark{top:-4px;right:52px}
 .pc p{line-height:26px;background:linear-gradient(transparent 25px,rgba(74,44,23,.13) 25px) 0 0/100% 26px}
 @media (prefers-reduced-motion:reduce){.pc{transition:none}}
-/* What there is to do: a bento of tiles, the Isvannet postcard big, a few pictures wide with the text on them, the rest small and plain */
+/* What there is to do: a bento of tiles, the Snøborgen postcard big, a few pictures wide with the text on them, the rest small and plain */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:22px}
 .tile{position:relative;margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 0 #eadcc6,0 12px 28px rgba(74,44,23,.1);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 2px 0 #eadcc6,0 18px 36px rgba(74,44,23,.16)}
@@ -289,6 +295,11 @@ p{margin:0 0 .8em}
   .tile--big h3{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
+/* The rest of the tiles, folded away by the script (without it they simply stay open) */
+.more-wrap{margin-top:22px;text-align:center}
+.more-wrap .bento{text-align:left}
+.more-btn[aria-expanded=true]:not([hidden])+.bento{margin-top:22px}
+.bento[hidden]{display:none}
 /* Utenfor gjerdet: the same bento on the night band, Nidhogg tall */
 .wildband{background:var(--night2)}
 .wildband h2{color:var(--gold)}
@@ -405,9 +416,6 @@ p{margin:0 0 .8em}
 /* Organiser */
 .org{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .contact{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 40px}
-.org-how{margin:0 0 4px;padding-top:30px;border-top:2px dashed #e2cfb2}
-.org ol{margin:18px 0 26px;padding-left:1.3em;display:grid;gap:10px}
-.org ol li::marker{font:400 20px 'Lobster',cursive;color:var(--red)}
 .faq details{background:#fff;border-radius:16px;padding:0 20px;margin-bottom:12px;box-shadow:0 2px 0 #e9dcc6}
 .faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
@@ -433,7 +441,6 @@ dialog button{position:fixed;top:14px;right:18px;width:48px;height:48px;border-r
 .fig img{display:block;width:100%;height:auto}
 .fig-santa{width:clamp(118px,11vw,156px);left:clamp(-128px,-8.8vw,-92px);bottom:-30px}
 .fig-tindra{width:112px;right:34px;top:-160px}
-.santa ul{padding-right:56px}
 /* The ending: an invitation over the plaza on an evening with northern lights */
 .finale{position:relative;isolation:isolate;overflow:hidden;padding:clamp(140px,12vw,170px) max(5vw,18px) clamp(70px,7vw,110px);background:var(--night2);color:#fff;text-align:center}
 .finale>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;filter:blur(6px);transform:scale(1.06)}
@@ -452,7 +459,7 @@ footer{position:relative}
 .fig-sleigh{width:clamp(250px,28vw,400px);right:7vw;bottom:calc(100% + 34px);animation:fly 6s ease-in-out infinite}
 .fig-sleigh::before{content:"";position:absolute;right:97%;top:44%;width:58%;height:26px;background:radial-gradient(circle,#f2c14e 0 1.6px,transparent 2.6px) 0 4px/19px 13px,radial-gradient(circle,#ffe39a 0 1.1px,transparent 2px) 9px 11px/23px 15px;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);transform:rotate(4deg)}
 @keyframes fly{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(.5deg)}}
-@media(max-width:900px){.fig-santa{width:96px;left:-14px;bottom:-44px}.santa ul{padding-right:0}}
+@media(max-width:900px){.fig-santa{width:96px;left:-14px;bottom:-44px}}
 @media(max-width:700px){.fig-tindra{width:84px;right:16px;top:-122px}.doors{margin-top:100px}.fig-sleigh{right:4vw;bottom:calc(100% + 22px)}}
 @media(prefers-reduced-motion:reduce){.fig-sleigh{animation:none}}
 @media(max-width:900px){
@@ -517,7 +524,10 @@ footer{position:relative}
       </div>
       <p class="facts">Rett i nettleseren på PC og mobil</p>
     </div>
-    <div class="friends"><img src="bilder/venner.webp" width="1440" height="1170" alt="Tre nisser i hver sin julegenser med en corgi og en liten pingvin." fetchpriority="high"></div>
+    <div class="friends">
+      <figure class="film"><video id="film" width="960" height="540" poster="bilder/film.jpg" muted loop playsinline preload="none" aria-label="Glimt fra spillet: snøballkrig ved juletreet, troll som angriper Snøborgen, spillhallen Tull &amp; Tøys og dans på Sus &amp; Brus."></video><button type="button" id="film-btn" aria-label="Spill av filmen">▶</button></figure>
+      <img src="bilder/venner.webp" width="1440" height="1170" alt="Tre nisser i hver sin julegenser med en corgi og en liten pingvin." fetchpriority="high">
+    </div>
   </div>
 </section>
 
@@ -538,7 +548,7 @@ footer{position:relative}
     <div class="crew">
       <img class="crew-elf crew-elf--l" src="bilder/alv-jubel.webp" width="545" height="951" alt="En nisse i reinsdyrgenser og rød nisselue jubler med armene i været." loading="lazy">
       <figure class="phone">
-        <img src="bilder/mobil.jpg" width="780" height="1688" alt="Min nisse på mobil med luer du kan prøve på." loading="lazy">
+        <img src="bilder/mobil.jpg" width="780" height="1688" alt="Min nisse på mobil med klær du kan prøve på." loading="lazy">
         <figcaption>Min nisse på mobilen</figcaption>
       </figure>
       <img class="crew-elf crew-elf--r" src="bilder/alv-tommel-corgi.webp" width="530" height="950" alt="En skjeggete nisse med briller og selburosegenser gir tommel opp, med corgien sin ved siden av." loading="lazy">
@@ -554,21 +564,26 @@ footer{position:relative}
     </div>
     <div class="bento">
       <article class="card pc tile tile--big" style="--sc:#5aa6d6">
-        <img src="bilder/isvannet.jpg" width="1600" height="1000" alt="Det islagte vannet med curlingbane, hockeyrink, pingviner og en nisse på isen." loading="lazy">
-        <div><span class="stamp" aria-hidden="true">⛸️</span><span class="pmark" aria-hidden="true"></span><span class="from">Hilsen fra</span><h3>Isvannet</h3><p>Spill curling og hockey, eller prøv fiskelykken. Nå kan du vise fram fangsten i votten, i akvariet eller på hytteveggen.</p></div>
+        <img src="bilder/snoborgen.jpg" style="object-position:44% 50%" width="1580" height="900" alt="Fire troll i snøen foran en trebro: et skogstroll med fluesopp på hodet, Storetrollet med krone og langt hvitt skjegg, en liten blå snøtyv med sekk og en trollmor med røde fletter." loading="lazy">
+        <div><span class="stamp" aria-hidden="true">🧌</span><span class="pmark" aria-hidden="true"></span><span class="from">Hilsen fra</span><h3>Snøborgen</h3><p>Trollene vil ha grøten! Bygg snømenn og vakter, bemann kanonene og katapulten, og slå på gongen når dere er klare for neste bølge. Spill alene eller sammen med venner.</p></div>
       </article>
       <article class="tile tile--wide"><img src="bilder/sus-og-brus-dansegulvet.jpg" width="1600" height="1000" alt="Dansegulvet på Sus &amp; Brus om natten med lysende fliser og dansende nisser." loading="lazy"><div><h3>Sus &amp; Brus</h3><p>En tropisk strandbar i snøen, med DJ Frost, lysende dansegulv og dansekonkurranse.</p></div></article>
-      <article class="tile"><img src="bilder/snoballbanen.jpg" width="1600" height="1000" alt="Snøballbanen med blinker og gullstjerne bak disken." loading="lazy"><div><h3>Snøballbanen</h3><p>45 sekunder med blinker og gullstjerner. Dagens beste havner på tavla ved boden.</p></div></article>
-      <article class="tile"><img src="bilder/julekalenderen.jpg" width="700" height="860" style="object-position:50% 97%" alt="Julekalenderen med 24 luker i rødt, grønt, krem og gull." loading="lazy"><div><h3>Julekalenderen</h3><p>En ny luke hver morgen fram til jul, med quiz, små utfordringer og en ny gullkule over hytta di.</p></div></article>
-      <article class="tile tile--wide"><img src="bilder/snoborgen.jpg" width="1580" height="900" alt="Fire troll i snøen foran en trebro: et skogstroll med fluesopp på hodet, Storetrollet med krone og langt hvitt skjegg, en liten blå snøtyv med sekk og en trollmor med røde fletter." loading="lazy"><div><h3>Snøborgen</h3><p>Trollene vil ha grøten! Bygg snømenn og vakter, bemann kanonene og katapulten, og slå på gongen når dere er klare for neste bølge. Best sammen med venner.</p></div></article>
       <article class="tile"><img src="bilder/tull-og-toys.jpg" width="1600" height="900" alt="Spillhallen Tull &amp; Tøys sett ovenfra: arkademaskiner langs veggen, bordfotball i midten, to flipperspill, en klokran og Poletta bak disken." loading="lazy"><div><h3>Tull &amp; Tøys</h3><p>Elleve spill som virker, fra Yeti-stillaset og Grøtjakten til bordfotball, flipper og klokran. Kom deg på dagens toppliste.</p></div></article>
       <article class="tile"><img src="bilder/gaatekammer.jpg" width="1104" height="684" alt="Fire glimt fra Snikens gåtekammer: Sniken med monokkel i et rom med lilla paneler, tre frakker og et bilde av en bamse, en tavle med tannhjul og klokke, og en vegg full av tannhjul med en spak." loading="lazy"><div><h3>Snikens gåtekammer</h3><p>Sniken har mistet lua, og urverket har stoppet. Let etter spor, åpne skjulte dører og løs rommene i ditt eget tempo.</p></div></article>
-      <article class="tile tile--wide"><img src="bilder/hoppbakken.jpg" width="1600" height="1000" alt="Hoppbakken med heis og publikum i bunnen." loading="lazy"><div><h3>Hoppbakken og lysløypa</h3><p>Ta T-kroken opp, sats på kanten og len deg fram i lufta. Eller gå en rolig runde i den opplyste løypa.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/isvannet.jpg" width="1600" height="1000" alt="Isvannet i skumringen, med nisser i hockeyrinken og på curlingbanen, lyktestolper og landsbyen i det fjerne." loading="lazy"><div><h3>Isvannet</h3><p>Spill curling og hockey, eller prøv fiskelykken og heng fangsten på hytteveggen.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/hoppbakken.jpg" width="1600" height="1000" alt="En nisse i svevet i hoppbakken om kvelden, med publikum ved bakken og lysene i landsbyen nedenfor." loading="lazy"><div><h3>Hoppbakken og lysløypa</h3><p>Ta T-kroken opp, sats på kanten og len deg fram i lufta. Eller gå en rolig runde i den opplyste løypa.</p></div></article>
+    </div>
+    <div class="more-wrap">
+      <button class="btn more-btn" type="button" aria-expanded="true" aria-controls="act-more" hidden>Vis flere aktiviteter</button>
+      <div class="bento" id="act-more">
       <article class="tile tile--wide"><img src="bilder/landsbyorkesteret.jpg" width="1600" height="1000" alt="To nisser spiller trekkspill og tuba i snøen." loading="lazy"><div><h3>Landsbyorkesteret</h3><p>Alle nisser har et instrument. Begynn å spille, så går du rett inn i julesangen som allerede spilles.</p></div></article>
+      <article class="tile"><img src="bilder/snoballbanen.jpg" width="1600" height="1000" alt="Snøballbanen med blinker og gullstjerne bak disken." loading="lazy"><div><h3>Snøballbanen</h3><p>45 sekunder med blinker og gullstjerner. Dagens beste havner på tavla ved boden.</p></div></article>
+      <article class="tile"><img src="bilder/julekalenderen.jpg" width="700" height="860" style="object-position:50% 97%" alt="Julekalenderen med 24 luker i rødt, grønt, krem og gull." loading="lazy"><div><h3>Julekalenderen</h3><p>En ny luke hver morgen fram til jul, med quiz, små utfordringer og en ny gullkule over hytta di.</p></div></article>
       <article class="tile"><img src="bilder/snomannsletta.jpg" width="1600" height="1000" alt="Snømannsletta med ni pyntede snømenn bak et tau med polkagrisstolper." loading="lazy"><div><h3>Snømannsletta</h3><p>Rull tre kuler, stabel dem og pynt med hatt, nese og skjerf. Snømannen din står der for alle.</p></div></article>
       <article class="tile"><img src="bilder/rudolf-flytur.jpg" width="1600" height="1000" alt="En nisse rir på Rudolf over isen, med landsbyen i skumringen bak." loading="lazy"><div><h3>Rudolf og snøscooteren</h3><p>Klapp Rudolf, så får du ri, og han flyr også. Eller ta snøscooteren, sparken eller kjelken.</p></div></article>
       <article class="tile"><img src="bilder/minnelunden.jpg" width="1600" height="1000" alt="Minnelunden om natten, med minnestein, lykter og vennlige spøkelser." loading="lazy"><div><h3>Minnelunden</h3><p>De som ikke er med lenger, svever rundt som vennlige spøkelser. Vink, så sier de «Bø!».</p></div></article>
       <article class="tile"><img src="bilder/gjesteboka.jpg" width="1600" height="1000" alt="Den store gjesteboka på torget, med opplyste hytter bak." loading="lazy"><div><h3>Gjesteboka</h3><p>Skriv en hilsen til hele landsbyen i den store boka på torget, og les hva de andre har skrevet.</p></div></article>
+      </div>
     </div>
     <ul class="chips" aria-label="Mer å oppdage">
       <li>🎁 Ti pakker å finne hver dag</li><li>😇 Naughty &amp; Nice-listen</li><li>🏆 Prestasjoner</li><li>👼 Snøengler</li><li>🕯️ Adventskransen</li><li>🎆 Fyrverkeri på gavedagen</li><li>📜 Dagens bestilling på verkstedet</li><li>👁️ Se alt med nissens egne øyne</li>
@@ -585,11 +600,16 @@ footer{position:relative}
     <div class="bento">
       <article class="tile tile--wide tile--tall"><img src="bilder/nidhogg.jpg" width="1600" height="1000" style="object-position:30% 50%" alt="Dragen Nidhogg flyr over landsbyen om natten og spruter ild, under nordlys og fargerike ønskelykter." loading="lazy"><div><h3>Nidhogg</h3><p>Omtrent én gang i timen, fra morgen til kveld, flyr den store dragen over landsbyen, brøler og spruter ild. Alle som er inne, ser den på samme sted i samme øyeblikk.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/langvatnet.jpg" width="1600" height="1000" alt="Langvatnet i skumringen, sett ovenfra: et langt, frossent vann mellom skog og fjell, med koia og bålet ved bredden og røyk fra badstua." loading="lazy"><div><h3>Langvatnet</h3><p>Villmarka bak fjellet: ingen tavler og ingen kiosk, bare skogen, isen og stillheten. Prøv det dype hullet i dagslys. Får du selveste Gamle-Røya på kroken, låser du opp Røyekofta.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/forvandling-rev.jpg" style="object-position:50% 26%" width="1440" height="900" alt="En rødrev i den snødekte skogen." loading="lazy"><div><h3>Forvandling</h3><p>Finn Skogsvolva i skogen, så lærer hun deg å bli rev, hare, dompap, reinsdyr, hund, katt, ekorn, ørn eller pingvin. Fly over takene, klatre i trærne eller skli på magen.</p></div></article>
+    </div>
+    <div class="more-wrap">
+      <button class="btn more-btn" type="button" aria-expanded="true" aria-controls="wild-more" hidden>Vis flere steder</button>
+      <div class="bento" id="wild-more">
       <article class="tile tile--wide"><img src="bilder/lykter-over-byen.jpg" width="1600" height="1000" alt="Fargerike ønskelykter svever over takene i landsbyen om natten, med nordlys, månen og klokketårnet." loading="lazy"><div><h3>Ønskelykter</h3><p>Tenn din egen lykt på Lyktehaugen. Den svever over takene sammen med alle de andres fram til julaften, da de stiger mot stjernene sammen.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/laaven.jpg" width="1600" height="1000" alt="Inne i låven: Fjøsnissen spiller trekkspill mens rotter danser i høyet, med kua Dagros, en stige og høyloftet." loading="lazy"><div><h3>Inne i låven</h3><p>Fjøsnissen sitter med grøten og trekkspillet, rottene bor i høyet og kua står i båsen. Gå inn og hils på.</p></div></article>
-      <article class="tile tile--wide"><img src="bilder/forvandling-rev.jpg" style="object-position:50% 26%" width="1440" height="900" alt="En rødrev i den snødekte skogen." loading="lazy"><div><h3>Forvandling</h3><p>Finn Skogsvolva i skogen, så lærer hun deg å bli rev, hare, dompap, reinsdyr, hund, katt, ekorn, ørn eller pingvin. Fly over takene, klatre i trærne eller skli på magen.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/nissetinden.jpg" width="1600" height="1000" alt="Toppen av Nissetinden med en nisse, et veiskilt og vardene nissene har bygd, og landsbyen langt der nede." loading="lazy"><div><h3>Nissetinden</h3><p>Gå opp med truger og stige, bygg din egen varde på toppen og ta den lange skiløypa ned.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/badestampen.jpg" width="1600" height="1000" alt="En nisse i en dampende badestamp ved Langvatnet i skumringen, med badstua og isen bak." loading="lazy"><div><h3>Badstua og stampen</h3><p>Svett i badstua ved Langvatnet, sett deg i den varme stampen og ta et isbad etterpå.</p></div></article>
+      </div>
     </div>
   </div>
 </section>
@@ -705,9 +725,6 @@ footer{position:relative}
       <figure class="pin" style="--r:-3deg"><img src="bilder/foto-tunge.jpg" width="1420" height="1115" alt="Julekort med en nisse i lilla som rekker tunge og gjør fredstegn." loading="lazy"></figure>
       <figure class="pin" style="--r:2.5deg"><img class="peek peek-m" src="bilder/alv-kamera.webp" width="526" height="950" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-isen.jpg" width="1382" height="1083" alt="En overrasket nisse med armene i været og teksten «Vinterferie!»." loading="lazy"></figure>
       <figure class="pin" style="--r:-1.5deg"><img class="peek peek-d" src="bilder/alv-kamera.webp" width="526" height="950" alt="" aria-hidden="true" loading="lazy"><img src="bilder/foto-gruppe.jpg" width="1420" height="1115" alt="«Hele gjengen!» Tre nisser, en corgi og en pingvin på samme julekort." loading="lazy"></figure>
-      <figure class="pin" style="--r:3deg"><img src="bilder/foto-skrik.jpg" width="1420" height="1115" alt="En nisse skriker med vottene mot kinnene. På kortet står det «Snøballkrig!»." loading="lazy"></figure>
-      <figure class="pin" style="--r:-2.5deg"><img src="bilder/foto-sus-og-brus.jpg" width="1382" height="1083" alt="En skjeggete nisse sender et slengkyss." loading="lazy"></figure>
-      <figure class="pin pin-l" style="--r:1.5deg"><img src="bilder/foto-dans.jpg" width="1280" height="853" alt="Tre nisser poserer i snøen." loading="lazy"></figure>
     </div>
     <div class="cam">
       <div class="panel panel--plain">
@@ -715,18 +732,14 @@ footer{position:relative}
         <ul class="perks">
           <li><span aria-hidden="true">📸</span>Kameraet henger rundt halsen. Trykk P, eller 🤳 på mobilen, så kommer søkeren opp.</li>
           <li><span aria-hidden="true">🤳</span>Snu kameraet til selfie og velg blant tolv ansiktsuttrykk og tolv positurer. Rekk tunge, blunk, skrik eller send et slengkyss.</li>
-          <li><span aria-hidden="true">📣</span>Rop «Se hit!», så snur nissene rundt deg seg og vinker.</li>
-          <li><span aria-hidden="true">⏱️</span>Med selvutløseren setter du fra deg kameraet og blir med på gruppebildet selv.</li>
           <li><span aria-hidden="true">🎄</span>Bildet blir et julekort, en polaroid eller et bilde uten ramme, med en hilsen du skriver selv. Last det ned, kopier det eller del det rett fra mobilen.</li>
-          <li><span aria-hidden="true">🖼️</span>Lagre de beste i albumet ditt, med plass til 100 bilder (bildene i feltboka kommer i tillegg). Derfra kan de henge på Fototavla og vises på storskjermen.</li>
         </ul>
       </div>
       <figure class="board">
         <img class="shot" src="bilder/fototavla.jpg" width="1600" height="1000" alt="Fototavla på torget: en korktavle i treramme med åtte bilder nissene har hengt opp, ved siden av Naughty & Nice-tavla." loading="lazy">
         <figcaption>
           <h3>Fototavla på torget</h3>
-          <p style="margin-top:10px">Tavla står ved Naughty &amp; Nice, med de åtte nyeste bildene dere har hengt opp. Trykk E ved tavla for å se alle sammen.</p>
-          <p style="margin:0">Det er ingen likes eller stemmer, bare bilder. Du bestemmer selv hvilke av dine som henger der, og arrangøren kan ta ned det som ikke passer.</p>
+          <p style="margin-top:10px">Tavla står ved Naughty &amp; Nice, med de åtte nyeste bildene dere har hengt opp. Ingen likes eller stemmer, bare bilder.</p>
         </figcaption>
       </figure>
     </div>
@@ -792,7 +805,7 @@ footer{position:relative}
       <li class="door"><span class="n">4</span><h3>Si hei til gjengen</h3><p>Vink, kast en snøball eller bli med i orkesteret. Nissene rundt deg svarer, og noen slår nok tilbake.</p></li>
       <li class="fig fig-tindra" aria-hidden="true"><img src="bilder/tindra.webp" width="541" height="950" alt="" loading="lazy"></li>
     </ol>
-    <figure class="builder"><img class="shot" src="bilder/alvebyggeren.jpg" width="1650" height="1170" alt="Min nisse i spillet: nissen din til venstre, og til høyre hver lue vist som et bilde av din egen nisse med den på, med faner for hår, ansikt, briller, overtøy, skjerf og sko, antrekkene dine og kjæledyr." loading="lazy"><figcaption>Min nisse: hver lue, frisyre og hvert plagg vises som et bilde av din egen nisse.</figcaption></figure>
+    <figure class="builder"><img class="shot" src="bilder/alvebyggeren.jpg" width="1650" height="1170" alt="Min nisse i spillet: nissen din til venstre, og til høyre hvert plagg vist som et bilde av din egen nisse med det på, med faner for hode, ansikt, klær og kropp, antrekkene dine og kjæledyr." loading="lazy"><figcaption>Min nisse: hver lue, frisyre og hvert plagg vises som et bilde av din egen nisse.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -801,16 +814,11 @@ footer{position:relative}
   <div class="wrap santa">
     <div>
       <h2 id="santa-title">Secret Santa i desember</h2>
-      <p class="lead" style="margin-top:16px">Landsbyen har høytider gjennom året, og i desember kan dere trekke nisser. Alle skriver ønskebrev på Postkontoret, og etter trekningen har postmesteren et brev til deg med navnet på den du skal kjøpe til. Ingen ser hvem som kjøper til hvem, heller ikke arrangøren.</p>
-      <ul>
-        <li data-i="✉️">Spør anonymt i Nisseposten. Brevene kommer fram med slede 10 til 40 minutter senere, så ingen kan gjette hvem som satt ved pulten.</li>
-        <li data-i="✅">En privat sjekkliste i julekalenderen holder deg i rute: kjøpt, pakket, under treet.</li>
-        <li data-i="🙋">Vil du ikke være med, står du bare over. Resten av landsbyen er like åpen.</li>
-      </ul>
+      <p class="lead" style="margin-top:16px">Vil gjengen bytte gaver, kan dere trekke nisser i landsbyen. Alle skriver ønskebrev på Postkontoret, og ingen ser hvem som kjøper til hvem.</p>
+      <p>Lurer du på noe, spør du anonymt i Nisseposten. Vil du ikke være med, står du bare over, og resten av landsbyen er like åpen.</p>
     </div>
     <div class="pair">
-      <img src="bilder/postkontoret-kort.webp" width="540" height="808" alt="Brevet fra Postkontoret: du er Secret Santa for en annen i landsbyen, med ønskebrevet deres." loading="lazy">
-      <img src="bilder/alveposten-kort.webp" width="540" height="658" alt="Nisseposten: en anonym samtale med den du kjøper gave til." loading="lazy">
+      <img src="bilder/nisseposten.webp" width="716" height="1314" alt="Nisseposten: anonyme meldinger fra din Secret Santa, med spørsmål og et tips om ønskebrevet." loading="lazy">
       <span class="fig fig-santa" aria-hidden="true"><img src="bilder/julenissen.webp" width="790" height="950" alt="" loading="lazy"></span>
     </div>
   </div>
@@ -826,16 +834,6 @@ footer{position:relative}
         <a class="btn btn--red" href="mailto:hei@nissebyen.no?subject=Jeg%20vil%20teste%20Nissebyen">Send e-post til hei@nissebyen.no</a>
         <a class="btn btn--link" href="https://www.linkedin.com/in/andreasrasmuss1/">eller melding på LinkedIn</a>
       </div>
-      <h3 class="org-how">Senere: en egen landsby for gjengen</h3>
-      <p>Når Nissebyen er klar, kan du sette opp en egen landsby på noen minutter:</p>
-      <ol>
-        <li>Gi landsbyen et navn.</li>
-        <li>Lim inn navnene på alle som skal være med, ett per linje.</li>
-        <li>Send hver av dem den personlige lenken sin, privat.</li>
-        <li>Legg til hundene og kattene deres om du vil, og minnes dem som ikke er med lenger i Minnelunden.</li>
-        <li>Skal dere ha Secret Santa: sett gavedag og budsjett, og trykk «Trekk navn» når ønskebrevene er skrevet. Ingen ser hele listen, heller ikke du.</li>
-      </ol>
-      <p>Åpne <b>/tv</b> på en storskjerm eller TV-en, så glir kameraet rundt i landsbyen med dagens topplister, dagens fangst på isen og nyheter fra landsbyen.</p>
     </div>
     <div class="faq" id="sporsmal">
       <h2 style="font-size:36px;margin-bottom:18px">Spørsmål</h2>
@@ -896,6 +894,36 @@ footer{position:relative}
       menu.focus();
     }
   });
+
+  // The film in the hero: fetched after the page itself, and never against someone's wish for less motion or data
+  const film = document.getElementById('film'), filmBtn = document.getElementById('film-btn');
+  const filmSays = () => {
+    filmBtn.textContent = film.paused ? '▶' : '❚❚';
+    filmBtn.setAttribute('aria-label', film.paused ? 'Spill av filmen' : 'Stopp filmen');
+  };
+  const playFilm = () => {
+    if (!film.src) film.src = 'bilder/film.mp4';
+    film.play().catch(filmSays);
+  };
+  film.addEventListener('play', filmSays);
+  film.addEventListener('pause', filmSays);
+  filmBtn.addEventListener('click', () => film.paused ? playFilm() : film.pause());
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+    if (document.readyState === 'complete') playFilm(); else addEventListener('load', playFilm);
+  }
+
+  // The rest of the tiles are folded away until asked for
+  for (const btn of document.querySelectorAll('.more-btn')) {
+    const rest = document.getElementById(btn.getAttribute('aria-controls')), label = btn.textContent;
+    const open = (on) => {
+      rest.hidden = !on;
+      btn.setAttribute('aria-expanded', String(on));
+      btn.textContent = on ? 'Vis færre' : label;
+    };
+    btn.hidden = false;
+    open(false);
+    btn.addEventListener('click', () => open(rest.hidden));
+  }
 
   const gal = document.getElementById('gal');
   const step = (dir) => {
