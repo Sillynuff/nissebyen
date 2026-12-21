@@ -136,14 +136,8 @@ p{margin:0 0 .8em}
 @keyframes fall{to{background-position:60px 960px,-40px 960px,30px 960px,-20px 960px}}
 
 /* News and the workshop shelves */
-.updates{background:var(--night2);color:#fff;padding:clamp(40px,4vw,70px) max(5vw,18px) clamp(88px,8vw,116px);scroll-margin-top:12px}
-.updates h2,.updates .eyebrow{color:#ffd777}
-.updates .wrap,.gear .wrap,.blog .wrap{max-width:1280px}
-.updates h2,.gear h2,.blog h2{margin:0 0 18px}
-.highlights{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(20px,3vw,46px)}
-.highlights img{width:100%;height:clamp(170px,17vw,240px);object-fit:contain;filter:drop-shadow(0 12px 10px #080c2680)}
-.highlights h3,.gear h3{margin:16px 0 6px}
-.highlights p{color:#e0e6ff;margin:0}
+.gear .wrap,.blog .wrap{max-width:1280px}
+.gear h2,.blog h2{margin:0 0 18px}
 .gear{background:var(--paper)}
 .eyebrow{display:block;color:var(--red2);margin-bottom:10px}
 .gear .head,.blog .head{align-items:center}
@@ -168,12 +162,7 @@ p{margin:0 0 .8em}
 @media(max-width:390px){.menu span{display:none}.top .wrap{padding-inline:12px}.logo svg{width:24px}}
 @media(max-width:950px){.gear ul{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){
-  .highlights,.stories{grid-template-columns:1fr}
-  .highlights{gap:30px}
-  .highlights article{display:grid;grid-template-columns:30% 1fr;gap:8px 18px;align-items:center}
-  .highlights img{grid-row:span 2;height:140px}
-  .highlights h3{margin:0;align-self:end;font-size:1.1875rem}
-  .highlights p{align-self:start;font-size:1rem}
+  .stories{grid-template-columns:1fr}
   .gear li{padding-inline:8px}
   .gear li p,.gear strong{font-size:.9375rem}
   .gear h3{font-size:1.125rem}
@@ -501,7 +490,6 @@ footer{position:relative}
     </a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="contents" aria-label="Meny" hidden><span>Meny</span></button>
     <nav id="contents" class="nav" aria-label="Innhold">
-      <a href="#nytt">Nytt i byen</a>
       <a href="#aktiviteter">Aktiviteter</a>
       <a href="#utstyr">Utstyr</a>
       <a href="#nissen">Nissen din</a>
@@ -530,29 +518,6 @@ footer{position:relative}
       <p class="facts">Rett i nettleseren på PC og mobil</p>
     </div>
     <div class="friends"><img src="bilder/venner.webp" width="1440" height="1170" alt="Tre nisser i hver sin julegenser med en corgi og en liten pingvin." fetchpriority="high"></div>
-  </div>
-</section>
-
-<section class="updates" id="nytt" aria-labelledby="new-title">
-  <div class="wrap">
-    <h2 id="new-title">Nytt i Nissebyen</h2>
-    <div class="highlights">
-      <article>
-        <img src="bilder/svirre.webp" width="950" height="529" alt="To nisser i det røde nissehelikopteret med polkastriper på halen." loading="lazy">
-        <h3>Ta med en venn i Svirre</h3>
-        <p>Like sør for Fjellstua står helikopteret til Nisseheim Fjellredning. Hvem skal fly, og hvem skal speide etter hytta deres?</p>
-      </article>
-      <article>
-        <img src="bilder/spark.webp" width="771" height="950" alt="Tre nisser på en julepyntet spark." loading="lazy">
-        <h3>Tre på én spark</h3>
-        <p>Finn en spark ved gjerdet eller på Isvannet. Én sitter foran, én står bak og den tredje sparker fra. Husk å ringe med klokka!</p>
-      </article>
-      <article>
-        <img src="bilder/huldra.webp" width="513" height="950" alt="Huldra synger med blomster og mose i håret." loading="lazy">
-        <h3>Hører du Huldra?</h3>
-        <p>I skumringen kan du høre en lokk fra skogkanten. Følg lyden forsiktig. Får hun øye på deg, blir det bare glimmermose igjen.</p>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -619,7 +584,7 @@ footer{position:relative}
       <article class="tile tile--wide"><img src="bilder/langvatnet.jpg" width="1600" height="1000" alt="Langvatnet i skumringen, sett ovenfra: et langt, frossent vann mellom skog og fjell, med koia og bålet ved bredden og røyk fra badstua." loading="lazy"><div><h3>Langvatnet</h3><p>Villmarka bak fjellet: ingen tavler og ingen kiosk, bare skogen, isen og stillheten. Prøv det dype hullet i dagslys. Får du selveste Gamle-Røya på kroken, låser du opp Røyekofta.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/lykter-over-byen.jpg" width="1600" height="1000" alt="Fargerike ønskelykter svever over takene i landsbyen om natten, med nordlys, månen og klokketårnet." loading="lazy"><div><h3>Ønskelykter</h3><p>Tenn din egen lykt på Lyktehaugen. Den svever over takene sammen med alle de andres fram til julaften, da de stiger mot stjernene sammen.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/laaven.jpg" width="1600" height="1000" alt="Inne i låven: Fjøsnissen spiller trekkspill mens rotter danser i høyet, med kua Dagros, en stige og høyloftet." loading="lazy"><div><h3>Inne i låven</h3><p>Fjøsnissen sitter med grøten og trekkspillet, rottene bor i høyet og kua står i båsen. Gå inn og hils på.</p></div></article>
-      <article class="tile tile--wide"><img src="bilder/forvandling-rev.jpg" style="object-position:50% 26%" width="1440" height="900" alt="En rødrev i den snødekte skogen." loading="lazy"><div><h3>Forvandling</h3><p>Finn Skogsvølva i skogen, så lærer hun deg å bli rev, hare, dompap, reinsdyr, hund, katt, ekorn, ørn eller pingvin. Fly over takene, klatre i trærne eller skli på magen.</p></div></article>
+      <article class="tile tile--wide"><img src="bilder/forvandling-rev.jpg" style="object-position:50% 26%" width="1440" height="900" alt="En rødrev i den snødekte skogen." loading="lazy"><div><h3>Forvandling</h3><p>Finn Skogsvolva i skogen, så lærer hun deg å bli rev, hare, dompap, reinsdyr, hund, katt, ekorn, ørn eller pingvin. Fly over takene, klatre i trærne eller skli på magen.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/nissetinden.jpg" width="1600" height="1000" alt="Toppen av Nissetinden med en nisse, et veiskilt og vardene nissene har bygd, og landsbyen langt der nede." loading="lazy"><div><h3>Nissetinden</h3><p>Gå opp med truger og stige, bygg din egen varde på toppen og ta den lange skiløypa ned.</p></div></article>
       <article class="tile tile--wide"><img src="bilder/badestampen.jpg" width="1600" height="1000" alt="En nisse i en dampende badestamp ved Langvatnet i skumringen, med badstua og isen bak." loading="lazy"><div><h3>Badstua og stampen</h3><p>Svett i badstua ved Langvatnet, sett deg i den varme stampen og ta et isbad etterpå.</p></div></article>
     </div>
@@ -887,7 +852,7 @@ footer{position:relative}
     <div class="try">
       <a class="btn btn--red btn--big" href="https://demo.nissebyen.no/">Prøv demoen →</a>
     </div>
-    <img class="crowd" src="bilder/alvegjengen.webp" srcset="bilder/alvegjengen-liten.webp 1200w, bilder/alvegjengen.webp 3000w" sizes="(max-width:700px) 100vw, min(1060px,88vw)" width="3000" height="721" alt="Åtte nisser i julegensere, kjæledyrene deres, Skogsvølva og en yeti." loading="lazy">
+    <img class="crowd" src="bilder/alvegjengen.webp" srcset="bilder/alvegjengen-liten.webp 1200w, bilder/alvegjengen.webp 3000w" sizes="(max-width:700px) 100vw, min(1060px,88vw)" width="3000" height="785" alt="Åtte nisser i julegensere jubler, hopper, vinker, danser, ler og gir tommel opp, med en corgi, en pingvin, en kanin, en katt, en høne, et ekorn og en gris foran seg. Ytterst til venstre står Skogsvolva med staven og ugla, og ytterst til høyre brøler en stor, hvit Yeti med armene i været." loading="lazy">
   </div>
 </section>
 
