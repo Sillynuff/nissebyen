@@ -60,7 +60,7 @@ På nyttårsaften skrev jeg dette:
 
 > Når jeg er ved Langvatnet, så kommer det regelmessig en rar lydeffekt som jeg ikke vet hvor kommer fra. Noen ideer?
 
-Det var isen. Den skulle sprekke og synge i kulda, men Claude målte lyden og mente den lignet mer på en laserpistol. Den ble spilt akkurat når den skulle, så ingen av robotene hadde noe å utsette på den. «Jeg kan ikke høre lydene selv, bare måle dem», skrev Claude.
+Det var isen. Den skulle sprekke og synge i kulda, men lyden lignet mer på en laserpistol. Den ble spilt akkurat når den skulle, så ingen av robotene hadde noe å utsette på den. «Jeg kan ikke høre lydene selv, bare måle dem», skrev Claude.
 
 I slike tilfeller trengs det fortsatt en menneskelig vurdering. Jeg var ikke fornøyd med lydeffekten og følte ikke den bidro noe særlig til stemningen, så nå er isen stille.
 
