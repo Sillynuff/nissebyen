@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "starten",
+    "nr": 1,
+    "category": "Bak kulissene",
+    "cover": "torget-skumring.jpg"
+  },
+  {
+    "slug": "reven",
+    "nr": 2,
+    "category": "Dyreliv i 3D",
+    "cover": "forvandling-rev.jpg"
+  },
+  {
+    "slug": "ai-byggingen",
+    "nr": 3,
+    "category": "Bak kulissene",
+    "cover": "verkstedet/torget-etter.jpg",
+    "film": "verkstedet/byen-bygger-seg.mp4"
+  },
+  {
+    "slug": "robotnissene",
+    "nr": 4,
+    "category": "Bak kulissene",
+    "cover": "verkstedet/robotnissene.jpg"
+  }
+]
